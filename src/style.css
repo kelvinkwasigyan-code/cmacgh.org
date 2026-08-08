@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CMAC Ghana - Centre for Medical and Agro Computing
+   Earth & Science Hybrid (Organic Tech) Aesthetic
+   ========================================================================== */
+
+/* --- Custom Properties / CSS Variables --- */
+:root {
+  /* Science / Clinical (Medical) */
+  --science-primary: #0284c7;    /* Sky 600 */
+  --science-secondary: #bae6fd;  /* Sky 200 */
+  --science-bg: #f0f9ff;         /* Sky 50 */
+  
+  /* Earth / Nature (Agro) */
+  --earth-primary: #059669;      /* Emerald 600 */
+  --earth-secondary: #a7f3d0;    /* Emerald 200 */
+  --earth-bg: #ecfdf5;           /* Emerald 50 */
+  
+  /* Neutrals */
+  --bg-main: #ffffff;
+  --bg-alt: #f8fafc;
+  --text-main: #0f172a;          /* Slate 900 */
+  --text-muted: #64748b;         /* Slate 500 */
+  
+  /* Blended Gradients */
+  --grad-hybrid: linear-gradient(135deg, var(--science-primary) 0%, var(--earth-primary) 100%);
+  --grad-soft: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg-main) 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Organic Shapes & Topographic Textures */
+.bg-topo {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f172a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.organic-blob {
+  position: absolute;
+  filter: blur(80px);
+  opacity: 0.4;
+  border-radius: 50%;
+  z-index: -1;
+  animation: blobFloat 20s infinite alternate ease-in-out;
+}
+
+.blob-medical {
+  background: var(--science-secondary);
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  left: -200px;
+}
+
+.blob-agro {
+  background: var(--earth-secondary);
+  width: 550px;
+  height: 550px;
+  bottom: -150px;
+  right: -100px;
+}
+
+@keyframes blobFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(50px, 80px) scale(1.1); }
+}
+
+/* Gradient Text Utilities */
+.text-gradient {
+  background: var(--grad-hybrid);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Navigation Utilities */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: var(--grad-hybrid);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile Drawer Fix */
+#mobileDrawer.open {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+/* Glass Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom Shape Divider */
+.custom-shape-divider-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.custom-shape-divider-bottom svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 90px;
+}
+.custom-shape-divider-bottom .shape-fill {
+  fill: #ffffff;
+}
