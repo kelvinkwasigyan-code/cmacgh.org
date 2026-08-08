@@ -81,7 +81,8 @@
         </button>
       </div>
     </div>
-      <!-- Mobile Side Drawer Overlay -->
+  </header>
+    <!-- Mobile Side Drawer Overlay -->
     <div id="mobileDrawerOverlay" class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
 
     <!-- Mobile Side Drawer -->
@@ -110,7 +111,6 @@
           class="block w-full text-center mt-6 px-6 py-3 text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 shadow-md">Connect With Us</a>
       </nav>
     </div>
-  </header>
 
   <main>
     <!-- 3. HERO SECTION (Organic/Hybrid) -->
@@ -155,11 +155,11 @@
     <!-- 4. ABOUT SECTION -->
     <section id="about" class="py-24 bg-white relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- BLOCK 1: WHO WE ARE -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
           <div>
             <span class="text-xs font-bold text-sky-600 uppercase tracking-widest">Who We Are</span>
-            <h2 class="text-4xl font-extrabold text-slate-900 mt-3 mb-6 leading-tight">Advancing Computing Solutions for
-              National Growth</h2>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-3 mb-6 leading-tight">Advancing Computing Solutions for National Growth</h2>
             <p class="text-slate-600 text-lg leading-relaxed mb-6">
               The <strong>Centre for Medical and Agro Computing (CMAC Ghana)</strong> serves as an institutional hub
               dedicated to deploying computational intelligence and specialized IT infrastructure.
@@ -188,7 +188,7 @@
             </div>
           </div>
 
-          <!-- Imagery / Cards -->
+          <!-- WHO WE ARE IMAGERY -->
           <div class="relative">
             <div
               class="absolute inset-0 bg-gradient-to-tr from-emerald-100 to-sky-100 rounded-[3rem] transform rotate-3 scale-105 -z-10">
@@ -207,6 +207,49 @@
               </div>
               <p class="text-xs text-slate-500">Evidence-based solutions driving sustainable impact.</p>
             </div>
+          </div>
+        </div>
+
+        <!-- BLOCK 2: OUR STORY -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <!-- OUR STORY IMAGERY (Left side) -->
+          <div class="relative order-2 lg:order-1">
+            <div
+              class="absolute inset-0 bg-gradient-to-tr from-emerald-100 to-sky-100 rounded-[3rem] transform -rotate-3 scale-105 -z-10">
+            </div>
+            <img src="https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&w=800&q=80"
+              alt="African Farmers" class="rounded-[3rem] shadow-xl object-cover h-[550px] w-full" />
+
+            <div
+              class="absolute -bottom-8 -right-8 bg-white p-6 rounded-3xl shadow-2xl border border-slate-100 max-w-xs animate-bounce"
+              style="animation-duration: 5s;">
+              <div class="flex items-center gap-4 mb-2">
+                <div
+                  class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl font-black">
+                  🌱</div>
+                <h4 class="font-bold text-slate-900">Agro Empowerment</h4>
+              </div>
+              <p class="text-xs text-slate-500">Equipping farmers with precision AI tools to scale impact.</p>
+            </div>
+          </div>
+
+          <!-- OUR STORY TEXT (Right side) -->
+          <div class="order-1 lg:order-2">
+            <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Our Story</span>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-3 mb-6 leading-tight">Why CMAC Ghana Exists</h2>
+            <p class="text-slate-600 text-lg leading-relaxed mb-5">
+              We founded C-MAC because we saw Africa being left behind in the global AI race. While artificial intelligence is moving at light speed in other parts of the world, the specific needs of our continent are being ignored and its data is being underutilized. We decided to change that narrative from within.
+            </p>
+            <p class="text-slate-600 text-lg leading-relaxed mb-5">
+              C-MAC was established to ensure that the AI revolution is powered by African data and engineered by African minds. We recognized that if we did not build our own systems, we would remain consumers of technology that was not designed for us.
+            </p>
+            <p class="text-slate-600 text-lg leading-relaxed mb-8">
+              We are moving Africa from the sidelines to the centre of the AI era, creating tools that directly improve the lives of farmers and healthcare providers while ensuring our students are the ones writing the code for tomorrow.
+            </p>
+            
+            <blockquote class="border-l-4 border-emerald-500 pl-5 italic text-slate-800 font-semibold text-xl">
+              "Building African solutions with African intelligence"
+            </blockquote>
           </div>
         </div>
       </div>
@@ -1077,6 +1120,8 @@
     </div>
   </footer>
 
+  <!-- Safelist Tailwind dynamic classes -->
+  <div class="hidden translate-x-0 opacity-100 pointer-events-auto"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 
