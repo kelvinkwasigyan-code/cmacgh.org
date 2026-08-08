@@ -291,52 +291,17 @@ function initSimulator() {
    Contact & Collaboration Form Submission & Toast Alert
    ========================================================================== */
 function initContactForm() {
-  const form = document.getElementById('cmacContactForm');
-  const toast = document.getElementById('toastNotification');
-  const toastText = document.getElementById('toastMessageText');
+  const contactForm = document.querySelector('#contact form');
 
-  if (!form) return;
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const nameInput = document.getElementById('contactName');
-    const emailInput = document.getElementById('contactEmail');
-    const messageInput = document.getElementById('contactMessage');
-    const submitBtn = form.querySelector('button[type="submit"]');
-
-    if (!nameInput.value.trim() || !emailInput.value.trim() || !messageInput.value.trim()) {
-      showToast('Please fill in all required fields.', false);
-      return;
-    }
-
-    // Submit animation
-    const originalBtnHtml = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = `
-      <svg class="spin-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="10"/>
-      </svg>
-      Transmitting Inquiry...
-    `;
-
-    setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnHtml;
-      form.reset();
-
-      showToast(`Thank you, ${nameInput.value.trim()}! Your collaboration inquiry has been routed to the CMAC Academic Advisory team.`);
-    }, 1200);
-  });
-
-  function showToast(message, isSuccess = true) {
-    if (!toast) return;
-    if (toastText) toastText.textContent = message;
-    toast.style.borderColor = isSuccess ? 'var(--agro-primary)' : '#ef4444';
-    toast.classList.add('show');
-
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 5000);
+      // Show immediate confirmation message
+      alert('Thank you for reaching out to CMAC Ghana! Your message has been received.');
+      
+      // Reset form fields
+      contactForm.reset();
+    });
   }
 }

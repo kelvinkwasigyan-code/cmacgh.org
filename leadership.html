@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leadership | CMAC Ghana</title>
+  <meta name="description" content="Meet the leadership team driving innovation in medical and agro computing at CMAC Ghana." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased relative selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- GLOBAL AMBIENT BACKGROUND LAYER -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-slate-50">
+    <!-- Top Left Soft Blue Glow (Medical AI) -->
+    <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-blue-400/15 rounded-full blur-3xl"></div>
+    <!-- Middle Right Soft Emerald Glow (Agro Tech) -->
+    <div class="absolute top-1/3 -right-32 w-[500px] h-[500px] bg-emerald-400/15 rounded-full blur-3xl"></div>
+    <!-- Bottom Left Soft Indigo Glow (Compute/Infrastructure) -->
+    <div class="absolute -bottom-32 -left-20 w-[600px] h-[600px] bg-indigo-400/10 rounded-full blur-3xl"></div>
+    <!-- Technical Micro-Dot Grid Pattern -->
+    <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] opacity-50"></div>
+  </div>
+
+  <!-- 1. TOP UTILITY BAR (Clean & Organic) -->
+  <div class="bg-emerald-900 text-emerald-100 text-xs py-2.5 px-4 sm:px-6 lg:px-8 border-b border-emerald-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 font-medium">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center gap-1.5">🌱 Accra, Ghana</span>
+        <span class="flex items-center gap-1.5">✉️ info@cmacgh.org</span>
+        <span class="flex items-center gap-1.5">📞 +233 (0) 30 200 0000</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="/index.html#contact" class="hover:text-white transition-colors">Helpdesk</a>
+        <span class="text-emerald-700">|</span>
+        <a href="/index.html#contact" class="hover:text-white transition-colors">Portal Access</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN NAVIGATION HEADER -->
+  <header id="siteNav" class="sticky top-0 z-50 glass-panel border-b border-slate-200 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative">
+      <a href="/index.html" class="flex items-center space-x-3 py-2">
+        <img src="/Icon-192.png" alt="CMAC Ghana Logo" class="h-16 sm:h-20 w-auto object-contain" />
+        <div class="flex flex-col justify-center leading-tight">
+          <span class="text-base sm:text-lg tracking-tight text-slate-900">Centre for Medical</span>
+          <span class="text-base sm:text-lg tracking-tight text-slate-900">and Agro Computing</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+        <a href="/index.html#home" class="nav-link hover:text-slate-900">Home</a>
+        <a href="/publications.html" class="nav-link hover:text-slate-900">Publications</a>
+        <a href="/leadership.html" class="nav-link text-emerald-600 font-bold">Leadership</a>
+        <a href="/index.html#about" class="nav-link hover:text-slate-900">About</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="/index.html#contact"
+          class="hidden sm:inline-flex px-6 py-2.5 text-sm font-bold text-white bg-slate-900 rounded-full hover:bg-emerald-600 transition-colors shadow-sm">
+          Connect With Us
+        </a>
+        <button id="mobileToggleBtn" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 transition-colors"
+          aria-expanded="false" aria-label="Toggle navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Side Drawer Overlay -->
+    <div id="mobileDrawerOverlay" class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+    <!-- Mobile Side Drawer -->
+    <div id="mobileDrawer"
+      class="lg:hidden fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto">
+      
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <img src="/Icon-192.png" alt="CMAC Ghana" class="h-8 w-auto">
+          <span class="font-bold text-slate-900 text-sm">CMAC Ghana</span>
+        </div>
+        <button id="mobileCloseBtn" class="p-2 text-slate-500 hover:text-slate-900 transition-colors" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col px-6 py-8 space-y-6 text-base font-bold text-slate-700">
+        <a href="/index.html#home" class="nav-link block hover:text-emerald-600">Home</a>
+        <a href="/publications.html" class="nav-link block hover:text-emerald-600">Publications</a>
+        <a href="/leadership.html" class="nav-link block text-emerald-600">Leadership</a>
+        <a href="/index.html#about" class="nav-link block hover:text-emerald-600">About</a>
+        <a href="/index.html#contact"
+          class="block w-full text-center mt-6 px-6 py-3 text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 shadow-md">Connect With Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="min-h-screen">
+    <!-- C-MAC MANAGEMENT TEAM SECTION -->
+    <section id="leadership" class="py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+            C-MAC Management Team
+          </h1>
+          <p class="mt-4 text-slate-600 text-base font-medium">
+            Leadership driving innovation in medical and agro computing
+          </p>
+        </div>
+
+        <!-- Team Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+          <!-- Card 1: Justice Williams Asare, PhD -->
+          <a href="#director-profile"
+            class="bg-white/80 backdrop-blur-xs p-8 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col items-center text-center hover:border-blue-300 hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 group">
+            <!-- Profile Image -->
+            <div class="w-44 h-52 mb-6 rounded-xl overflow-hidden shadow-sm border border-slate-200">
+              <img src="/Justice-Asare.png.jpeg" alt="Justice Williams Asare, PhD"
+                class="w-full h-full object-cover object-center" />
+            </div>
+
+            <!-- Name & Title -->
+            <h3 class="text-xl font-bold text-blue-900 tracking-tight">
+              Justice Williams Asare, PhD
+            </h3>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1 mb-4">
+              Director General & Co-Founder
+            </p>
+
+            <!-- Bio -->
+            <p class="text-xs text-slate-600 leading-relaxed max-w-md mb-6">
+              Experienced computer systems expert with PhD in Computer Science and extensive research in medical
+              computing and data analysis.
+            </p>
+
+            <!-- Google Scholar Link Section -->
+            <div class="mt-auto pt-4 border-t border-slate-100 w-full flex flex-col items-center">
+              <p class="text-[11px] text-slate-500 font-medium mb-3 flex items-center gap-1">
+                <span>👇</span> Click Below to view full Google Scholar Profile
+              </p>
+              <div
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl border border-blue-200/60 transition-colors shadow-2xs">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 24a12 12 0 1 1 12-12 12.013 12.013 0 0 1-12 12zm0-22a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zM5.293 11.293a1 1 0 0 1 1.414 0L12 16.586l5.293-5.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 0 1 0-1.414z" />
+                </svg>
+                Google Scholar <span class="text-[10px]">↗</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 2: Nana Akwasi Asare -->
+          <a href="#deputy-director-profile"
+            class="bg-white/80 backdrop-blur-xs p-8 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col items-center text-center hover:border-amber-300 hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 group">
+            <!-- Profile Image -->
+            <div class="w-44 h-52 mb-6 rounded-xl overflow-hidden shadow-sm border border-slate-200">
+              <img src="/Kwesi-Asare.png.jpeg" alt="Nana Akwasi Asare"
+                class="w-full h-full object-cover object-center" />
+            </div>
+
+            <!-- Name & Title -->
+            <h3 class="text-xl font-bold text-amber-700 tracking-tight">
+              Nana Akwasi Asare
+            </h3>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1 mb-4">
+              Deputy Director & Co-Founder
+            </p>
+
+            <!-- Bio -->
+            <p class="text-xs text-slate-600 leading-relaxed max-w-md mb-6">
+              AI Research Engineer specializing in deep learning, computer vision, and NLP applications for healthcare
+              and agriculture.
+            </p>
+
+            <!-- Google Scholar Link Section -->
+            <div class="mt-auto pt-4 border-t border-slate-100 w-full flex flex-col items-center">
+              <p class="text-[11px] text-slate-500 font-medium mb-3 flex items-center gap-1">
+                <span>👇</span> Click Below to view full Google Scholar Profile
+              </p>
+              <div
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold rounded-xl border border-amber-200/60 transition-colors shadow-2xs">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 24a12 12 0 1 1 12-12 12.013 12.013 0 0 1-12 12zm0-22a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zM5.293 11.293a1 1 0 0 1 1.414 0L12 16.586l5.293-5.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 0 1 0-1.414z" />
+                </svg>
+                Google Scholar <span class="text-[10px]">↗</span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED EXECUTIVE PROFILE SECTION: DR. JUSTICE WILLIAMS ASARE -->
+    <section id="director-profile" class="py-16 bg-slate-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Profile Card Container -->
+        <div class="bg-[#ebf3fa] rounded-3xl p-8 md:p-12 border border-slate-200/80 shadow-xs">
+
+          <!-- Header Name & Title -->
+          <div class="mb-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-blue-950 tracking-tight">
+              Justice Williams Asare, PhD
+            </h2>
+            <p class="text-base sm:text-lg font-semibold text-blue-700/80 mt-1">
+              Director General & Co-Founder
+            </p>
+          </div>
+
+          <!-- Top Grid: Photo (Left) & Bio / Education (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10">
+
+            <!-- Left Column: Photo & Links -->
+            <div class="lg:col-span-4 flex flex-col items-center">
+              <div
+                class="w-full max-w-xs rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-900 mb-4">
+                <img src="/Justice-Asare.png.jpeg" alt="Justice Williams Asare, PhD"
+                  class="w-full h-auto object-cover" />
+              </div>
+
+              <!-- Quick External Link -->
+              <a href="https://scholar.google.com/citations?hl=en&user=a13Ycu0AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer"
+                class="w-full max-w-xs py-2.5 px-4 bg-white hover:bg-slate-50 text-blue-900 text-xs font-bold rounded-xl border border-slate-200 shadow-2xs flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-4 h-4 text-blue-700" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 24a12 12 0 1 1 12-12 12.013 12.013 0 0 1-12 12zm0-22a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zM5.293 11.293a1 1 0 0 1 1.414 0L12 16.586l5.293-5.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 0 1 0-1.414z" />
+                </svg>
+                Google Scholar Profile ↗
+              </a>
+            </div>
+
+            <!-- Right Column: Bio & Educational Background -->
+            <div class="lg:col-span-8 space-y-6">
+
+              <!-- Bio Paragraphs -->
+              <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                <p>
+                  Justice Williams Asare (PhD) is an experienced computer systems and information technology officer and
+                  a lecturer with a demonstrated history of working in education management and industrial experience as
+                  a data manager and analyst.
+                </p>
+                <p>
+                  He is skilled in computer networking, technical support, computer security, IT hardware support, and
+                  data analysis and management. Justice is a substantial operations professional.
+                </p>
+              </div>
+
+              <!-- Educational Background Section -->
+              <div class="pt-2">
+                <h3 class="text-lg font-bold text-blue-950 mb-4 flex items-center gap-2">
+                  <svg class="w-5 h-5 text-blue-700" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                  </svg>
+                  Educational Background:
+                </h3>
+
+                <ul class="space-y-3.5">
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-blue-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Doctor of Philosophy (PhD) in Computer Science</strong>
+                      <p class="text-xs text-slate-600 font-medium">Ghana Communication Technology University</p>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-blue-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Master of Philosophy (MPhil) in Computer Science</strong>
+                      <p class="text-xs text-slate-600 font-medium">University of Energy and Natural Resources</p>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-blue-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Bachelor of Science (BSc) in Computer Science</strong>
+                      <p class="text-xs text-slate-600 font-medium">Valley View University</p>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-blue-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Higher National Diploma in Computer Science</strong>
+                      <p class="text-xs text-slate-600 font-medium">Koforidua Polytechnic (now Koforidua Technical
+                        University)</p>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-blue-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Certificate of Completion in Cybersecurity
+                        Essentials</strong>
+                      <p class="text-xs text-slate-600 font-medium">Cisco Networking Academy</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Bottom Section: Research & Professional Experience -->
+          <div class="pt-8 border-t border-slate-300/70">
+            <h3 class="text-xl font-bold text-blue-950 mb-6">
+              Research & Professional Experience:
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <!-- Card 1: Research Focus -->
+              <div
+                class="bg-white/90 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-blue-900 font-bold text-sm mb-2">
+                  <span>🔬</span> Research Focus
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Data mining, machine learning, deep learning, medical computing, and medical imaging. Published
+                  several works on medical computing using deep learning and machine learning concepts.
+                </p>
+              </div>
+
+              <!-- Card 2: PhD Research -->
+              <div
+                class="bg-white/90 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-blue-900 font-bold text-sm mb-2">
+                  <span>🧬</span> PhD Research
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Thesis focused on developing a multi-architecture Convolutional Neural Network (CNN) for detecting
+                  iron deficiency anaemia in children using medical images.
+                </p>
+              </div>
+
+              <!-- Card 3: Professional Experience -->
+              <div
+                class="bg-white/90 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-blue-900 font-bold text-sm mb-2">
+                  <span>💼</span> Professional Experience
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Worked at the West African Examinations Council (WAEC) as a senior information technologist (data
+                  management and analyst) for almost a decade, utilizing essential IT tools for big data analytics.
+                </p>
+              </div>
+
+              <!-- Card 4: Academic Positions -->
+              <div
+                class="bg-white/90 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-blue-900 font-bold text-sm mb-2">
+                  <span>🏛️</span> Academic Positions
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Full-time lecturer at Koforidua Technical University and visiting faculty member at Ghana
+                  Communication Technology University and Methodist University Ghana.
+                </p>
+              </div>
+
+              <!-- Card 5: Publications -->
+              <div
+                class="bg-white/90 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-blue-900 font-bold text-sm mb-2">
+                  <span>📚</span> Publications
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Published over 20 peer-reviewed articles in reputable international journals, book chapters, and
+                  conferences indexed in Scopus, Web of Science, and Springer Nature.
+                </p>
+              </div>
+
+              <!-- Card 6: Academic Reviewing -->
+              <div
+                class="bg-white/90 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-2 text-blue-900 font-bold text-sm mb-2">
+                  <span>📝</span> Academic Reviewing
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Renowned reviewer for over 30 international peer-reviewed journals, including those indexed in Scopus,
+                  Web of Science, IEEE, DOAJ, and ESCI.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DETAILED EXECUTIVE PROFILE SECTION: NANA AKWASI ASARE -->
+    <section id="deputy-director-profile" class="py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Profile Card Container -->
+        <div class="bg-[#fef8ee] rounded-3xl p-8 md:p-12 border border-amber-200/80 shadow-xs">
+
+          <!-- Header Name & Title -->
+          <div class="mb-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-amber-950 tracking-tight">
+              Nana Akwasi Asare
+            </h2>
+            <p class="text-base sm:text-lg font-semibold text-amber-800 mt-1">
+              Deputy Director & Co-Founder
+            </p>
+          </div>
+
+          <!-- Top Grid: Photo (Left) & Bio (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10">
+
+            <!-- Left Column: Photo & Scholar Link -->
+            <div class="lg:col-span-4 flex flex-col items-center">
+              <div
+                class="w-full max-w-xs rounded-2xl overflow-hidden shadow-md border border-amber-200 bg-slate-900 mb-4">
+                <img src="/Kwesi-Asare.png.jpeg" alt="Nana Akwasi Asare" class="w-full h-auto object-cover" />
+              </div>
+
+              <!-- Quick External Link -->
+              <a href="https://scholar.google.com/citations?user=o8sZU4cAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
+                class="w-full max-w-xs py-2.5 px-4 bg-white hover:bg-amber-50 text-amber-950 text-xs font-bold rounded-xl border border-amber-200 shadow-2xs flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 24a12 12 0 1 1 12-12 12.013 12.013 0 0 1-12 12zm0-22a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zM5.293 11.293a1 1 0 0 1 1.414 0L12 16.586l5.293-5.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 0 1 0-1.414z" />
+                </svg>
+                Google Scholar Profile ↗
+              </a>
+            </div>
+
+            <!-- Right Column: Bio Paragraphs -->
+            <div class="lg:col-span-8 space-y-6">
+              <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                <p>
+                  Nana Akwasi Asare is Co-Founder and the Deputy Director of the Center for Medical and Agro-Computing
+                  (C-MAC), where he co-leads the development of practical AI solutions for healthcare and agriculture in
+                  low-resource settings.
+                </p>
+                <p>
+                  As an AI Research Engineer, he specializes in leveraging deep learning and computer vision for both
+                  the classification and segmentation of medical images, including CT and MRI scans for detecting
+                  diseases such as gastrointestinal polyps, brain tumors, pancreatic structures, and many more.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Section: Research Specialization & Agro Initiatives -->
+          <div class="pt-8 border-t border-amber-300/70">
+            <h3 class="text-xl font-bold text-amber-950 mb-6">
+              Research Specialization & Initiatives:
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <!-- Card 1: Medical Image AI & Computer Vision -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-amber-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-2">
+                  <span>🧠</span> Deep Learning & Medical Imaging
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Specializing in deep learning and computer vision techniques for the precise classification and
+                  segmentation of CT and MRI scans to detect gastrointestinal polyps, brain tumors, and pancreatic
+                  structures.
+                </p>
+              </div>
+
+              <!-- Card 2: Research Specialization -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-amber-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-2">
+                  <span>🔬</span> Diagnostic Accuracy & Explainability
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Focused on improving diagnostic accuracy and visual explainability for high-impact medical conditions
+                  including brain tumors, diabetic retinopathy, and various types of cancers.
+                </p>
+              </div>
+
+              <!-- Card 3: Agro Computing Initiatives -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-amber-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-2">
+                  <span>🌱</span> Agro-Computing & Outbreak Prediction
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Pioneering agro-computing initiatives by applying machine learning models to solve pressing global
+                  challenges, including crop disease detection and rabies outbreak prediction.
+                </p>
+              </div>
+
+              <!-- Card 4: Healthcare NLP & Accessibility -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-amber-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-2">
+                  <span>🤖</span> Clinical NLP & Medical Chatbots
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Integrating Natural Language Processing (NLP) to build accessible clinical tools like medical
+                  chatbots, ensuring advanced technology remains inclusive and scalable across Africa.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- DETAILED EXECUTIVE PROFILE SECTION: MR. EMMANUEL AKWAH KYEI -->
+    <section id="kyei-profile" class="py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Profile Card Container -->
+        <div class="bg-[#f0fdf4] rounded-3xl p-8 md:p-12 border border-emerald-200/80 shadow-xs">
+
+          <!-- Header Name & Title -->
+          <div class="mb-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-emerald-950 tracking-tight">
+              Mr. Emmanuel Akwah Kyei
+            </h2>
+            <p class="text-base sm:text-lg font-semibold text-emerald-800 mt-1">
+              Computer Scientist, Data Scientist & Academic Researcher
+            </p>
+          </div>
+
+          <!-- Top Grid: Photo (Left) & Bio (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10">
+
+            <!-- Left Column: Photo & Scholar Link -->
+            <div class="lg:col-span-4 flex flex-col items-center">
+              <div
+                class="w-full max-w-xs rounded-2xl overflow-hidden shadow-md border border-emerald-200 bg-slate-900 mb-4">
+                <img src="/emmanuel-kyei.jpeg" alt="Mr. Emmanuel Akwah Kyei"
+                  class="w-full h-auto object-cover object-top" />
+              </div>
+
+              <!-- Quick External Link -->
+              <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer"
+                class="w-full max-w-xs py-2.5 px-4 bg-white hover:bg-emerald-50 text-emerald-950 text-xs font-bold rounded-xl border border-emerald-200 shadow-2xs flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-4 h-4 text-emerald-700" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 24a12 12 0 1 1 12-12 12.013 12.013 0 0 1-12 12zm0-22a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zM5.293 11.293a1 1 0 0 1 1.414 0L12 16.586l5.293-5.293a1 1 0 1 1 1.414 1.414l-6 6a1 1 0 0 1-1.414 0l-6-6a1 1 0 0 1 0-1.414z" />
+                </svg>
+                Google Scholar Profile ↗
+              </a>
+            </div>
+
+            <!-- Right Column: Bio & Educational Background -->
+            <div class="lg:col-span-8 space-y-6">
+
+              <!-- Bio Paragraphs -->
+              <div class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                <p>
+                  Mr. Emmanuel Akwah Kyei is a computer scientist, data scientist, and academic researcher based in
+                  Ghana with comprehensive expertise in Artificial Intelligence, Data Science, and Extended Reality (XR)
+                  for STEM education. He is an experienced lecturer and researcher who applies AI and data-driven
+                  methods to enhance learning, innovation, and policy development.
+                </p>
+                <p>
+                  Alongside his academic work, he serves as an educational content creator promoting digital literacy
+                  and programming skills, and acts as a key stakeholder and strategist in Ghana's national AI policy
+                  initiatives. He is dedicated to advancing research, technology integration, and evidence-based
+                  solutions for education and development.
+                </p>
+              </div>
+
+              <!-- Educational Background Section -->
+              <div class="pt-2">
+                <h3 class="text-lg font-bold text-emerald-950 mb-4 flex items-center gap-2">
+                  <svg class="w-5 h-5 text-emerald-700" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                  </svg>
+                  Education & Certifications:
+                </h3>
+
+                <ul class="space-y-3">
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-emerald-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Master of Philosophy (MPhil) in Computer Science</strong>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-emerald-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Bachelor of Science (BSc) in Computer Science</strong>
+                    </div>
+                  </li>
+
+                  <li class="flex items-start gap-3 text-sm">
+                    <svg class="w-4 h-4 text-emerald-700 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                    </svg>
+                    <div>
+                      <strong class="font-bold text-slate-900">Professional Certifications & Training</strong>
+                      <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
+                        • Certification in Natural Language Processing<br />
+                        • Data Science Foundations & AI for Everyone<br />
+                        • Philosophy and Foundations of Artificial Intelligence<br />
+                        • Foundations of University Teaching and Research Excellence<br />
+                        • Technical Support Fundamentals<br />
+                        • Master Course in Corporate Governance and IT Governance
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Bottom Section: Research Areas & Experience -->
+          <div class="pt-8 border-t border-emerald-300/70">
+            <h3 class="text-xl font-bold text-emerald-950 mb-6">
+              Research Areas & Experience:
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <!-- Card 1: Professional Roles -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-emerald-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm mb-3">
+                  <span>💼</span> Professional Roles
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-700 font-medium">
+                  <li class="flex items-center gap-2"><span>•</span> Lecturer</li>
+                  <li class="flex items-center gap-2"><span>•</span> Co-Founder & Coding Instructor</li>
+                  <li class="flex items-center gap-2"><span>•</span> Data Scientist</li>
+                  <li class="flex items-center gap-2"><span>•</span> IT Technical Support</li>
+                  <li class="flex items-center gap-2"><span>•</span> Research and Teaching Assistant</li>
+                </ul>
+              </div>
+
+              <!-- Card 2: AI & Deep Learning -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-emerald-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm mb-2">
+                  <span>🤖</span> AI, Deep Learning & NLP
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Applying artificial intelligence, deep learning architectures, and Natural Language Processing (NLP)
+                  with computational linguistics to drive evidence-based solutions.
+                </p>
+              </div>
+
+              <!-- Card 3: Extended Reality (XR) for STEM -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-emerald-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm mb-2">
+                  <span>🥽</span> Extended Reality (XR) for STEM
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Researching and implementing Extended Reality (XR) applications in STEM education to enhance digital
+                  literacy, practical programming, and interactive learning.
+                </p>
+              </div>
+
+              <!-- Card 4: AI Policy Strategy & Green Computing -->
+              <div class="bg-white/90 p-6 rounded-2xl border border-emerald-200/80 shadow-2xs">
+                <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm mb-2">
+                  <span>🏛️</span> AI Policy & Green Computing
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Serving as a key stakeholder in Ghana's national AI policy governance and advocating for sustainable
+                  green computing strategies across higher education.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SHARED MISSION SECTION -->
+    <section id="shared-mission" class="py-16 bg-[#f4f7f6]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="mb-8">
+          <h2 class="text-3xl font-bold text-blue-900 tracking-tight">
+            Our Shared Mission
+          </h2>
+          <p class="text-slate-500 text-sm mt-1">
+            Building Africa's future through technology innovation
+          </p>
+        </div>
+
+        <!-- Mission Container -->
+        <div class="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-slate-100/80">
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-10">
+            Together, Justice Williams Asare (PhD) and Nana Akwasi Asare lead C-MAC with a shared vision of creating a
+            self-sustaining ecosystem where innovation in the lab translates directly to better outcomes in the
+            healthcare ecosystem and higher yields on the farm.
+          </p>
+
+          <!-- Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- Card 1 -->
+            <div
+              class="bg-slate-50/80 p-8 rounded-2xl border border-slate-200/60 shadow-xs hover:shadow-md transition-shadow">
+              <div class="w-12 h-12 rounded-full bg-blue-100/50 flex items-center justify-center mb-6 text-blue-800">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm-1 12H9v-2h2v-2h2v2h2v2h-2v2h-2v-2z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-blue-900 mb-3">Medical Computing Vision</h3>
+              <p class="text-[13px] text-slate-500 leading-relaxed font-medium">
+                Developing AI tools for early disease detection, improving diagnostic accuracy, and expanding access to
+                quality healthcare through indigenous solutions.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="bg-slate-50/80 p-8 rounded-2xl border border-slate-200/60 shadow-xs hover:shadow-md transition-shadow">
+              <div
+                class="w-12 h-12 rounded-full bg-emerald-100/50 flex items-center justify-center mb-6 text-emerald-600">
+                <!-- Tractor Icon -->
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M20 12h-2V7a1 1 0 00-1-1H9a1 1 0 00-1 1v2H5a1 1 0 00-1 1v4H2v3h2.18A3 3 0 0010 17h4a3 3 0 005.82 0H22v-3h-2zm-13 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm10 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm-7-9h6v3h-6V7z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-emerald-600 mb-3">Agro Computing Vision</h3>
+              <p class="text-[13px] text-slate-500 leading-relaxed font-medium">
+                Creating intelligent farming systems that increase crop yields, detect diseases early, and optimize
+                resource usage for sustainable agriculture.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 pt-20 pb-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div class="md:col-span-2">
+        <h4 class="text-white text-xl font-bold tracking-tight mb-4">
+          CMAC <span class="text-emerald-500">GHANA</span>
+        </h4>
+        <p class="text-sm leading-relaxed text-slate-500 max-w-md">
+          Dedicated to computational research, technical development, and health-agro technology integration across West
+          Africa.
+        </p>
+      </div>
+
+      <div>
+        <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-6">Explore</h5>
+        <ul class="space-y-3 text-sm font-medium text-slate-400">
+          <li><a href="/index.html#about" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+          <li><a href="/index.html#mandate" class="hover:text-emerald-400 transition-colors">Core Mandates</a></li>
+          <li><a href="/index.html#focus" class="hover:text-emerald-400 transition-colors">Focus Divisions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-6">Legal & Support</h5>
+        <ul class="space-y-3 text-sm font-medium text-slate-400">
+          <li><a href="/index.html#contact" class="hover:text-emerald-400 transition-colors">Contact Helpdesk</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs font-medium text-slate-600">
+      <p>&copy; 2026 CMAC Ghana. All rights reserved.</p>
+      <p class="mt-2 sm:mt-0">Earth & Science Redesign</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

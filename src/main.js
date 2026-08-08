@@ -57,24 +57,39 @@ function initNavigation() {
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobileToggleBtn');
   const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('mobileDrawerOverlay');
+  const closeBtn = document.getElementById('mobileCloseBtn');
 
   if (!toggleBtn || !drawer) return;
 
-  toggleBtn.addEventListener('click', () => {
-    drawer.classList.toggle('open');
-    const isOpen = drawer.classList.contains('open');
-    toggleBtn.setAttribute('aria-expanded', String(isOpen));
-    toggleBtn.innerHTML = isOpen 
-      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
-      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-  });
+  function toggleMenu(forceState) {
+    const isOpening = forceState !== undefined ? forceState : drawer.classList.contains('translate-x-full');
+    
+    if (isOpening) {
+      drawer.classList.remove('translate-x-full');
+      drawer.classList.add('translate-x-0');
+      if (overlay) {
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+        overlay.classList.add('opacity-100', 'pointer-events-auto');
+      }
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    } else {
+      drawer.classList.remove('translate-x-0');
+      drawer.classList.add('translate-x-full');
+      if (overlay) {
+        overlay.classList.remove('opacity-100', 'pointer-events-auto');
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+      }
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  toggleBtn.addEventListener('click', () => toggleMenu());
+  if (closeBtn) closeBtn.addEventListener('click', () => toggleMenu(false));
+  if (overlay) overlay.addEventListener('click', () => toggleMenu(false));
 
   drawer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      drawer.classList.remove('open');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-    });
+    link.addEventListener('click', () => toggleMenu(false));
   });
 }
 
