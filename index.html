@@ -34,43 +34,84 @@
 
   </div>
   <!-- 1. TOP UTILITY BAR (Clean & Organic) -->
-  <div class="bg-emerald-900 text-emerald-100 text-xs py-2.5 px-4 sm:px-6 lg:px-8 border-b border-emerald-800">
+  <div id="top" class="bg-emerald-900 text-emerald-100 text-xs py-2.5 px-4 sm:px-6 lg:px-8 border-b border-emerald-800">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 font-medium">
       <div class="flex items-center space-x-6">
         <span class="flex items-center gap-1.5">🌱 Accra, Ghana</span>
         <span class="flex items-center gap-1.5">✉️ info@cmacgh.org</span>
-        <span class="flex items-center gap-1.5">📞 +233 (0) 30 200 0000</span>
+        <span class="flex items-center gap-1.5">
+          📞
+          <a href="tel:+233246782166" class="hover:text-white transition-colors">+233 24 678 2166</a>
+          <span class="text-emerald-700/50">/</span>
+          <a href="tel:+233247592931" class="hover:text-white transition-colors">+233 24 759 2931</a>
+        </span>
       </div>
-      <div class="flex items-center space-x-4">
-        <a href="#contact" class="hover:text-white transition-colors">Helpdesk</a>
-        <span class="text-emerald-700">|</span>
-        <a href="#contact" class="hover:text-white transition-colors">Portal Access</a>
+      <div class="flex items-center space-x-2 text-emerald-200">
+        <span class="animate-pulse">📢</span>
+        <span><span class="font-bold text-white">Mentorship Applications</span> are now open!</span>
+        <a href="/mentorship.html"
+          class="ml-2 underline hover:text-white transition-colors font-bold text-emerald-400">Apply Now</a>
       </div>
     </div>
   </div>
 
   <!-- 2. MAIN NAVIGATION HEADER -->
-  <header id="siteNav" class="sticky top-0 z-50 glass-panel border-b border-slate-200 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative">
-      <a href="#" class="flex items-center space-x-3 py-2">
-        <!-- Increased height from h-12 to h-16 (or h-20 for an even bigger logo) -->
-        <img src="/Icon-192.png" alt="CMAC Ghana Logo" class="h-16 sm:h-20 w-auto object-contain" />
-        <div class="flex flex-col justify-center leading-tight">
-          <span class="text-base sm:text-lg tracking-tight text-slate-900">Centre for Medical</span>
-          <span class="text-base sm:text-lg tracking-tight text-slate-900">and Agro Computing</span>
+  <header id="siteNav" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
+      
+      <!-- Left: Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <img src="/Icon-192.png" alt="C-MAC Ghana Logo" class="h-10 sm:h-12 w-auto object-contain" onerror="this.src='/favicon.ico'" />
+        <div class="flex flex-col">
+          <span class="font-black text-slate-900 text-base sm:text-lg tracking-tight leading-none group-hover:text-blue-700 transition-colors">
+            C-MAC
+          </span>
+          <span class="text-[10px] font-bold text-slate-500 tracking-wider uppercase mt-1">
+            Centre for Medical &amp; Agro Computing
+          </span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-600">
-        <a href="#home" class="nav-link hover:text-slate-900">Home</a>
-        <a href="/publications.html" class="nav-link hover:text-slate-900">Publications</a>
-        <a href="/leadership.html" class="nav-link hover:text-slate-900">Leadership</a>
-        <a href="#about" class="nav-link hover:text-slate-900">About</a>
+      <!-- Center: Spacious Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-sm font-semibold text-slate-700">
+        <a href="#top" class="nav-link hover:text-blue-700 transition-colors py-1.5 border-b-2 border-transparent hover:border-blue-700">
+          Home
+        </a>
+        <a href="#about" class="nav-link hover:text-blue-700 transition-colors py-1.5 border-b-2 border-transparent hover:border-blue-700">
+          About
+        </a>
+        
+        <!-- Research Hub Tab -->
+        <a href="#research-hub" class="nav-link hover:text-blue-700 transition-colors py-1.5 border-b-2 border-transparent hover:border-blue-700 flex items-center gap-1.5">
+          Research Hub
+          <span class="px-1.5 py-0.5 bg-blue-50 text-blue-700 font-mono text-[10px] font-bold rounded border border-blue-200">
+            AI
+          </span>
+        </a>
+
+        <a href="/publications.html" class="nav-link hover:text-blue-700 transition-colors py-1.5 border-b-2 border-transparent hover:border-blue-700">
+          Publications
+        </a>
+        <a href="/leadership.html" class="nav-link hover:text-blue-700 transition-colors py-1.5 border-b-2 border-transparent hover:border-blue-700">
+          Team
+        </a>
+
+        <!-- Orange Mentorship Tab -->
+        <a 
+          href="/mentorship.html" 
+          class="text-orange-600 hover:text-orange-700 font-bold transition-colors py-1.5 border-b-2 border-transparent hover:border-orange-500 flex items-center gap-1.5"
+        >
+          Mentorship
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+        </a>
       </nav>
 
+      <!-- Right: CTA Button & Mobile Toggle -->
       <div class="flex items-center gap-4">
-        <a href="#contact"
-          class="hidden sm:inline-flex px-6 py-2.5 text-sm font-bold text-white bg-slate-900 rounded-full hover:bg-emerald-600 transition-colors shadow-sm">
+        <a 
+          href="#contact" 
+          class="hidden sm:inline-flex px-6 py-2.5 bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs sm:text-sm rounded-full shadow-md hover:shadow-lg transition-all duration-200"
+        >
           Connect With Us
         </a>
         <button id="mobileToggleBtn" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 transition-colors"
@@ -80,76 +121,250 @@
           </svg>
         </button>
       </div>
+
     </div>
   </header>
-    <!-- Mobile Side Drawer Overlay -->
-    <div id="mobileDrawerOverlay" class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+  <!-- Mobile Side Drawer Overlay -->
+  <div id="mobileDrawerOverlay"
+    class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none">
+  </div>
 
-    <!-- Mobile Side Drawer -->
-    <div id="mobileDrawer"
-      class="lg:hidden fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto">
-      
-      <!-- Drawer Header -->
-      <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
-        <div class="flex items-center gap-3">
-          <img src="/Icon-192.png" alt="CMAC Ghana" class="h-8 w-auto">
-          <span class="font-bold text-slate-900 text-sm">CMAC Ghana</span>
-        </div>
-        <button id="mobileCloseBtn" class="p-2 text-slate-500 hover:text-slate-900 transition-colors" aria-label="Close menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
+  <!-- Mobile Side Drawer -->
+  <div id="mobileDrawer"
+    class="lg:hidden fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto">
+
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="/Icon-192.png" alt="CMAC Ghana" class="h-8 w-auto">
+        <span class="font-bold text-slate-900 text-sm">CMAC Ghana</span>
       </div>
-
-      <nav class="flex flex-col px-6 py-8 space-y-6 text-base font-bold text-slate-700">
-        <a href="#home" class="nav-link block hover:text-emerald-600">Home</a>
-        <a href="/publications.html" class="nav-link block hover:text-emerald-600">Publications</a>
-        <a href="/leadership.html" class="nav-link block hover:text-emerald-600">Leadership</a>
-        <a href="#about" class="nav-link block hover:text-emerald-600">About</a>
-        <a href="#contact"
-          class="block w-full text-center mt-6 px-6 py-3 text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 shadow-md">Connect With Us</a>
-      </nav>
+      <button id="mobileCloseBtn" class="p-2 text-slate-500 hover:text-slate-900 transition-colors"
+        aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
     </div>
 
+    <nav class="flex flex-col px-6 py-8 space-y-6 text-base font-bold text-slate-700">
+      <a href="#top" class="nav-link block hover:text-emerald-600">Home</a>
+      <a href="#about" class="nav-link block hover:text-emerald-600">About</a>
+      <a href="#research-hub" class="nav-link flex items-center justify-between hover:text-emerald-600">
+        Research Hub
+        <span class="px-1.5 py-0.5 bg-blue-50 text-blue-700 font-mono text-[10px] font-bold rounded border border-blue-200">AI</span>
+      </a>
+      <a href="/publications.html" class="nav-link block hover:text-emerald-600">Publications</a>
+      <a href="/leadership.html" class="nav-link block hover:text-emerald-600">Team</a>
+      <a href="/mentorship.html"
+        class="px-3.5 py-2 text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100/80 border border-orange-200/80 font-bold rounded-xl transition-all flex items-center justify-between shadow-2xs">
+        Mentorship
+        <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+      </a>
+      <a href="#contact"
+        class="block w-full text-center mt-6 px-6 py-3 text-white bg-blue-900 rounded-xl hover:bg-blue-950 shadow-md">Connect
+        With Us</a>
+    </nav>
+  </div>
+
   <main>
-    <!-- 3. HERO SECTION (Organic/Hybrid) -->
-    <section id="home" class="relative pt-28 pb-40 overflow-hidden bg-slate-50 bg-topo">
-      <div class="organic-blob blob-medical"></div>
-      <div class="organic-blob blob-agro"></div>
+    <!-- HERO SECTION WITH FULL BACKGROUND IMAGE -->
+    <!-- CAROUSEL HERO BANNER -->
+    <section id="home"
+      class="relative min-h-[580px] sm:min-h-[85vh] flex items-center bg-slate-950 overflow-hidden group">
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="max-w-3xl mx-auto text-center">
-          <div
-            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm mb-8">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-xs font-bold uppercase tracking-widest text-slate-600">Data Meets Nature</span>
-          </div>
-          <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight leading-tight text-slate-900 mb-6">
-            Bridging <span class="text-gradient">Science</span> <br />& <span class="text-gradient">Agriculture</span>
-          </h1>
-          <p class="text-lg sm:text-xl text-slate-600 mb-10 leading-relaxed font-light">
-            Pioneering digital transformation across Ghana by integrating clinical informatics, high-performance
-            computing, and precision agro-technology.
-          </p>
-          <div class="flex flex-wrap justify-center gap-4">
-            <a href="#about"
-              class="px-8 py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-emerald-600 transition-all shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-1">
-              Explore Our Mission
-            </a>
+      <!-- SLIDE 1: COMPUTING & TECHNOLOGY -->
+      <div
+        class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100 z-10 flex items-center">
+        <!-- Background Image & Dark Overlay -->
+        <div
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
+          style="background-image: url('/hero-tech.jpg');"></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 backdrop-blur-[1px]">
+        </div>
 
+        <!-- Content -->
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-16 sm:pt-16 sm:pb-20">
+          <div class="max-w-3xl space-y-4 sm:space-y-6">
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide uppercase backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              Revolutionizing Healthcare with Artificial Intelligence
+            </div>
+
+            <h1 class="text-3xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.15]">
+              AI-Powered <span class="text-blue-400">Medical Diagnostics</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed font-normal max-w-2xl">
+              Our advanced AI algorithms assist healthcare professionals in early disease detection, medical image
+              analysis, and predictive diagnostics, saving lives across Africa.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#about"
+                class="px-7 py-3.5 text-sm font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-xl shadow-lg transition-all">
+                Our Founding Vision
+              </a>
+              <a href="/publications.html"
+                class="px-7 py-3.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
+                Research Papers ↗
+              </a>
+            </div>
+
+            <!-- Glass Badge -->
+            <div class="pt-4 max-w-md">
+              <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-lg border border-blue-400/30">
+                  💻</div>
+                <div>
+                  <h5 class="font-bold text-white text-xs sm:text-sm">Computing &amp; Tech</h5>
+                  <p class="text-[11px] text-slate-300">AI Models &amp; Edge Systems</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Organic Wave Divider -->
-      <div class="custom-shape-divider-bottom">
-        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-          <path
-            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,116.8,188.39,94.44C236.4,75.8,278.43,64.44,321.39,56.44Z"
-            class="shape-fill"></path>
-        </svg>
+      <!-- SLIDE 2: PRECISION AGRICULTURE -->
+      <div
+        class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 pointer-events-none z-0 flex items-center">
+        <!-- Background Image & Dark Overlay -->
+        <div
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
+          style="background-image: url('/hero-agro.jpg');"></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 backdrop-blur-[1px]">
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-16 sm:pt-16 sm:pb-20">
+          <div class="max-w-3xl space-y-4 sm:space-y-6">
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wide uppercase backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              SMART FARMING TECHNOLOGY
+            </div>
+
+            <h1 class="text-3xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.15]">
+              Transforming <span class="text-emerald-400">Precision Agriculture</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed font-normal max-w-2xl">
+              Combining satellite images and ground soil sensors to help farmers protect crops, increase harvests, and
+              secure local food supplies.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#about"
+                class="px-7 py-3.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-lg hover:shadow-emerald-500/25 transition-all">
+                Explore Agro Tech
+              </a>
+              <a href="#mentorship"
+                class="px-7 py-3.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
+                Join Mentorship ↗
+              </a>
+            </div>
+
+            <!-- Glass Badge -->
+            <div class="pt-4 max-w-md">
+              <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-lg border border-emerald-400/30">
+                  🌱</div>
+                <div>
+                  <h5 class="font-bold text-white text-xs sm:text-sm">Precision Agriculture</h5>
+                  <p class="text-[11px] text-slate-300">Satellite &amp; Soil Telemetry</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- SLIDE 3: SCIENCE & MEDICAL INTEGRATION -->
+      <div
+        class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 pointer-events-none z-0 flex items-center">
+        <!-- Background Image & Dark Overlay -->
+        <div
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
+          style="background-image: url('/hero-science.jpg');"></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 backdrop-blur-[1px]">
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-16 sm:pt-16 sm:pb-20">
+          <div class="max-w-3xl space-y-4 sm:space-y-6">
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 text-xs font-bold tracking-wide uppercase backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+              DATA FOR HEALTH &amp; FARMS
+            </div>
+
+            <h1 class="text-3xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.15]">
+              Bridging <span class="text-blue-400">Technology</span> &amp; <span
+                class="text-emerald-400">Agriculture</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed font-normal max-w-2xl">
+              Turning research into simple, practical digital tools that support local hospitals, health clinics, and
+              farming communities across Ghana.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#about"
+                class="px-7 py-3.5 text-sm font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-xl shadow-lg transition-all">
+                Our Founding Vision
+              </a>
+              <a href="#mentorship"
+                class="px-7 py-3.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
+                Get Involved ↗
+              </a>
+            </div>
+
+            <!-- Glass Badge -->
+            <div class="pt-4 max-w-md">
+              <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center font-bold text-lg border border-orange-400/30">
+                  🎯</div>
+                <div>
+                  <h5 class="font-bold text-white text-xs sm:text-sm">Research to Impact</h5>
+                  <p class="text-[11px] text-slate-300">African Medical &amp; Agro Computing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION ARROWS -->
+      <button id="hero-prev-btn"
+        class="hidden sm:flex absolute left-4 z-30 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-md transition-all text-sm font-bold hover:scale-105 items-center justify-center"
+        aria-label="Previous Slide">
+        ❮
+      </button>
+      <button id="hero-next-btn"
+        class="hidden sm:flex absolute right-4 z-30 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white backdrop-blur-md transition-all text-sm font-bold hover:scale-105 items-center justify-center"
+        aria-label="Next Slide">
+        ❯
+      </button>
+
+      <!-- SLIDE DOT INDICATORS -->
+      <div
+        class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-slate-900/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+        <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white transition-all" data-slide="0"
+          aria-label="Go to Slide 1"></button>
+        <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="1"
+          aria-label="Go to Slide 2"></button>
+        <button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" data-slide="2"
+          aria-label="Go to Slide 3"></button>
+      </div>
+
     </section>
 
     <!-- 4. ABOUT SECTION -->
@@ -159,7 +374,29 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
           <div>
             <span class="text-xs font-bold text-sky-600 uppercase tracking-widest">Who We Are</span>
-            <h2 class="text-4xl font-extrabold text-slate-900 mt-3 mb-6 leading-tight">Advancing Computing Solutions for National Growth</h2>
+            <h2 class="text-4xl font-extrabold text-slate-900 mt-3 mb-5 leading-tight">Advancing Computing Solutions for
+              National Growth</h2>
+
+            <div class="flex items-center gap-3 mb-8">
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 text-xs font-bold tracking-wider border border-sky-100 shadow-sm">
+                <svg class="w-3.5 h-3.5 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                  stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Founded 2025
+              </span>
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold tracking-wider border border-emerald-100 shadow-sm">
+                <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                  stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Registered 2026
+              </span>
+            </div>
             <p class="text-slate-600 text-lg leading-relaxed mb-6">
               The <strong>Centre for Medical and Agro Computing (CMAC Ghana)</strong> serves as an institutional hub
               dedicated to deploying computational intelligence and specialized IT infrastructure.
@@ -238,18 +475,176 @@
             <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Our Story</span>
             <h2 class="text-4xl font-extrabold text-slate-900 mt-3 mb-6 leading-tight">Why CMAC Ghana Exists</h2>
             <p class="text-slate-600 text-lg leading-relaxed mb-5">
-              We founded C-MAC because we saw Africa being left behind in the global AI race. While artificial intelligence is moving at light speed in other parts of the world, the specific needs of our continent are being ignored and its data is being underutilized. We decided to change that narrative from within.
+              We founded C-MAC because we saw Africa being left behind in the global AI race. While artificial
+              intelligence is moving at light speed in other parts of the world, the specific needs of our continent are
+              being ignored and its data is being underutilized. We decided to change that narrative from within.
             </p>
             <p class="text-slate-600 text-lg leading-relaxed mb-5">
-              C-MAC was established to ensure that the AI revolution is powered by African data and engineered by African minds. We recognized that if we did not build our own systems, we would remain consumers of technology that was not designed for us.
+              C-MAC was established to ensure that the AI revolution is powered by African data and engineered by
+              African minds. We recognized that if we did not build our own systems, we would remain consumers of
+              technology that was not designed for us.
             </p>
             <p class="text-slate-600 text-lg leading-relaxed mb-8">
-              We are moving Africa from the sidelines to the centre of the AI era, creating tools that directly improve the lives of farmers and healthcare providers while ensuring our students are the ones writing the code for tomorrow.
+              We are moving Africa from the sidelines to the centre of the AI era, creating tools that directly improve
+              the lives of farmers and healthcare providers while ensuring our students are the ones writing the code
+              for tomorrow.
             </p>
-            
+
             <blockquote class="border-l-4 border-emerald-500 pl-5 italic text-slate-800 font-semibold text-xl">
               "Building African solutions with African intelligence"
             </blockquote>
+          </div>
+        </div>
+
+        <!-- BLOCK 3: OUR PURPOSE -->
+        <div class="mt-32 relative">
+          <!-- Glassmorphism underlying blob -->
+          <div class="absolute inset-0 bg-gradient-to-r from-blue-500/40 to-sky-400/40 blur-3xl rounded-[3rem] -z-10">
+          </div>
+
+          <div class="text-center max-w-3xl mx-auto mb-12 relative z-10">
+            <span class="text-xs font-bold text-blue-700 uppercase tracking-widest block mb-2">Institutional Framework</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Our Aim, Mission &amp; Vision
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+            <!-- Aim -->
+            <div
+              class="bg-gradient-to-br from-blue-950 via-emerald-900 to-amber-950 p-8 rounded-[2rem] border border-emerald-400/40 shadow-xl hover:shadow-2xl hover:shadow-emerald-500/20 hover:-translate-y-1 transition-all group flex flex-col">
+              <div
+                class="w-14 h-14 bg-emerald-500/20 text-emerald-300 rounded-2xl flex items-center justify-center text-2xl mb-6 border border-emerald-400/30 group-hover:bg-emerald-600 group-hover:text-white transition-colors shadow-sm">
+                🎯
+              </div>
+              <h3 class="font-bold text-2xl text-white mb-4">Our Aim</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-8 flex-grow">
+                To build the technological backbone for Ghana and Africa by deploying intelligent systems that maximize
+                medical accuracy and agricultural output. We are focused on turning complex research into practical,
+                scalable products that save lives and secure food sources.
+              </p>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Create self-sustaining innovation ecosystem</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Democratize access to advanced computing
+                    tools</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Translate lab innovation to real-world
+                    impact</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Mission -->
+            <div
+              class="bg-gradient-to-br from-emerald-950 via-blue-900 to-amber-950 p-8 rounded-[2rem] border border-blue-400/40 shadow-xl hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all group flex flex-col">
+              <div
+                class="w-14 h-14 bg-sky-500/20 text-sky-300 rounded-2xl flex items-center justify-center text-2xl mb-6 border border-sky-400/30 group-hover:bg-sky-600 group-hover:text-white transition-colors shadow-sm">
+                🚀
+              </div>
+              <h3 class="font-bold text-2xl text-white mb-4">Our Mission</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-8 flex-grow">
+                To ship cutting-edge AI solutions built for the African context and to provide direct mentorship to
+                university students. We are committed to scaling a workforce that is equipped to lead and sustain the
+                future of African medical and agro computing.
+              </p>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Build robust software and hardware solutions</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Foster community of thinkers and builders</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-sky-500/20 border border-sky-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Transition students from learning to professional
+                    excellence</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Vision -->
+            <div
+              class="bg-gradient-to-br from-amber-950 via-blue-950 to-emerald-950 p-8 rounded-[2rem] border border-amber-400/40 shadow-xl hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-1 transition-all group flex flex-col">
+              <div
+                class="w-14 h-14 bg-indigo-500/20 text-indigo-300 rounded-2xl flex items-center justify-center text-2xl mb-6 border border-indigo-400/30 group-hover:bg-indigo-600 group-hover:text-white transition-colors shadow-sm">
+                👁️
+              </div>
+              <h3 class="font-bold text-2xl text-white mb-4">Our Vision</h3>
+              <p class="text-slate-300 text-sm leading-relaxed mb-8 flex-grow">
+                To be the primary engine of AI innovation in Africa, recognized for transforming the continent through
+                bold technology and local empowerment.
+              </p>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Power healthcare and agriculture with indigenous
+                    intelligence</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Make Africa a global leader in ethical
+                    computing</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <div class="w-6 h-6 rounded-full bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-3.5 h-3.5 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span class="text-sm text-slate-200 font-semibold">Cultivate world-class talent locally</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -266,45 +661,45 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <!-- Card 1 -->
           <div
-            class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 group">
+            class="bg-gradient-to-br from-blue-950 via-emerald-900 to-amber-950 p-8 rounded-[2rem] border border-emerald-400/40 shadow-xl hover:shadow-2xl hover:shadow-emerald-500/20 hover:-translate-y-1 transition-all group">
             <div
-              class="w-14 h-14 bg-sky-50 text-sky-600 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+              class="w-14 h-14 bg-emerald-500/20 text-emerald-300 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 border border-emerald-400/30 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
               1</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Research & Dev</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">Applied computational research to solve pressing
+            <h3 class="font-bold text-xl text-white mb-3">Research &amp; Dev</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">Applied computational research to solve pressing
               challenges in health data and crop diagnostics.</p>
           </div>
 
           <!-- Card 2 -->
           <div
-            class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 group">
+            class="bg-gradient-to-br from-emerald-950 via-blue-900 to-amber-950 p-8 rounded-[2rem] border border-blue-400/40 shadow-xl hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all group">
             <div
-              class="w-14 h-14 bg-emerald-50 text-emerald-600 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              class="w-14 h-14 bg-blue-500/20 text-blue-300 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 border border-blue-400/30 group-hover:bg-blue-600 group-hover:text-white transition-colors">
               2</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Capacity Building</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">Delivering hands-on technical training and IT workshops
+            <h3 class="font-bold text-xl text-white mb-3">Capacity Building</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">Delivering hands-on technical training and IT workshops
               for healthcare and agro specialists.</p>
           </div>
 
           <!-- Card 3 -->
           <div
-            class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 group">
+            class="bg-gradient-to-br from-amber-950 via-emerald-900 to-blue-950 p-8 rounded-[2rem] border border-amber-400/40 shadow-xl hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-1 transition-all group">
             <div
-              class="w-14 h-14 bg-sky-50 text-sky-600 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+              class="w-14 h-14 bg-amber-500/20 text-amber-300 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 border border-amber-400/30 group-hover:bg-amber-600 group-hover:text-white transition-colors">
               3</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Systems Integration</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">Designing and integrating secure cloud, database, and
+            <h3 class="font-bold text-xl text-white mb-3">Systems Integration</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">Designing and integrating secure cloud, database, and
               mobile network platforms.</p>
           </div>
 
           <!-- Card 4 -->
           <div
-            class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 group">
+            class="bg-gradient-to-br from-blue-950 via-amber-900 to-emerald-950 p-8 rounded-[2rem] border border-sky-400/40 shadow-xl hover:shadow-2xl hover:shadow-sky-500/20 hover:-translate-y-1 transition-all group">
             <div
-              class="w-14 h-14 bg-emerald-50 text-emerald-600 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              class="w-14 h-14 bg-sky-500/20 text-sky-300 font-bold rounded-2xl flex items-center justify-center text-xl mb-6 border border-sky-400/30 group-hover:bg-sky-600 group-hover:text-white transition-colors">
               4</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Policy & Advisory</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">Advising governmental bodies on digital transformation
+            <h3 class="font-bold text-xl text-white mb-3">Policy &amp; Advisory</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">Advising governmental bodies on digital transformation
               strategies and data governance.</p>
           </div>
         </div>
@@ -327,88 +722,88 @@
 
           <!-- Glass Accent Card 1: Medical Computing -->
           <div
-            class="relative bg-gradient-to-b from-blue-50/50 via-white to-white rounded-3xl p-7 border border-blue-100/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+            class="relative bg-gradient-to-br from-blue-950 via-emerald-900 to-amber-950 rounded-3xl p-7 border border-blue-400/40 shadow-xl hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all flex flex-col justify-between">
             <div>
               <div
-                class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg mb-5 shadow-xs">
+                class="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-lg mb-5 border border-blue-400/30 shadow-xs">
                 🔬
               </div>
 
-              <span class="text-[10px] font-extrabold text-blue-700 tracking-widest uppercase block mb-1">
+              <span class="text-[10px] font-extrabold text-blue-300 tracking-widest uppercase block mb-1">
                 Medical Computing
               </span>
 
-              <h3 class="text-base font-bold text-slate-900 mb-2 leading-snug">
+              <h3 class="text-base font-bold text-white mb-2 leading-snug">
                 Multi-Architecture CNN for Anemia Screening
               </h3>
 
-              <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              <p class="text-slate-300 text-xs leading-relaxed mb-6">
                 Deep learning model utilizing conjunctival micro-vasculature imagery for real-time pediatric iron
                 deficiency screening.
               </p>
             </div>
 
             <a href="#"
-              class="w-full py-2.5 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs rounded-xl text-center transition-colors shadow-2xs">
+              class="w-full py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs rounded-xl text-center transition-colors backdrop-blur-md">
               View Full Case Study
             </a>
           </div>
 
           <!-- Glass Accent Card 2: Agro Analytics -->
           <div
-            class="relative bg-gradient-to-b from-emerald-50/50 via-white to-white rounded-3xl p-7 border border-emerald-100/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+            class="relative bg-gradient-to-br from-emerald-950 via-blue-900 to-amber-950 rounded-3xl p-7 border border-emerald-400/40 shadow-xl hover:shadow-2xl hover:shadow-emerald-500/20 hover:-translate-y-1 transition-all flex flex-col justify-between">
             <div>
               <div
-                class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg mb-5 shadow-xs">
+                class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-lg mb-5 border border-emerald-400/30 shadow-xs">
                 🌾
               </div>
 
-              <span class="text-[10px] font-extrabold text-emerald-700 tracking-widest uppercase block mb-1">
+              <span class="text-[10px] font-extrabold text-emerald-300 tracking-widest uppercase block mb-1">
                 Agro Analytics
               </span>
 
-              <h3 class="text-base font-bold text-slate-900 mb-2 leading-snug">
+              <h3 class="text-base font-bold text-white mb-2 leading-snug">
                 Satellite Remote Sensing Cocoa Yield Model
               </h3>
 
-              <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              <p class="text-slate-300 text-xs leading-relaxed mb-6">
                 Integrating GIS satellite multispectral telemetry with ground-level soil moisture micro-controllers
                 across Ashanti cocoa belts.
               </p>
             </div>
 
             <a href="#"
-              class="w-full py-2.5 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs rounded-xl text-center transition-colors shadow-2xs">
+              class="w-full py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs rounded-xl text-center transition-colors backdrop-blur-md">
               View Full Case Study
             </a>
           </div>
 
           <!-- Glass Accent Card 3: Hardware & IoT -->
           <div
-            class="relative bg-gradient-to-b from-amber-50/50 via-white to-white rounded-3xl p-7 border border-amber-100/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+            class="relative bg-gradient-to-br from-amber-950 via-blue-900 to-emerald-950 rounded-3xl p-7 border border-amber-400/40 shadow-xl hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-1 transition-all flex flex-col justify-between">
             <div>
               <div
-                class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg mb-5 shadow-xs">
+                class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-lg mb-5 border border-amber-400/30 shadow-xs">
                 📡
               </div>
 
-              <span class="text-[10px] font-extrabold text-amber-700 tracking-widest uppercase block mb-1">
-                Hardware & IOT
+              <span class="text-[10px] font-extrabold text-amber-300 tracking-widest uppercase block mb-1">
+                Hardware &amp; IOT
               </span>
 
-              <h3 class="text-base font-bold text-slate-900 mb-2 leading-snug">
+              <h3 class="text-base font-bold text-white mb-2 leading-snug">
                 Edge Computing Soil Telemetry Nodes
               </h3>
 
-              <p class="text-slate-600 text-xs leading-relaxed mb-6">
+              <p class="text-slate-300 text-xs leading-relaxed mb-6">
                 Low-power micro-controller hardware nodes deployed for continuous nitrogen, phosphorus, and moisture
                 data acquisition.
               </p>
             </div>
 
             <a href="#"
-              class="w-full py-2.5 bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 font-bold text-xs rounded-xl text-center transition-colors shadow-2xs">
-              View Specs & Logs
+              class="w-full py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs rounded-xl text-center transition-colors backdrop-blur-md">
+              View Specs &amp; Logs
             </a>
           </div>
 
@@ -427,7 +822,7 @@
         <!-- Section Title -->
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-xs font-bold text-sky-600 uppercase tracking-widest">Knowledge Base</span>
-          <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Research & Publications Hub</h2>
+          <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Research Hub</h2>
           <p class="mt-3 text-slate-600 text-sm">Search and filter through CMAC Ghana’s technical papers, policy briefs,
             and computational studies.</p>
         </div>
@@ -507,8 +902,7 @@
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
                 <span class="text-slate-400 font-medium">Research Project</span>
-                <a href="#" class="font-bold text-emerald-600 hover:underline flex items-center gap-1">View Details
-                  ➔</a>
+                <button type="button" onclick="openDetailsDrawer('anemia-cnn')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
               </div>
             </div>
           </div>
@@ -548,8 +942,7 @@
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
                 <span class="text-slate-400 font-medium">Data Modeling</span>
-                <a href="#" class="font-bold text-emerald-600 hover:underline flex items-center gap-1">View Details
-                  ➔</a>
+                <button type="button" onclick="openDetailsDrawer('predictive-analytics')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
               </div>
             </div>
           </div>
@@ -588,8 +981,7 @@
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
                 <span class="text-slate-400 font-medium">Platform Dev</span>
-                <a href="#" class="font-bold text-emerald-600 hover:underline flex items-center gap-1">View Details
-                  ➔</a>
+                <button type="button" onclick="openDetailsDrawer('health-db')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
               </div>
             </div>
           </div>
@@ -628,8 +1020,7 @@
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
                 <span class="text-slate-400 font-medium">IoT Systems</span>
-                <a href="#" class="font-bold text-emerald-600 hover:underline flex items-center gap-1">View Details
-                  ➔</a>
+                <button type="button" onclick="openDetailsDrawer('soil-telemetry')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
               </div>
             </div>
           </div>
@@ -669,8 +1060,7 @@
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
                 <span class="text-slate-400 font-medium">Computer Vision</span>
-                <a href="#" class="font-bold text-emerald-600 hover:underline flex items-center gap-1">View Details
-                  ➔</a>
+                <button type="button" onclick="openDetailsDrawer('cocoa-yield')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
               </div>
             </div>
           </div>
@@ -709,8 +1099,7 @@
               </div>
               <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
                 <span class="text-slate-400 font-medium">Data Modeling</span>
-                <a href="#" class="font-bold text-emerald-600 hover:underline flex items-center gap-1">View Details
-                  ➔</a>
+                <button type="button" onclick="openDetailsDrawer('climate-ai')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
               </div>
             </div>
           </div>
@@ -1000,8 +1389,6 @@
     <!-- Leadership section moved to leadership.html -->
 
 
-
-
     <!-- 9. CONTACT SECTION -->
     <section id="contact" class="py-24 bg-slate-900 text-white relative">
       <div class="absolute inset-0 bg-topo opacity-10 filter invert"></div>
@@ -1119,6 +1506,138 @@
       <p class="mt-2 sm:mt-0">Earth & Science Redesign</p>
     </div>
   </footer>
+
+  <!-- CITATION MODAL -->
+  <div 
+    id="citation-modal" 
+    class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    <div 
+      id="citation-modal-card"
+      class="bg-white rounded-3xl p-6 sm:p-8 max-w-xl w-full mx-4 border border-slate-200/90 shadow-2xl transform scale-95 transition-transform duration-300"
+    >
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-wider block">Academic Reference</span>
+          <h3 class="text-lg font-bold text-slate-900">Cite Research Paper</h3>
+        </div>
+        <button 
+          id="close-citation-btn" 
+          class="text-slate-400 hover:text-slate-800 p-1.5 rounded-xl hover:bg-slate-100 transition-colors text-xs font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Format Tabs (BibTeX, APA, IEEE) -->
+      <div class="flex gap-2 my-4 bg-slate-100 p-1 rounded-xl font-mono text-xs font-bold text-slate-600">
+        <button class="cite-tab-btn flex-1 py-2 rounded-lg bg-white text-blue-700 shadow-2xs" data-format="bibtex">BibTeX</button>
+        <button class="cite-tab-btn flex-1 py-2 rounded-lg hover:text-slate-900" data-format="apa">APA</button>
+        <button class="cite-tab-btn flex-1 py-2 rounded-lg hover:text-slate-900" data-format="ieee">IEEE</button>
+      </div>
+
+      <!-- Citation Box -->
+      <div class="relative bg-slate-900 text-slate-100 font-mono text-xs p-4 rounded-2xl overflow-x-auto my-3 leading-relaxed border border-slate-800">
+        <pre id="citation-content" class="whitespace-pre-wrap break-all select-all text-slate-300"></pre>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="flex items-center justify-between pt-3">
+        <span id="copy-status" class="text-xs font-semibold text-emerald-600 opacity-0 transition-opacity">
+          ✓ Copied to clipboard!
+        </span>
+        <button 
+          id="copy-citation-btn" 
+          class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2"
+        >
+          📋 Copy Citation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT RESEARCH DETAILS DRAWER -->
+  <div 
+    id="drawer-backdrop" 
+    class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <aside 
+    id="details-drawer" 
+    class="fixed top-0 right-0 z-50 h-full w-full sm:w-[540px] bg-white/95 backdrop-blur-xl border-l border-slate-200/90 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto flex flex-col justify-between p-6 sm:p-8"
+  >
+    <div>
+      <!-- Top Bar: Category & Close -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <span id="drawer-category" class="px-2.5 py-1 bg-blue-50 text-blue-700 font-mono text-[10px] font-bold uppercase tracking-widest rounded border border-blue-200">
+          MEDICAL COMPUTING
+        </span>
+        <button 
+          id="close-drawer-btn" 
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center font-bold text-sm transition-colors"
+          aria-label="Close drawer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Paper Title & Metadata -->
+      <div class="mt-6">
+        <span id="drawer-id" class="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider block mb-2">ID // MED-2026-CNN</span>
+        <h2 id="drawer-title" class="text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          Multi-Architecture CNN for Pediatric Anemia Screening
+        </h2>
+        
+        <!-- Status Badge & Date -->
+        <div class="flex items-center gap-3 mt-4 text-xs font-mono">
+          <span id="drawer-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            VERIFIED
+          </span>
+          <span class="text-slate-300">•</span>
+          <span id="drawer-date" class="text-slate-500 font-medium">JULY 2026</span>
+        </div>
+      </div>
+
+      <!-- Metrics Grid -->
+      <div id="drawer-metrics" class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 font-mono text-xs my-6">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Detailed Abstract / Overview -->
+      <div class="space-y-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
+        <h4 class="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">Technical Summary &amp; Methodology</h4>
+        <p id="drawer-description" class="bg-slate-50/50 p-4 rounded-2xl border border-slate-100 text-slate-600">
+          Detailed methodology and deployment overview will render here.
+        </p>
+      </div>
+
+      <!-- Citation & DOI Box -->
+      <div class="mt-6 p-4 rounded-2xl bg-blue-50/50 border border-blue-100/80 font-mono text-xs">
+        <span class="text-[10px] font-bold text-blue-700 uppercase tracking-wider block mb-1">Persistent Identifier</span>
+        <p id="drawer-doi" class="text-slate-800 font-semibold select-all">DOI: 10.1016/j.cmac.med.01</p>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="pt-6 border-t border-slate-100 flex items-center gap-3 mt-8">
+      <button 
+        id="drawer-cite-btn" 
+        class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2"
+      >
+        <span>❝</span> Cite Paper
+      </button>
+      <a 
+        id="drawer-download-link" 
+        href="#" 
+        target="_blank"
+        class="flex-1 py-3 px-4 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 shadow-md"
+      >
+        📥 Download PDF
+      </a>
+    </div>
+  </aside>
 
   <!-- Safelist Tailwind dynamic classes -->
   <div class="hidden translate-x-0 opacity-100 pointer-events-auto"></div>

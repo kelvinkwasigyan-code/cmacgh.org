@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initHeroCarousel();
   initNavigation();
   initPillarTabs();
   initMetricCounters();
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSimulator();
   initContactForm();
   initMobileMenu();
+  initMentorshipForm();
 });
 
 /* ==========================================================================
@@ -305,3 +307,137 @@ function initContactForm() {
     });
   }
 }
+
+/* ==========================================================================
+   Mentorship Sign-Up Form Logic
+   ========================================================================== */
+function initMentorshipForm() {
+  // WHATSAPP MENTORSHIP SUBMISSION HANDLER
+  const mentorshipForm = document.getElementById('mentorship-form');
+
+  if (mentorshipForm) {
+    mentorshipForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // 1. Enter client's phone number in international format without '+' or spaces (e.g., 233241234567)
+      const phoneNumber = "233246782166"; 
+
+      // 2. Capture form input values
+      const fullName = mentorshipForm.querySelector('input[type="text"]').value.trim();
+      const email = mentorshipForm.querySelector('input[type="email"]').value.trim();
+      const institution = mentorshipForm.querySelectorAll('input[type="text"]')[1].value.trim();
+      const trackSelect = mentorshipForm.querySelector('select');
+      const selectedTrack = trackSelect.options[trackSelect.selectedIndex].text;
+      const statement = mentorshipForm.querySelector('textarea').value.trim();
+
+      // 3. Build formatted message
+      const message = 
+        `🎓 *NEW MENTORSHIP APPLICATION - CMAC GHANA*\n\n` +
+        `👤 *Name:* ${fullName}\n` +
+        `📧 *Email:* ${email}\n` +
+        `🏫 *Institution:* ${institution}\n` +
+        `📚 *Track:* ${selectedTrack}\n\n` +
+        `📝 *Statement of Interest:*\n${statement}`;
+
+      // 4. Encode text and open WhatsApp link
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      
+      window.open(whatsappUrl, '_blank');
+      
+      // Reset form fields
+      mentorshipForm.reset();
+    });
+  }
+}
+
+/* ==========================================================================
+   Hero Carousel Logic
+   ========================================================================== */
+function initHeroCarousel() {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  const prevBtn = document.getElementById('hero-prev-btn');
+  const nextBtn = document.getElementById('hero-next-btn');
+
+  if (slides.length === 0) return;
+
+  let currentSlide = 0;
+  let autoSlideTimer = null;
+
+  function showSlide(index) {
+    slides.forEach((slide, idx) => {
+      if (idx === index) {
+        slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+        slide.classList.add('opacity-100', 'z-10');
+      } else {
+        slide.classList.remove('opacity-100', 'z-10');
+        slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+      }
+    });
+
+    dots.forEach((dot, idx) => {
+      if (idx === index) {
+        dot.classList.remove('bg-white/30');
+        dot.classList.add('bg-white', 'w-6');
+      } else {
+        dot.classList.remove('bg-white', 'w-6');
+        dot.classList.add('bg-white/30');
+      }
+    });
+
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    const nextIndex = (currentSlide + 1) % slides.length;
+    showSlide(nextIndex);
+  }
+
+  function prevSlide() {
+    const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prevIndex);
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoSlideTimer = setInterval(nextSlide, 6000); // Transitions every 6 seconds
+  }
+
+  function stopAutoPlay() {
+    if (autoSlideTimer) clearInterval(autoSlideTimer);
+  }
+
+  // Event Listeners
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      startAutoPlay();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      startAutoPlay();
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      showSlide(idx);
+      startAutoPlay();
+    });
+  });
+
+  // Pause auto-play when hovering over carousel
+  const heroSection = document.getElementById('home');
+  if (heroSection) {
+    heroSection.addEventListener('mouseenter', stopAutoPlay);
+    heroSection.addEventListener('mouseleave', startAutoPlay);
+  }
+
+  // Initialize
+  showSlide(0);
+  startAutoPlay();
+}
+

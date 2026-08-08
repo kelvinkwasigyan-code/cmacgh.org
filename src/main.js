@@ -6,6 +6,7 @@
 import './style.css';
 
 document.addEventListener('DOMContentLoaded', () => {
+  initHeroCarousel();
   initNavigation();
   initPillarTabs();
   initMetricCounters();
@@ -13,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initMobileMenu();
   initResearchHub();
+  initCitationModal();
 });
 
 /* ==========================================================================
@@ -400,3 +402,440 @@ function initResearchHub() {
     filterCards();
   });
 }
+
+/* ==========================================================================
+   Hero Carousel Logic
+   ========================================================================== */
+function initHeroCarousel() {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  const prevBtn = document.getElementById('hero-prev-btn');
+  const nextBtn = document.getElementById('hero-next-btn');
+
+  if (slides.length === 0) return;
+
+  let currentSlide = 0;
+  let autoSlideTimer = null;
+
+  function showSlide(index) {
+    slides.forEach((slide, idx) => {
+      if (idx === index) {
+        slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+        slide.classList.add('opacity-100', 'z-10');
+      } else {
+        slide.classList.remove('opacity-100', 'z-10');
+        slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+      }
+    });
+
+    dots.forEach((dot, idx) => {
+      if (idx === index) {
+        dot.classList.remove('bg-white/30');
+        dot.classList.add('bg-white', 'w-6');
+      } else {
+        dot.classList.remove('bg-white', 'w-6');
+        dot.classList.add('bg-white/30');
+      }
+    });
+
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    const nextIndex = (currentSlide + 1) % slides.length;
+    showSlide(nextIndex);
+  }
+
+  function prevSlide() {
+    const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prevIndex);
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoSlideTimer = setInterval(nextSlide, 6000); // Transitions every 6 seconds
+  }
+
+  function stopAutoPlay() {
+    if (autoSlideTimer) clearInterval(autoSlideTimer);
+  }
+
+  // Event Listeners
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      startAutoPlay();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      startAutoPlay();
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      showSlide(idx);
+      startAutoPlay();
+    });
+  });
+
+  // Pause auto-play when hovering over carousel
+  const heroSection = document.getElementById('home');
+  if (heroSection) {
+    heroSection.addEventListener('mouseenter', stopAutoPlay);
+    heroSection.addEventListener('mouseleave', startAutoPlay);
+
+    // Mobile Touch Swipe Support (ignores vertical scrolling)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchEndX = 0;
+    let touchEndY = 0;
+
+    heroSection.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    heroSection.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].clientX;
+      touchEndY = e.changedTouches[0].clientY;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const deltaX = touchEndX - touchStartX;
+      const deltaY = touchEndY - touchStartY;
+      
+      // Ensure horizontal swipe intent (must be > 50px horizontal and 1.5x more than vertical distance)
+      if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+        if (deltaX < 0) {
+          nextSlide(); // Swipe Left
+        } else {
+          prevSlide(); // Swipe Right
+        }
+        startAutoPlay();
+      }
+    }
+  }
+
+  // Initialize
+  showSlide(0);
+  startAutoPlay();
+}
+
+/* ==========================================================================
+   Citation Modal Controller (BibTeX, APA, IEEE)
+   ========================================================================== */
+function initCitationModal() {
+  const modal = document.getElementById('citation-modal');
+  const modalCard = document.getElementById('citation-modal-card');
+  const closeBtn = document.getElementById('close-citation-btn');
+  const copyBtn = document.getElementById('copy-citation-btn');
+  const copyStatus = document.getElementById('copy-status');
+  const citationContent = document.getElementById('citation-content');
+  const citeTabs = document.querySelectorAll('.cite-tab-btn');
+  const citeTriggerBtns = document.querySelectorAll('.cite-paper-btn');
+
+  if (!modal || !citationContent) return;
+
+  let currentPaperData = {
+    title: "Application of machine learning approach for iron deficiency anaemia detection in children using conjunctiva images",
+    author: "Asare, J. W. et al.",
+    journal: "Informatics in Medicine Unlocked",
+    year: "2024",
+    volume: "45",
+    pages: "101452"
+  };
+
+  let activeFormat = 'bibtex';
+
+  function getCitations() {
+    return {
+      bibtex: `@article{asare${currentPaperData.year}anemia,
+  title={${currentPaperData.title}},
+  author={${currentPaperData.author}},
+  journal={${currentPaperData.journal}},
+  year={${currentPaperData.year}},
+  publisher={Elsevier}
+}`,
+      apa: `${currentPaperData.author} (${currentPaperData.year}). ${currentPaperData.title}. ${currentPaperData.journal}.`,
+      ieee: `${currentPaperData.author}, "${currentPaperData.title}," ${currentPaperData.journal}, ${currentPaperData.year}.`
+    };
+  }
+
+  function updateCitationText() {
+    const citations = getCitations();
+    citationContent.textContent = citations[activeFormat] || citations.bibtex;
+  }
+
+  function openModal(data) {
+    if (data) {
+      currentPaperData = { ...currentPaperData, ...data };
+    }
+    updateCitationText();
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+    if (modalCard) {
+      modalCard.classList.remove('scale-95');
+      modalCard.classList.add('scale-100');
+    }
+  }
+
+  function closeModal() {
+    modal.classList.remove('opacity-100');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    if (modalCard) {
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+    }
+  }
+
+  citeTriggerBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const title = btn.getAttribute('data-title') || "Application of machine learning approach for iron deficiency anaemia detection";
+      const author = btn.getAttribute('data-author') || "Asare, J. W., et al.";
+      const journal = btn.getAttribute('data-journal') || "CMAC Ghana Research Publications";
+      const year = btn.getAttribute('data-year') || "2026";
+      openModal({ title, author, journal, year });
+    });
+  });
+
+  citeTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      citeTabs.forEach(t => {
+        t.classList.remove('bg-white', 'text-blue-700', 'shadow-2xs');
+        t.classList.add('hover:text-slate-900');
+      });
+      tab.classList.remove('hover:text-slate-900');
+      tab.classList.add('bg-white', 'text-blue-700', 'shadow-2xs');
+      activeFormat = tab.getAttribute('data-format') || 'bibtex';
+      updateCitationText();
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const textToCopy = citationContent.textContent;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        if (copyStatus) {
+          copyStatus.classList.remove('opacity-0');
+          setTimeout(() => {
+            copyStatus.classList.add('opacity-0');
+          }, 3000);
+        }
+      });
+    });
+  }
+}
+
+/* ==========================================================================
+   Research Papers Dataset & Open Details Drawer Handler
+   ========================================================================== */
+const researchPapers = [
+  {
+    id: 'anemia-cnn',
+    title: 'A Hybrid Three-Layer Convolutional Neural Network Architecture for Detecting Anemia Using Clinical Images',
+    categoryLabel: 'Medical Computing',
+    status: 'VERIFIED',
+    date: 'JULY 2026',
+    doi: '10.1007/s44196-026-00123-x',
+    description: 'Proposing a novel, highly accurate CNN architecture designed for the rapid classification and non-invasive detection of anemia using standard clinical imaging.',
+    metrics: [
+      { label: 'Accuracy', value: '96.4%' },
+      { label: 'Citations', value: '48+' },
+      { label: 'Peer Rev.', value: 'Verified' }
+    ]
+  },
+  {
+    id: 'predictive-analytics',
+    title: 'Predictive Analytics for Health & Disease Progression',
+    categoryLabel: 'Medical Analytics',
+    status: 'PUBLISHED',
+    date: 'JUNE 2026',
+    doi: '10.1016/j.jbi.2026.104521',
+    description: 'Creating machine learning models to predict disease progression and treatment outcomes in resource-constrained clinics.',
+    metrics: [
+      { label: 'Model', value: 'XGBoost' },
+      { label: 'ROC-AUC', value: '0.94' },
+      { label: 'Deploy', value: 'Clinic Cloud' }
+    ]
+  },
+  {
+    id: 'health-db',
+    title: 'Secure Health Data Infrastructure',
+    categoryLabel: 'Systems',
+    status: 'DEPLOYED',
+    date: 'MAY 2026',
+    doi: '10.1109/TCSC.2026.331204',
+    description: 'Designing compliant, offline-first database systems for rural health centers.',
+    metrics: [
+      { label: 'Uptime', value: '99.9%' },
+      { label: 'Sync', value: 'Offline 1st' },
+      { label: 'Security', value: 'AES-256' }
+    ]
+  },
+  {
+    id: 'soil-telemetry',
+    title: 'Edge Computing Soil Telemetry Nodes',
+    categoryLabel: 'Agro IoT',
+    status: 'ACTIVE',
+    date: 'APRIL 2026',
+    doi: '10.1016/j.compag.2025.108920',
+    description: 'Low-power micro-controller hardware nodes deployed for continuous soil moisture and nutrient telemetry.',
+    metrics: [
+      { label: 'Battery', value: '3+ Years' },
+      { label: 'Range', value: '15 km' },
+      { label: 'Sensors', value: 'NPK + Moisture' }
+    ]
+  },
+  {
+    id: 'cocoa-yield',
+    title: 'Satellite Remote Sensing Cocoa Yield Model',
+    categoryLabel: 'Agro Vision',
+    status: 'VERIFIED',
+    date: 'MARCH 2026',
+    doi: '10.1080/01431161.2025.210453',
+    description: 'Integrating GIS satellite multispectral imagery with ground soil telemetry across Ashanti cocoa belts.',
+    metrics: [
+      { label: 'Resolution', value: '10m GIS' },
+      { label: 'Yield Est.', value: '92% Acc.' },
+      { label: 'Region', value: 'Ashanti' }
+    ]
+  },
+  {
+    id: 'climate-ai',
+    title: 'Micro-Climate Crop Advisory AI Engine',
+    categoryLabel: 'Agro AI',
+    status: 'LIVE',
+    date: 'FEBRUARY 2026',
+    doi: '10.1016/j.agsy.2026.103982',
+    description: 'AI predictive system translating localized weather patterns into actionable planting schedules for smallholder farmers.',
+    metrics: [
+      { label: 'Farmers', value: '12,000+' },
+      { label: 'Latency', value: '< 200ms' },
+      { label: 'Advisory', value: 'SMS / App' }
+    ]
+  }
+];
+
+// Global Citation Modal Trigger
+window.openCitationModal = function(paperId) {
+  const paper = researchPapers.find(p => p.id === paperId) || researchPapers[0];
+  const citeModal = document.getElementById('citation-modal');
+  const citationContent = document.getElementById('citation-content');
+  if (citeModal && citationContent) {
+    citationContent.textContent = `@article{asare2026${paper.id},
+  title={${paper.title}},
+  author={Asare, J. W., et al.},
+  journal={CMAC Ghana Research Hub},
+  year={2026},
+  doi={${paper.doi}}
+}`;
+    citeModal.classList.remove('opacity-0', 'pointer-events-none');
+    citeModal.classList.add('opacity-100');
+  }
+};
+
+// OPEN SLIDE-OUT DRAWER
+window.openDetailsDrawer = function(paperId) {
+  const paper = researchPapers.find(p => p.id === paperId);
+  if (!paper) return;
+
+  const backdrop = document.getElementById('drawer-backdrop');
+  const drawer = document.getElementById('details-drawer');
+  if (!drawer || !backdrop) return;
+
+  // Bind Data
+  const catEl = document.getElementById('drawer-category');
+  const idEl = document.getElementById('drawer-id');
+  const titleEl = document.getElementById('drawer-title');
+  const statusEl = document.getElementById('drawer-status');
+  const dateEl = document.getElementById('drawer-date');
+  const descEl = document.getElementById('drawer-description');
+  const doiEl = document.getElementById('drawer-doi');
+  const metricsContainer = document.getElementById('drawer-metrics');
+  const downloadLink = document.getElementById('drawer-download-link');
+
+  if (catEl) catEl.textContent = paper.categoryLabel;
+  if (idEl) idEl.textContent = `ID // ${paper.id.toUpperCase()}`;
+  if (titleEl) titleEl.textContent = paper.title;
+  if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${paper.status}`;
+  if (dateEl) dateEl.textContent = paper.date || 'AUGUST 2026';
+  if (descEl) descEl.textContent = paper.description;
+  if (doiEl) doiEl.textContent = `DOI: ${paper.doi}`;
+  if (downloadLink) downloadLink.href = 'https://www.researchgate.net/profile/Justice-Williams-Asare';
+
+  // Bind Metrics
+  if (metricsContainer && paper.metrics) {
+    metricsContainer.innerHTML = paper.metrics.map(m => `
+      <div class="flex flex-col bg-white p-2.5 rounded-xl border border-slate-200/60 text-center">
+        <span class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">${m.label}</span>
+        <span class="font-bold text-slate-900 text-xs mt-0.5">${m.value}</span>
+      </div>
+    `).join('');
+  }
+
+  // Bind Cite Button inside Drawer
+  const citeBtn = document.getElementById('drawer-cite-btn');
+  if (citeBtn) {
+    citeBtn.onclick = () => {
+      closeDetailsDrawer();
+      if (window.openCitationModal) {
+        window.openCitationModal(paper.id);
+      }
+    };
+  }
+
+  // Slide Drawer In & Darken Backdrop
+  backdrop.classList.remove('opacity-0', 'pointer-events-none');
+  backdrop.classList.add('opacity-100', 'pointer-events-auto');
+  
+  drawer.classList.remove('translate-x-full');
+  drawer.classList.add('translate-x-0');
+
+  // Prevent background scrolling while drawer is open
+  document.body.style.overflow = 'hidden';
+};
+
+// Aliased alias for compatibility
+window.openDetailsModal = window.openDetailsDrawer;
+
+// CLOSE SLIDE-OUT DRAWER
+function closeDetailsDrawer() {
+  const backdrop = document.getElementById('drawer-backdrop');
+  const drawer = document.getElementById('details-drawer');
+
+  if (!drawer || !backdrop) return;
+
+  backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+  backdrop.classList.add('opacity-0', 'pointer-events-none');
+
+  drawer.classList.remove('translate-x-0');
+  drawer.classList.add('translate-x-full');
+
+  // Re-enable background scrolling
+  document.body.style.overflow = '';
+}
+
+// Drawer Event Listeners Setup
+document.addEventListener('DOMContentLoaded', () => {
+  const closeBtn = document.getElementById('close-drawer-btn');
+  const backdrop = document.getElementById('drawer-backdrop');
+
+  if (closeBtn) closeBtn.addEventListener('click', closeDetailsDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDetailsDrawer);
+
+  // Close on Escape key press
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDetailsDrawer();
+  });
+});

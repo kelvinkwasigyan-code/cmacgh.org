@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentorship | CMAC Ghana</title>
+  <meta name="description"
+    content="Connect with seasoned researchers, data scientists, and engineers to build real-world AI solutions in medical informatics and precision agriculture." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased relative selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- GLOBAL AMBIENT BACKGROUND LAYER -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-slate-50">
+    <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-blue-400/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-[500px] h-[500px] bg-emerald-400/15 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-20 w-[600px] h-[600px] bg-indigo-400/10 rounded-full blur-3xl"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] opacity-50">
+    </div>
+  </div>
+
+  <!-- 1. TOP UTILITY BAR (Clean & Organic) -->
+  <div class="bg-emerald-900 text-emerald-100 text-xs py-2.5 px-4 sm:px-6 lg:px-8 border-b border-emerald-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 font-medium">
+      <div class="flex items-center space-x-6">
+        <span class="flex items-center gap-1.5">🌱 Accra, Ghana</span>
+        <span class="flex items-center gap-1.5">✉️ info@cmacgh.org</span>
+        <span class="flex items-center gap-1.5">
+          📞
+          <a href="tel:+233246782166" class="hover:text-white transition-colors">+233 24 678 2166</a>
+          <span class="text-emerald-700/50">/</span>
+          <a href="tel:+233247592931" class="hover:text-white transition-colors">+233 24 759 2931</a>
+        </span>
+      </div>
+      <div class="flex items-center space-x-2 text-emerald-200">
+        <span class="animate-pulse">📢</span>
+        <span><span class="font-bold text-white">Mentorship Applications</span> are now open!</span>
+        <a href="/mentorship.html" class="ml-2 underline hover:text-white transition-colors font-bold text-emerald-400">Apply Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN NAVIGATION HEADER -->
+  <header id="siteNav" class="sticky top-0 z-50 glass-panel border-b border-slate-200 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between relative">
+      <a href="/index.html" class="flex items-center space-x-3 py-2">
+        <img src="/Icon-192.png" alt="CMAC Ghana Logo" class="h-10 sm:h-12 w-auto object-contain" />
+        <div class="flex flex-col justify-center leading-tight">
+          <span class="text-base sm:text-lg tracking-tight text-slate-900">Centre for Medical</span>
+          <span class="text-base sm:text-lg tracking-tight text-slate-900">and Agro Computing</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+        <a href="/index.html#top" class="nav-link hover:text-slate-900">Home</a>
+        <a href="/index.html#about" class="nav-link hover:text-slate-900">About</a>
+        <a href="/publications.html" class="nav-link hover:text-slate-900">Publications</a>
+        <a href="/leadership.html" class="nav-link hover:text-slate-900">Team</a>
+        <a href="/mentorship.html"
+          class="px-3.5 py-1.5 text-yellow-600 hover:text-yellow-700 bg-yellow-50 hover:bg-yellow-100/80 border border-yellow-200/80 font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-2xs">
+          Mentorship
+          <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="/index.html#contact"
+          class="hidden sm:inline-flex px-6 py-2.5 text-sm font-bold text-white bg-blue-700 rounded-full hover:bg-blue-800 transition-colors shadow-sm">
+          Connect With Us
+        </a>
+        <button id="mobileToggleBtn" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 transition-colors"
+          aria-expanded="false" aria-label="Toggle navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Side Drawer Overlay -->
+  <div id="mobileDrawerOverlay"
+    class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none">
+  </div>
+
+  <!-- Mobile Side Drawer -->
+  <div id="mobileDrawer"
+    class="lg:hidden fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto">
+
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="/Icon-192.png" alt="CMAC Ghana" class="h-8 w-auto">
+        <span class="font-bold text-slate-900 text-sm">CMAC Ghana</span>
+      </div>
+      <button id="mobileCloseBtn" class="p-2 text-slate-500 hover:text-slate-900 transition-colors"
+        aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex flex-col px-6 py-8 space-y-6 text-base font-bold text-slate-700">
+      <a href="/index.html#top" class="nav-link block hover:text-emerald-600">Home</a>
+      <a href="/index.html#about" class="nav-link block hover:text-emerald-600">About</a>
+      <a href="/publications.html" class="nav-link block hover:text-emerald-600">Publications</a>
+      <a href="/leadership.html" class="nav-link block hover:text-emerald-600">Team</a>
+      <a href="/mentorship.html"
+        class="px-3.5 py-2 text-yellow-600 hover:text-yellow-700 bg-yellow-50 hover:bg-yellow-100/80 border border-yellow-200/80 font-bold rounded-xl transition-all flex items-center justify-between shadow-2xs">
+        Mentorship
+        <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+      </a>
+      <a href="/index.html#contact"
+        class="block w-full text-center mt-6 px-6 py-3 text-white bg-blue-700 rounded-xl hover:bg-blue-800 shadow-md">Connect
+        With Us</a>
+    </nav>
+  </div>
+
+  <main class="min-h-screen">
+    <!-- MENTORSHIP PROGRAM SECTION -->
+    <!-- MENTORSHIP PROGRAM SECTION (FIXED HIGH-CONTRAST CARDS) -->
+    <section id="mentorship" class="py-20 bg-slate-100/60 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold text-blue-700 uppercase tracking-widest block mb-2">Empowering Next-Gen
+            Talent</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            CMAC Ghana <span class="text-orange-600">Mentorship Program</span>
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            Connect with seasoned researchers, data scientists, and engineers to build real-world AI solutions in
+            medical informatics and precision agriculture.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Column: Program Tracks -->
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Available Mentorship Tracks:</h3>
+
+            <!-- Track 1: Medical AI (High-Contrast White Card) -->
+            <div
+              class="bg-white p-5 rounded-2xl border border-blue-200/80 shadow-md shadow-slate-200/60 hover:shadow-lg transition-all">
+              <div class="flex items-center gap-3 mb-2">
+                <span
+                  class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">🩺</span>
+                <h4 class="font-bold text-slate-900 text-sm">Medical AI &amp; Health Informatics</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Deep learning models for medical imaging, diagnostic
+                tools, and EHR data analysis.</p>
+            </div>
+
+            <!-- Track 2: Agro Telemetry -->
+            <div
+              class="bg-white p-5 rounded-2xl border border-emerald-200/80 shadow-md shadow-slate-200/60 hover:shadow-lg transition-all">
+              <div class="flex items-center gap-3 mb-2">
+                <span
+                  class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">🌱</span>
+                <h4 class="font-bold text-slate-900 text-sm">Agro Telemetry &amp; Smart Farming</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">GIS satellite remote sensing, soil moisture
+                micro-controllers, and crop yield forecasting.</p>
+            </div>
+
+            <!-- Track 3: AI Policy -->
+            <div
+              class="bg-white p-5 rounded-2xl border border-purple-200/80 shadow-md shadow-slate-200/60 hover:shadow-lg transition-all">
+              <div class="flex items-center gap-3 mb-2">
+                <span
+                  class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-sm">🏛️</span>
+                <h4 class="font-bold text-slate-900 text-sm">AI Policy &amp; Data Governance</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">Researching ethical AI frameworks, zero-trust data
+                encryption, and technology policy.</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Form Card -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xl shadow-slate-200/80">
+              <h3 class="text-xl font-bold text-slate-900 mb-1">Apply for Mentorship</h3>
+              <p class="text-xs text-slate-500 mb-6">Fill out the details below to join the upcoming cohort.</p>
+
+              <form id="mentorship-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                    <input type="text" required placeholder="Kwame Mensah"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+                    <input type="email" required placeholder="kwame@example.com"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Institution / University *</label>
+                    <input type="text" required placeholder="e.g. Koforidua Technical University"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Track *</label>
+                    <select required
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all">
+                      <option value="">Select a track...</option>
+                      <option value="medical">Medical AI &amp; Health Informatics</option>
+                      <option value="agro">Agro Telemetry &amp; Precision Farming</option>
+                      <option value="policy">AI Policy &amp; Data Governance</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Why do you want to join this program?
+                    *</label>
+                  <textarea rows="3" required placeholder="Briefly describe your interest and experience..."
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all"></textarea>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-3.5 px-6 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold text-xs rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+                  Submit Application
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="bg-black text-slate-400 py-16 border-t border-slate-900 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div class="md:col-span-2">
+        <h4 class="text-white font-black text-xl tracking-tight mb-4 flex items-center gap-2">
+          CMAC <span class="text-emerald-500">GHANA</span>
+        </h4>
+        <p class="text-sm leading-relaxed text-slate-500 max-w-md">
+          Dedicated to computational research, technical development, and health-agro technology integration across West
+          Africa.
+        </p>
+      </div>
+
+      <div>
+        <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-6">Explore</h5>
+        <ul class="space-y-3 text-sm font-medium text-slate-400">
+          <li><a href="/index.html#about" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+          <li><a href="/index.html#mandate" class="hover:text-emerald-400 transition-colors">Core Mandates</a></li>
+          <li><a href="/index.html#focus" class="hover:text-emerald-400 transition-colors">Focus Divisions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-white text-xs font-bold uppercase tracking-widest mb-6">Legal & Support</h5>
+        <ul class="space-y-3 text-sm font-medium text-slate-400">
+          <li><a href="/index.html#contact" class="hover:text-emerald-400 transition-colors">Contact Helpdesk</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs font-medium text-slate-600">
+      <p>&copy; 2026 CMAC Ghana. All rights reserved.</p>
+      <p class="mt-2 sm:mt-0">Earth & Science Redesign</p>
+    </div>
+  </footer>
+
+  <!-- Safelist Tailwind dynamic classes -->
+  <div class="hidden translate-x-0 opacity-100 pointer-events-auto"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

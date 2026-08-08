@@ -1,5 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  /* Logo Blue (Overrides Sky) */
+  --color-sky-50: #f0f5fa;
+  --color-sky-100: #e1ebf4;
+  --color-sky-200: #c6d9ea;
+  --color-sky-300: #9dbfe0;
+  --color-sky-400: #6ca0d2;
+  --color-sky-500: #4682c4;
+  --color-sky-600: #2353A7; /* Brand Blue */
+  --color-sky-700: #1d468e;
+  --color-sky-800: #173873;
+  --color-sky-900: #122f5c;
+
+  /* Logo Blue (Overrides Blue to ensure consistency) */
+  --color-blue-50: #f0f5fa;
+  --color-blue-100: #e1ebf4;
+  --color-blue-200: #c6d9ea;
+  --color-blue-300: #9dbfe0;
+  --color-blue-400: #6ca0d2;
+  --color-blue-500: #4682c4;
+  --color-blue-600: #2353A7; /* Brand Blue */
+  --color-blue-700: #1d468e;
+  --color-blue-800: #173873;
+  --color-blue-900: #122f5c;
+
+  /* Logo Green (Overrides Emerald) */
+  --color-emerald-50: #f2fbf3;
+  --color-emerald-100: #e1f5e3;
+  --color-emerald-200: #c3ebc7;
+  --color-emerald-300: #96dba0;
+  --color-emerald-400: #62c370;
+  --color-emerald-500: #43B049; /* Brand Green */
+  --color-emerald-600: #358d3a;
+  --color-emerald-700: #2a712e;
+  --color-emerald-800: #215a25;
+  --color-emerald-900: #1b491e;
+  
+  /* Logo Orange/Yellow (Overrides Amber) */
+  --color-amber-50: #fff9ed;
+  --color-amber-100: #ffeed4;
+  --color-amber-200: #ffd8a1;
+  --color-amber-300: #ffbd63;
+  --color-amber-400: #fbb74a;
+  --color-amber-500: #F8A01A; /* Brand Orange */
+  --color-amber-600: #d4800e;
+  --color-amber-700: #a76108;
+  --color-amber-800: #854d09;
+  --color-amber-900: #6e400a;
+}
+
 /* ==========================================================================
    CMAC Ghana - Centre for Medical and Agro Computing
    Earth & Science Hybrid (Organic Tech) Aesthetic
@@ -7,15 +57,15 @@
 
 /* --- Custom Properties / CSS Variables --- */
 :root {
-  /* Science / Clinical (Medical) */
-  --science-primary: #0284c7;    /* Sky 600 */
-  --science-secondary: #bae6fd;  /* Sky 200 */
-  --science-bg: #f0f9ff;         /* Sky 50 */
+  /* Science / Clinical (Medical) - Brand Blue */
+  --science-primary: var(--color-sky-600, #2353A7);    
+  --science-secondary: var(--color-sky-300, #9dbfe0);  
+  --science-bg: var(--color-sky-50, #f0f5fa);         
   
-  /* Earth / Nature (Agro) */
-  --earth-primary: #059669;      /* Emerald 600 */
-  --earth-secondary: #a7f3d0;    /* Emerald 200 */
-  --earth-bg: #ecfdf5;           /* Emerald 50 */
+  /* Earth / Nature (Agro) - Brand Green */
+  --earth-primary: var(--color-emerald-500, #43B049);      
+  --earth-secondary: var(--color-emerald-200, #c3ebc7);    
+  --earth-bg: var(--color-emerald-50, #f2fbf3);           
   
   /* Neutrals */
   --bg-main: #ffffff;
@@ -30,6 +80,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   font-family: 'Inter', -apple-system, sans-serif;
   color: var(--text-main);
   background-color: var(--bg-main);

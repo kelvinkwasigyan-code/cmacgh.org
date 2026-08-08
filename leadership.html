@@ -5,8 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leadership | CMAC Ghana</title>
-  <meta name="description" content="Meet the leadership team driving innovation in medical and agro computing at CMAC Ghana." />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="description"
+    content="Meet the leadership team driving innovation in medical and agro computing at CMAC Ghana." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 
@@ -21,7 +24,9 @@
     <!-- Bottom Left Soft Indigo Glow (Compute/Infrastructure) -->
     <div class="absolute -bottom-32 -left-20 w-[600px] h-[600px] bg-indigo-400/10 rounded-full blur-3xl"></div>
     <!-- Technical Micro-Dot Grid Pattern -->
-    <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] opacity-50"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] opacity-50">
+    </div>
   </div>
 
   <!-- 1. TOP UTILITY BAR (Clean & Organic) -->
@@ -30,21 +35,26 @@
       <div class="flex items-center space-x-6">
         <span class="flex items-center gap-1.5">🌱 Accra, Ghana</span>
         <span class="flex items-center gap-1.5">✉️ info@cmacgh.org</span>
-        <span class="flex items-center gap-1.5">📞 +233 (0) 30 200 0000</span>
+        <span class="flex items-center gap-1.5">
+          📞
+          <a href="tel:+233246782166" class="hover:text-white transition-colors">+233 24 678 2166</a>
+          <span class="text-emerald-700/50">/</span>
+          <a href="tel:+233247592931" class="hover:text-white transition-colors">+233 24 759 2931</a>
+        </span>
       </div>
-      <div class="flex items-center space-x-4">
-        <a href="/index.html#contact" class="hover:text-white transition-colors">Helpdesk</a>
-        <span class="text-emerald-700">|</span>
-        <a href="/index.html#contact" class="hover:text-white transition-colors">Portal Access</a>
+      <div class="flex items-center space-x-2 text-emerald-200">
+        <span class="animate-pulse">📢</span>
+        <span><span class="font-bold text-white">Mentorship Applications</span> are now open!</span>
+        <a href="/mentorship.html" class="ml-2 underline hover:text-white transition-colors font-bold text-emerald-400">Apply Now</a>
       </div>
     </div>
   </div>
 
   <!-- 2. MAIN NAVIGATION HEADER -->
   <header id="siteNav" class="sticky top-0 z-50 glass-panel border-b border-slate-200 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between relative">
       <a href="/index.html" class="flex items-center space-x-3 py-2">
-        <img src="/Icon-192.png" alt="CMAC Ghana Logo" class="h-16 sm:h-20 w-auto object-contain" />
+        <img src="/Icon-192.png" alt="CMAC Ghana Logo" class="h-10 sm:h-12 w-auto object-contain" />
         <div class="flex flex-col justify-center leading-tight">
           <span class="text-base sm:text-lg tracking-tight text-slate-900">Centre for Medical</span>
           <span class="text-base sm:text-lg tracking-tight text-slate-900">and Agro Computing</span>
@@ -52,15 +62,20 @@
       </a>
 
       <nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-600">
-        <a href="/index.html#home" class="nav-link hover:text-slate-900">Home</a>
-        <a href="/publications.html" class="nav-link hover:text-slate-900">Publications</a>
-        <a href="/leadership.html" class="nav-link text-emerald-600 font-bold">Leadership</a>
+        <a href="/index.html#top" class="nav-link hover:text-slate-900">Home</a>
         <a href="/index.html#about" class="nav-link hover:text-slate-900">About</a>
+        <a href="/publications.html" class="nav-link hover:text-slate-900">Publications</a>
+        <a href="/leadership.html" class="nav-link text-emerald-600 font-bold">Team</a>
+        <a href="/mentorship.html"
+          class="px-3.5 py-1.5 text-yellow-600 hover:text-yellow-700 bg-yellow-50 hover:bg-yellow-100/80 border border-yellow-200/80 font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-2xs">
+          Mentorship
+          <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+        </a>
       </nav>
 
       <div class="flex items-center gap-4">
         <a href="/index.html#contact"
-          class="hidden sm:inline-flex px-6 py-2.5 text-sm font-bold text-white bg-slate-900 rounded-full hover:bg-emerald-600 transition-colors shadow-sm">
+          class="hidden sm:inline-flex px-6 py-2.5 text-sm font-bold text-white bg-blue-700 rounded-full hover:bg-blue-800 transition-colors shadow-sm">
           Connect With Us
         </a>
         <button id="mobileToggleBtn" class="lg:hidden p-2 text-slate-600 hover:text-slate-900 transition-colors"
@@ -73,35 +88,44 @@
     </div>
 
   </header>
-    <!-- Mobile Side Drawer Overlay -->
-    <div id="mobileDrawerOverlay" class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+  <!-- Mobile Side Drawer Overlay -->
+  <div id="mobileDrawerOverlay"
+    class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none">
+  </div>
 
-    <!-- Mobile Side Drawer -->
-    <div id="mobileDrawer"
-      class="lg:hidden fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto">
-      
-      <!-- Drawer Header -->
-      <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
-        <div class="flex items-center gap-3">
-          <img src="/Icon-192.png" alt="CMAC Ghana" class="h-8 w-auto">
-          <span class="font-bold text-slate-900 text-sm">CMAC Ghana</span>
-        </div>
-        <button id="mobileCloseBtn" class="p-2 text-slate-500 hover:text-slate-900 transition-colors" aria-label="Close menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 6L6 18M6 6l12 12"/>
-          </svg>
-        </button>
+  <!-- Mobile Side Drawer -->
+  <div id="mobileDrawer"
+    class="lg:hidden fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto">
+
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="/Icon-192.png" alt="CMAC Ghana" class="h-8 w-auto">
+        <span class="font-bold text-slate-900 text-sm">CMAC Ghana</span>
       </div>
-
-      <nav class="flex flex-col px-6 py-8 space-y-6 text-base font-bold text-slate-700">
-        <a href="/index.html#home" class="nav-link block hover:text-emerald-600">Home</a>
-        <a href="/publications.html" class="nav-link block hover:text-emerald-600">Publications</a>
-        <a href="/leadership.html" class="nav-link block text-emerald-600">Leadership</a>
-        <a href="/index.html#about" class="nav-link block hover:text-emerald-600">About</a>
-        <a href="/index.html#contact"
-          class="block w-full text-center mt-6 px-6 py-3 text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 shadow-md">Connect With Us</a>
-      </nav>
+      <button id="mobileCloseBtn" class="p-2 text-slate-500 hover:text-slate-900 transition-colors"
+        aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
     </div>
+
+    <nav class="flex flex-col px-6 py-8 space-y-6 text-base font-bold text-slate-700">
+      <a href="/index.html#top" class="nav-link block hover:text-emerald-600">Home</a>
+      <a href="/index.html#about" class="nav-link block hover:text-emerald-600">About</a>
+      <a href="/publications.html" class="nav-link block hover:text-emerald-600">Publications</a>
+      <a href="/leadership.html" class="nav-link block text-emerald-600">Team</a>
+      <a href="/mentorship.html"
+        class="px-3.5 py-2 text-yellow-600 hover:text-yellow-700 bg-yellow-50 hover:bg-yellow-100/80 border border-yellow-200/80 font-bold rounded-xl transition-all flex items-center justify-between shadow-2xs">
+        Mentorship
+        <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+      </a>
+      <a href="/index.html#contact"
+        class="block w-full text-center mt-6 px-6 py-3 text-white bg-blue-700 rounded-xl hover:bg-blue-800 shadow-md">Connect
+        With Us</a>
+    </nav>
+  </div>
 
   <main class="min-h-screen">
     <!-- C-MAC MANAGEMENT TEAM SECTION -->
@@ -232,7 +256,8 @@
               </div>
 
               <!-- Quick External Link -->
-              <a href="https://scholar.google.com/citations?hl=en&user=a13Ycu0AAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener noreferrer"
+              <a href="https://scholar.google.com/citations?hl=en&user=a13Ycu0AAAAJ&view_op=list_works&sortby=pubdate"
+                target="_blank" rel="noopener noreferrer"
                 class="w-full max-w-xs py-2.5 px-4 bg-white hover:bg-slate-50 text-blue-900 text-xs font-bold rounded-xl border border-slate-200 shadow-2xs flex items-center justify-center gap-2 transition-colors">
                 <svg class="w-4 h-4 text-blue-700" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -442,7 +467,8 @@
               </div>
 
               <!-- Quick External Link -->
-              <a href="https://scholar.google.com/citations?user=o8sZU4cAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
+              <a href="https://scholar.google.com/citations?user=o8sZU4cAAAAJ&hl=en" target="_blank"
+                rel="noopener noreferrer"
                 class="w-full max-w-xs py-2.5 px-4 bg-white hover:bg-amber-50 text-amber-950 text-xs font-bold rounded-xl border border-amber-200 shadow-2xs flex items-center justify-center gap-2 transition-colors">
                 <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -805,7 +831,8 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs font-medium text-slate-600">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs font-medium text-slate-600">
       <p>&copy; 2026 CMAC Ghana. All rights reserved.</p>
       <p class="mt-2 sm:mt-0">Earth & Science Redesign</p>
     </div>
@@ -815,4 +842,5 @@
   <div class="hidden translate-x-0 opacity-100 pointer-events-auto"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>
