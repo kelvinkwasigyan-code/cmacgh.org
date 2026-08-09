@@ -10,6 +10,7 @@ import { inject } from '@vercel/analytics';
 inject();
 
 document.addEventListener('DOMContentLoaded', () => {
+  initScrollReveal();
   initHeroCarousel();
   initNavigation();
   initPillarTabs();
@@ -1106,4 +1107,26 @@ function initCardSlideshow() {
       slides[currentIndex].classList.add('opacity-100');
     }, 4000); // Crossfade every 4 seconds
   });
+}
+
+
+/* ==========================================================================
+   Scroll Reveal Animations
+   ========================================================================== */
+function initScrollReveal() {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        // Unobserve to only animate once per page load for better performance
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+  });
+
+  reveals.forEach(el => observer.observe(el));
 }
