@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDarkMode();
   initActiveNav();
   initVideoAutoplay();
+  initCardSlideshow();
 });
 
 /* ==========================================================================
@@ -1135,5 +1136,32 @@ if (watchVideoBtn && medicalVideo) {
       medicalVideo.muted = true;
       medicalVideo.controls = false;
     }
+  });
+}
+
+/* ==========================================================================
+   Card Background Slideshow
+   ========================================================================== */
+function initCardSlideshow() {
+  const slideshows = document.querySelectorAll('.card-slideshow');
+  
+  slideshows.forEach(show => {
+    const slides = show.querySelectorAll('.slide-item');
+    if (slides.length < 2) return;
+    
+    let currentIndex = 0;
+    
+    setInterval(() => {
+      // Fade out current slide
+      slides[currentIndex].classList.remove('opacity-100');
+      slides[currentIndex].classList.add('opacity-0');
+      
+      // Move to next slide
+      currentIndex = (currentIndex + 1) % slides.length;
+      
+      // Fade in next slide
+      slides[currentIndex].classList.remove('opacity-0');
+      slides[currentIndex].classList.add('opacity-100');
+    }, 4000); // Crossfade every 4 seconds
   });
 }
