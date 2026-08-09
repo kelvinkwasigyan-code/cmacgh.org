@@ -87,7 +87,17 @@ html {
   overflow-x: hidden;
 }
 
+/* GLOBAL MOBILE PROPORTION FIX */
+@media (max-width: 640px) {
+  html {
+    /* Reduces all rem-based fonts, padding, and margins site-wide by ~12% */
+    font-size: 14px; 
+  }
+}
+
+/* Ensure body containers don't force page stretch */
 body {
+  width: 100%;
   overflow-x: hidden;
 }
 
