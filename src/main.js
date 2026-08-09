@@ -85,6 +85,7 @@ function initMobileMenu() {
       }
       toggleBtn.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden'; // Lock background scroll
+      document.documentElement.style.overflow = 'hidden';
     } else {
       drawer.classList.remove('translate-x-0');
       drawer.classList.add('translate-x-full');
@@ -94,6 +95,7 @@ function initMobileMenu() {
       }
       toggleBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = ''; // Restore background scroll
+      document.documentElement.style.overflow = '';
     }
   }
 
