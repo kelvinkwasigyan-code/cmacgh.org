@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCitationModal();
   initDarkMode();
   initActiveNav();
+  initVideoAutoplay();
 });
 
 /* ==========================================================================
@@ -1072,6 +1073,67 @@ function initActiveNav() {
            moreBtn.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-black');
         }
       }
+    }
+  });
+}
+
+/* ==========================================================================
+   Video Autoplay on Scroll (Intersection Observer)
+   ========================================================================== */
+function initVideoAutoplay() {
+  const videos = document.querySelectorAll('video');
+  if (videos.length === 0) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        // Play the video when it enters the viewport
+        video.play().catch(e => console.warn('Autoplay blocked:', e));
+      } else {
+        // Pause the video when it leaves the viewport
+        video.pause();
+      }
+    });
+  }, { threshold: 0.1 }); // More forgiving threshold so it doesn't pause prematurely
+
+  videos.forEach(video => {
+    observer.observe(video);
+  });
+}
+
+/* ==========================================================================
+   Fullscreen Video Player
+   ========================================================================== */
+const watchVideoBtn = document.getElementById('medical-video-btn');
+const medicalVideo = document.getElementById('medical-card-video');
+
+if (watchVideoBtn && medicalVideo) {
+  watchVideoBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    // Unmute and show controls for fullscreen viewing
+    medicalVideo.muted = false;
+    medicalVideo.controls = true;
+    
+    // Request fullscreen
+    if (medicalVideo.requestFullscreen) {
+      medicalVideo.requestFullscreen();
+    } else if (medicalVideo.webkitRequestFullscreen) { /* Safari */
+      medicalVideo.webkitRequestFullscreen();
+    } else if (medicalVideo.msRequestFullscreen) { /* IE11 */
+      medicalVideo.msRequestFullscreen();
+    }
+
+    // Attempt to play if paused
+    medicalVideo.play().catch(err => console.warn('Video playback error:', err));
+  });
+
+  // Re-mute and hide controls when exiting fullscreen (optional, but good UX)
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+      medicalVideo.muted = true;
+      medicalVideo.controls = false;
     }
   });
 }
