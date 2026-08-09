@@ -4,6 +4,10 @@
  */
 
 import './style.css';
+import { inject } from '@vercel/analytics';
+
+// Initialize Vercel Analytics
+inject();
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeroCarousel();
@@ -15,68 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initResearchHub();
   initCitationModal();
-  initDarkMode();
   initActiveNav();
   initVideoAutoplay();
   initCardSlideshow();
 });
-
-/* ==========================================================================
-   Dark Mode Toggle
-   ========================================================================== */
-// FAIL-SAFE DARK MODE CONTROLLER
-function initDarkMode() {
-  const themeBtns = document.querySelectorAll('.theme-toggle-btn');
-  const sunIcons = document.querySelectorAll('.sun-icon');
-  const moonIcons = document.querySelectorAll('.moon-icon');
-
-  if (themeBtns.length === 0) {
-    console.warn('⚠️ Theme toggle buttons (.theme-toggle-btn) not found in DOM.');
-    return;
-  }
-
-  function updateIcons(isDark) {
-    if (isDark) {
-      sunIcons.forEach(icon => icon.classList.remove('hidden'));
-      moonIcons.forEach(icon => icon.classList.add('hidden'));
-    } else {
-      sunIcons.forEach(icon => icon.classList.add('hidden'));
-      moonIcons.forEach(icon => icon.classList.remove('hidden'));
-    }
-  }
-
-  // 1. Check saved local storage preference or system dark mode
-  const savedTheme = localStorage.getItem('cmac-theme');
-  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const shouldBeDark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
-
-  // 2. Apply initial class on page load
-  if (shouldBeDark) {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
-  updateIcons(shouldBeDark);
-
-  // 3. Click Event Listeners
-  themeBtns.forEach(themeBtn => {
-    themeBtn.addEventListener('click', () => {
-      const isCurrentlyDark = document.documentElement.classList.contains('dark');
-      const isNowDark = !isCurrentlyDark;
-
-      if (isNowDark) {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('cmac-theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('cmac-theme', 'light');
-      }
-
-      updateIcons(isNowDark);
-      console.log('🌙 Dark Mode state:', isNowDark ? 'ACTIVE' : 'INACTIVE');
-    });
-  });
-}
 
 /* ==========================================================================
    Navigation & Sticky Header
