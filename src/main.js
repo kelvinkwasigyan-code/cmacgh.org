@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initResearchHub();
   initCitationModal();
   initDarkMode();
+  initActiveNav();
 });
 
 /* ==========================================================================
@@ -1033,3 +1034,44 @@ function initAISandbox() {
 document.addEventListener('DOMContentLoaded', () => {
   initAISandbox();
 });
+
+/* ==========================================================================
+   Active Navigation Tab Highlight
+   ========================================================================== */
+function initActiveNav() {
+  const currentPath = window.location.pathname;
+  const navLinks = document.querySelectorAll('nav a');
+  
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href) return;
+    
+    let isActive = false;
+    
+    // Check if we are on the root/home page
+    if (currentPath === '/' || currentPath.endsWith('index.html')) {
+      if (href === '/' || href.endsWith('index.html') || href === '#top') {
+        isActive = true;
+      }
+    } else if (href.includes(currentPath)) {
+      isActive = true;
+    }
+    
+    if (isActive) {
+      // Desktop link highlighting (and mobile matching)
+      link.classList.remove('text-slate-900', 'text-slate-700', 'dark:text-white', 'dark:text-slate-300');
+      // Adding text-emerald-600 and a subtle bottom border or bold weight makes it clear
+      link.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-black');
+      
+      // If it's a dropdown item, also highlight the parent "More" button
+      const dropdown = link.closest('#more-menu-dropdown');
+      if (dropdown) {
+        const moreBtn = document.getElementById('more-menu-btn');
+        if (moreBtn) {
+           moreBtn.classList.remove('text-amber-500', 'dark:text-amber-400');
+           moreBtn.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-black');
+        }
+      }
+    }
+  });
+}
