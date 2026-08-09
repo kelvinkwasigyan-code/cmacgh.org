@@ -10,6 +10,7 @@ import { inject } from '@vercel/analytics';
 inject();
 
 document.addEventListener('DOMContentLoaded', () => {
+  initBackToTop();
   initScrollReveal();
   initHeroCarousel();
   initNavigation();
@@ -1129,4 +1130,32 @@ function initScrollReveal() {
   });
 
   reveals.forEach(el => observer.observe(el));
+}
+
+
+/* ==========================================================================
+   Back to Top Button Logic
+   ========================================================================== */
+function initBackToTop() {
+  const bttBtn = document.getElementById('backToTopBtn');
+  if (!bttBtn) return;
+
+  // Show or hide button based on scroll position
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      bttBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-8');
+      bttBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    } else {
+      bttBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-8');
+      bttBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    }
+  });
+
+  // Scroll to top smoothly when clicked
+  bttBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
 }
