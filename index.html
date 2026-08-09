@@ -758,65 +758,63 @@
       </div>
     </section>
 
-    <!-- 5. CORE MANDATE -->
-    <section id="mandate"
-      class="py-24 border-y border-slate-200 relative bg-[url('/hero-image2.jpg')] bg-cover bg-center bg-fixed">
+    <!-- CORE STRATEGIC MANDATES SECTION -->
+    <section id="mandate" class="py-12 sm:py-24 relative border-y border-slate-200 bg-[url('/hero-image2.jpg')] bg-cover bg-center bg-fixed z-10">
+      
       <!-- Overlay -->
-      <div class="absolute inset-0 bg-slate-50/30"></div>
+      <div class="absolute inset-0 bg-slate-50/20 backdrop-blur-[1px]"></div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <span
-            class="text-xs font-bold text-emerald-800 bg-white/70 px-3 py-1 rounded-full uppercase tracking-widest backdrop-blur-md">Institutional
-            Objectives</span>
-          <h2 class="text-4xl font-extrabold text-slate-900 mt-3">Core Strategic Mandates</h2>
+      <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+        <!-- Section Title with explicit bottom margin -->
+        <div class="text-center mb-8 sm:mb-12">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Core Strategic Mandates
+        </h2>
+      </div>
+
+      <!-- Cards Grid: Stacked vertically on mobile, 3 columns on tablet/desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        
+        <!-- Card 1 -->
+        <div class="bg-gradient-to-br from-emerald-100 to-emerald-300/90 border-2 border-emerald-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
+            1
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+            Research &amp; Dev
+          </h3>
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+            Applied computational research to solve pressing challenges in health data and crop diagnostics.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <!-- Card 1 -->
-          <div
-            class="bg-gradient-to-br from-emerald-100 to-emerald-300/80 p-8 rounded-[2rem] border border-emerald-200/60 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all group flex flex-col items-center text-center">
-            <div
-              class="w-16 h-16 bg-emerald-100/80 text-emerald-600 font-bold rounded-full flex items-center justify-center text-xl mb-6 border border-emerald-200 shadow-sm group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              1</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Research &amp; Dev</h3>
-            <p class="text-slate-700 text-sm leading-relaxed">Applied computational research to solve pressing
-              challenges in health data and crop diagnostics.</p>
+        <!-- Card 2 -->
+        <div class="bg-gradient-to-br from-blue-100 to-blue-300/90 border-2 border-blue-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-full bg-blue-500 text-white shadow-lg shadow-blue-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
+            2
           </div>
-
-          <!-- Card 2 -->
-          <div
-            class="bg-gradient-to-br from-blue-100 to-blue-300/80 p-8 rounded-[2rem] border border-blue-200/60 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all group flex flex-col items-center text-center">
-            <div
-              class="w-16 h-16 bg-blue-100/80 text-blue-600 font-bold rounded-full flex items-center justify-center text-xl mb-6 border border-blue-200 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              2</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Capacity Building</h3>
-            <p class="text-slate-700 text-sm leading-relaxed">Delivering hands-on technical training and IT workshops
-              for healthcare and agro specialists.</p>
-          </div>
-
-          <!-- Card 3 -->
-          <div
-            class="bg-gradient-to-br from-amber-100 to-amber-300/80 p-8 rounded-[2rem] border border-amber-200/60 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all group flex flex-col items-center text-center">
-            <div
-              class="w-16 h-16 bg-amber-100/80 text-amber-600 font-bold rounded-full flex items-center justify-center text-xl mb-6 border border-amber-200 shadow-sm group-hover:bg-amber-600 group-hover:text-white transition-colors">
-              3</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Systems Integration</h3>
-            <p class="text-slate-700 text-sm leading-relaxed">Designing and integrating secure cloud, database, and
-              mobile network platforms.</p>
-          </div>
-
-          <!-- Card 4 -->
-          <div
-            class="bg-gradient-to-br from-sky-100 to-sky-300/80 p-8 rounded-[2rem] border border-sky-200/60 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all group flex flex-col items-center text-center">
-            <div
-              class="w-16 h-16 bg-sky-100/80 text-sky-600 font-bold rounded-full flex items-center justify-center text-xl mb-6 border border-sky-200 shadow-sm group-hover:bg-sky-600 group-hover:text-white transition-colors">
-              4</div>
-            <h3 class="font-bold text-xl text-slate-900 mb-3">Policy &amp; Advisory</h3>
-            <p class="text-slate-700 text-sm leading-relaxed">Advising governmental bodies on digital transformation
-              strategies and data governance.</p>
-          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+            Capacity Building
+          </h3>
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+            Delivering hands-on technical training and mentorship across institutions in Ghana.
+          </p>
         </div>
+
+        <!-- Card 3 -->
+        <div class="bg-gradient-to-br from-amber-100 to-amber-300/90 border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-full bg-amber-500 text-white shadow-lg shadow-amber-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
+            3
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+            Field Deployment
+          </h3>
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+            Deploying practical AI and computational solutions directly into local health and agricultural sectors.
+          </p>
+        </div>
+
+      </div>
       </div>
     </section>
 
