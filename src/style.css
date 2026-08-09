@@ -84,6 +84,7 @@ html {
   font-family: 'Inter', -apple-system, sans-serif;
   color: var(--text-main);
   background-color: var(--bg-main);
+  overflow-x: hidden;
 }
 
 body {
