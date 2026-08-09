@@ -84,6 +84,7 @@ function initMobileMenu() {
         overlay.classList.add('opacity-100', 'pointer-events-auto');
       }
       toggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden'; // Lock background scroll
     } else {
       drawer.classList.remove('translate-x-0');
       drawer.classList.add('translate-x-full');
@@ -92,6 +93,7 @@ function initMobileMenu() {
         overlay.classList.add('opacity-0', 'pointer-events-none');
       }
       toggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = ''; // Restore background scroll
     }
   }
 
