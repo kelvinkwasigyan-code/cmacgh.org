@@ -1,5 +1,5 @@
 /**
- * Centre for Medical and Agro Computing (CMAC)
+ * Centre for Medical and Agro Computing (C-MAC)
  * Core Application JavaScript
  */
 
@@ -252,7 +252,7 @@ function initSimulator() {
       Processing HPC Pipeline...
     `;
 
-    terminal.innerHTML = `<div class="log-line"><span class="log-timestamp">[00:00.00]</span> Initializing CMAC Distributed Cluster...</div>`;
+    terminal.innerHTML = `<div class="log-line"><span class="log-timestamp">[00:00.00]</span> Initializing C-MAC Distributed Cluster...</div>`;
 
     preset.steps.forEach((stepText, index) => {
       setTimeout(() => {
@@ -280,7 +280,7 @@ function initSimulator() {
           const finishLine = document.createElement('div');
           finishLine.className = 'log-line';
           finishLine.style.color = '#34d399';
-          finishLine.innerHTML = `<span class="log-timestamp">[SUCCESS]</span> Pipeline Execution Complete. Artifacts stored to CMAC Data Lake.`;
+          finishLine.innerHTML = `<span class="log-timestamp">[SUCCESS]</span> Pipeline Execution Complete. Artifacts stored to C-MAC Data Lake.`;
           terminal.appendChild(finishLine);
           terminal.scrollTop = terminal.scrollHeight;
         }
@@ -300,7 +300,7 @@ function initContactForm() {
       e.preventDefault();
 
       // Show immediate confirmation message
-      alert('Thank you for reaching out to CMAC Ghana! Your message has been received.');
+      alert('Thank you for reaching out to C-MAC Ghana! Your message has been received.');
       
       // Reset form fields
       contactForm.reset();
@@ -332,7 +332,7 @@ function initMentorshipForm() {
 
       // 3. Build formatted message
       const message = 
-        `🎓 *NEW MENTORSHIP APPLICATION - CMAC GHANA*\n\n` +
+        `🎓 *NEW MENTORSHIP APPLICATION - C-MAC GHANA*\n\n` +
         `👤 *Name:* ${fullName}\n` +
         `📧 *Email:* ${email}\n` +
         `🏫 *Institution:* ${institution}\n` +

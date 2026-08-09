@@ -1,5 +1,5 @@
 /**
- * CMAC Ghana - Centre for Medical and Agro Computing
+ * C-MAC Ghana - Centre for Medical and Agro Computing
  * Main Application Logic (Vite Module)
  */
 
@@ -251,7 +251,7 @@ function initSimulator() {
       Processing HPC Pipeline...
     `;
 
-    terminal.innerHTML = `<div class="log-line"><span class="log-timestamp">[00:00.00]</span> Initializing CMAC Ghana Distributed Cluster...</div>`;
+    terminal.innerHTML = `<div class="log-line"><span class="log-timestamp">[00:00.00]</span> Initializing C-MAC Ghana Distributed Cluster...</div>`;
 
     preset.steps.forEach((stepText, index) => {
       setTimeout(() => {
@@ -278,7 +278,7 @@ function initSimulator() {
           const finishLine = document.createElement('div');
           finishLine.className = 'log-line';
           finishLine.style.color = '#34d399';
-          finishLine.innerHTML = `<span class="log-timestamp">[SUCCESS]</span> Pipeline Execution Complete. Artifacts indexed to CMAC Data Lake.`;
+          finishLine.innerHTML = `<span class="log-timestamp">[SUCCESS]</span> Pipeline Execution Complete. Artifacts indexed to C-MAC Data Lake.`;
           terminal.appendChild(finishLine);
           terminal.scrollTop = terminal.scrollHeight;
         }
@@ -328,7 +328,7 @@ function initContactForm() {
       }
       form.reset();
 
-      showToast(`Thank you, ${nameInput.value.trim()}! Your inquiry has been routed to the CMAC Academic & Research Advisory team in Ghana.`);
+      showToast(`Thank you, ${nameInput.value.trim()}! Your inquiry has been routed to the C-MAC Academic & Research Advisory team in Ghana.`);
     }, 1200);
   });
 
@@ -605,7 +605,7 @@ function initCitationModal() {
       e.preventDefault();
       const title = btn.getAttribute('data-title') || "Application of machine learning approach for iron deficiency anaemia detection";
       const author = btn.getAttribute('data-author') || "Asare, J. W., et al.";
-      const journal = btn.getAttribute('data-journal') || "CMAC Ghana Research Publications";
+      const journal = btn.getAttribute('data-journal') || "C-MAC Ghana Research Publications";
       const year = btn.getAttribute('data-year') || "2026";
       openModal({ title, author, journal, year });
     });
@@ -743,7 +743,7 @@ window.openCitationModal = function(paperId) {
     citationContent.textContent = `@article{asare2026${paper.id},
   title={${paper.title}},
   author={Asare, J. W., et al.},
-  journal={CMAC Ghana Research Hub},
+  journal={C-MAC Ghana Research Hub},
   year={2026},
   doi={${paper.doi}}
 }`;
