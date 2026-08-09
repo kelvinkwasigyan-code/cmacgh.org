@@ -1031,20 +1031,17 @@ function initVideoAutoplay() {
   const videos = document.querySelectorAll('video');
   if (videos.length === 0) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const video = entry.target;
-      if (entry.isIntersecting) {
-        // Play the video when it enters the viewport
-        video.play().catch(e => console.warn('Autoplay blocked:', e));
-        // Unobserve so it only plays once
-        observer.unobserve(video);
-      }
-    });
-  }, { threshold: 0.1 }); // More forgiving threshold so it doesn't pause prematurely
-
   videos.forEach(video => {
-    observer.observe(video);
+    // Attach hover events to the parent card container if it exists, otherwise the video itself
+    const container = video.closest('.group') || video;
+
+    container.addEventListener('mouseenter', () => {
+      video.play().catch(e => console.warn('Autoplay blocked:', e));
+    });
+
+    container.addEventListener('mouseleave', () => {
+      video.pause();
+    });
   });
 }
 
