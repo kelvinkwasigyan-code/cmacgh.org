@@ -1037,9 +1037,8 @@ function initVideoAutoplay() {
       if (entry.isIntersecting) {
         // Play the video when it enters the viewport
         video.play().catch(e => console.warn('Autoplay blocked:', e));
-      } else {
-        // Pause the video when it leaves the viewport
-        video.pause();
+        // Unobserve so it only plays once
+        observer.unobserve(video);
       }
     });
   }, { threshold: 0.1 }); // More forgiving threshold so it doesn't pause prematurely
