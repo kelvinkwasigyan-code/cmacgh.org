@@ -1043,3 +1043,11 @@ function initBackToTop() {
     });
   });
 }
+
+
+// Dismiss top-bar contact dropdowns when clicking outside
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#topEmailContainer') && !e.target.closest('#topCallContainer')) {
+    document.querySelectorAll('.top-dropdown-menu').forEach(m => m.classList.add('hidden'));
+  }
+});
