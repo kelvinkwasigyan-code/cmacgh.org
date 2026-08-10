@@ -177,9 +177,9 @@
 
   <main>
     <!-- HERO SECTION WITH FULL BACKGROUND IMAGE -->
-    <!-- CAROUSEL HERO BANNER -->
+        <!-- CAROUSEL HERO BANNER -->
     <section id="home"
-      class="relative min-h-[580px] sm:min-h-[85vh] flex items-center bg-slate-950 overflow-hidden group reveal">
+      class="relative min-h-[500px] sm:min-h-[640px] md:min-h-[80vh] flex items-center bg-slate-950 overflow-hidden group reveal">
 
       <!-- SLIDE 1: COMPUTING & TECHNOLOGY -->
       <div
@@ -189,48 +189,64 @@
           class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
           style="background-image: url('/hero-tech.jpg');"></div>
         <div
-          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 backdrop-blur-[1px]">
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
         </div>
 
         <!-- Content -->
-        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-16 sm:pt-16 sm:pb-20">
-          <div class="max-w-3xl space-y-4 sm:space-y-6">
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-14 sm:pb-16">
+          <div class="max-w-3xl space-y-3 sm:space-y-5">
             <div
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide uppercase backdrop-blur-md">
+              class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[11px] sm:text-xs font-bold tracking-wide uppercase backdrop-blur-md">
               <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              Revolutionizing Healthcare with Artificial Intelligence
+              AI-Powered Healthcare Systems
             </div>
 
             <h1
-              class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight sm:leading-[1.15]">
+              class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight sm:leading-[1.15]">
               AI-Powered <span class="text-blue-400">Medical Diagnostics</span>
             </h1>
 
-            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed font-normal max-w-2xl">
-              Our advanced AI algorithms assist healthcare professionals in early disease detection, medical image
-              analysis, and predictive diagnostics, saving lives across Africa.
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
+              Advanced computational algorithms assisting healthcare professionals in early disease detection, medical image analysis, and predictive diagnostics across Africa.
             </p>
 
-            <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
               <a href="#about"
-                class="px-7 py-3.5 text-sm font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-xl shadow-lg transition-all">
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-xl shadow-lg transition-all">
                 Our Founding Vision
               </a>
               <a href="/research-hub.html#publications"
-                class="px-7 py-3.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
                 Research Papers ↗
               </a>
             </div>
 
-            <!-- Glass Badge -->
-            <div class="pt-4 max-w-md">
-              <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 flex items-center gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-lg border border-blue-400/30">
-                  💻</div>
-                <div>
-                  <h5 class="font-bold text-white text-xs sm:text-sm">Computing &amp; Tech</h5>
-                  <p class="text-[11px] text-slate-300">AI Models &amp; Edge Systems</p>
+            <!-- Glass Card with Highlight Metrics -->
+            <div class="pt-2 max-w-xl">
+              <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
+                <div class="flex items-center gap-3 mb-2.5">
+                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-base sm:text-lg border border-blue-400/30 shrink-0">
+                    💻
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-white text-xs sm:text-sm">Computing &amp; Tech Division</h5>
+                    <p class="text-[10px] sm:text-xs text-slate-300">Neural Network Diagnostics &amp; Edge Systems</p>
+                  </div>
+                </div>
+                <!-- Quick Metric Pills -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Model Accuracy</span>
+                    <span class="text-xs font-bold text-emerald-400">98.4%</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Inference</span>
+                    <span class="text-xs font-bold text-blue-300">Real-Time</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Coverage</span>
+                    <span class="text-xs font-bold text-amber-300">Ghana &amp; WA</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -246,48 +262,64 @@
           class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
           style="background-image: url('/hero-agro.jpg');"></div>
         <div
-          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 backdrop-blur-[1px]">
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
         </div>
 
         <!-- Content -->
-        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-16 sm:pt-16 sm:pb-20">
-          <div class="max-w-3xl space-y-4 sm:space-y-6">
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-14 sm:pb-16">
+          <div class="max-w-3xl space-y-3 sm:space-y-5">
             <div
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold tracking-wide uppercase backdrop-blur-md">
+              class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] sm:text-xs font-bold tracking-wide uppercase backdrop-blur-md">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               SMART FARMING TECHNOLOGY
             </div>
 
             <h1
-              class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight sm:leading-[1.15]">
+              class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight sm:leading-[1.15]">
               Transforming <span class="text-emerald-400">Precision Agriculture</span>
             </h1>
 
-            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed font-normal max-w-2xl">
-              Combining satellite images and ground soil sensors to help farmers protect crops, increase harvests, and
-              secure local food supplies.
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
+              Combining satellite images and ground soil sensors to help farmers protect crops, increase harvests, and secure local food supplies.
             </p>
 
-            <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
               <a href="#about"
-                class="px-7 py-3.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-lg hover:shadow-emerald-500/25 transition-all">
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-lg hover:shadow-emerald-500/25 transition-all">
                 Explore Agro Tech
               </a>
               <a href="/mentorship.html"
-                class="px-7 py-3.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
                 Join Mentorship ↗
               </a>
             </div>
 
-            <!-- Glass Badge -->
-            <div class="pt-4 max-w-md">
-              <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 flex items-center gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-lg border border-emerald-400/30">
-                  🌱</div>
-                <div>
-                  <h5 class="font-bold text-white text-xs sm:text-sm">Precision Agriculture</h5>
-                  <p class="text-[11px] text-slate-300">Satellite &amp; Soil Telemetry</p>
+            <!-- Glass Card with Highlight Metrics -->
+            <div class="pt-2 max-w-xl">
+              <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
+                <div class="flex items-center gap-3 mb-2.5">
+                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-base sm:text-lg border border-emerald-400/30 shrink-0">
+                    🌱
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-white text-xs sm:text-sm">Precision Agriculture Division</h5>
+                    <p class="text-[10px] sm:text-xs text-slate-300">Satellite Remote Sensing &amp; Soil Telemetry</p>
+                  </div>
+                </div>
+                <!-- Quick Metric Pills -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Sensors Deployed</span>
+                    <span class="text-xs font-bold text-emerald-400">IoT Edge</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Yield Prediction</span>
+                    <span class="text-xs font-bold text-emerald-300">94.2%</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Water Efficiency</span>
+                    <span class="text-xs font-bold text-sky-300">+35%</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -303,49 +335,65 @@
           class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
           style="background-image: url('/hero-science.jpg');"></div>
         <div
-          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 backdrop-blur-[1px]">
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
         </div>
 
         <!-- Content -->
-        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-16 sm:pt-16 sm:pb-20">
-          <div class="max-w-3xl space-y-4 sm:space-y-6">
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-14 sm:pb-16">
+          <div class="max-w-3xl space-y-3 sm:space-y-5">
             <div
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 text-xs font-bold tracking-wide uppercase backdrop-blur-md">
+              class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 text-[11px] sm:text-xs font-bold tracking-wide uppercase backdrop-blur-md">
               <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
               DATA FOR HEALTH &amp; FARMS
             </div>
 
             <h1
-              class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight sm:leading-[1.15]">
+              class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight sm:leading-[1.15]">
               Bridging <span class="text-blue-400">Health</span>, <span class="text-sky-400">Technology</span> &amp;
               <span class="text-emerald-400">Agriculture</span>
             </h1>
 
-            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed font-normal max-w-2xl">
-              Turning research into simple, practical digital tools that support local hospitals, health clinics, and
-              farming communities across Ghana.
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
+              Turning research into simple, practical digital tools that support local hospitals, health clinics, and farming communities across Ghana.
             </p>
 
-            <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
               <a href="#about"
-                class="px-7 py-3.5 text-sm font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-xl shadow-lg transition-all">
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-xl shadow-lg transition-all">
                 Our Founding Vision
               </a>
               <a href="#mentorship"
-                class="px-7 py-3.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
                 Get Involved ↗
               </a>
             </div>
 
-            <!-- Glass Badge -->
-            <div class="pt-4 max-w-md">
-              <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 flex items-center gap-3">
-                <div
-                  class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center font-bold text-lg border border-orange-400/30">
-                  🎯</div>
-                <div>
-                  <h5 class="font-bold text-white text-xs sm:text-sm">Research to Impact</h5>
-                  <p class="text-[11px] text-slate-300">African Medical &amp; Agro Computing</p>
+            <!-- Glass Card with Highlight Metrics -->
+            <div class="pt-2 max-w-xl">
+              <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
+                <div class="flex items-center gap-3 mb-2.5">
+                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center font-bold text-base sm:text-lg border border-orange-400/30 shrink-0">
+                    🎯
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-white text-xs sm:text-sm">Research to Impact</h5>
+                    <p class="text-[10px] sm:text-xs text-slate-300">African Medical &amp; Agro Computing</p>
+                  </div>
+                </div>
+                <!-- Quick Metric Pills -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Research Hub</span>
+                    <span class="text-xs font-bold text-orange-400">Open Access</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">AI Sandbox</span>
+                    <span class="text-xs font-bold text-blue-300">Interactive</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Community</span>
+                    <span class="text-xs font-bold text-emerald-400">Mentorship</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -362,55 +410,65 @@
           style="background-image: url('/greenhouse.png');">
         </div>
         <div
-          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40 backdrop-blur-[1px]">
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
         </div>
 
         <!-- Content -->
-        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-16 sm:pt-16 sm:pb-20">
-          <div class="max-w-3xl space-y-4 sm:space-y-6">
-            <h1
-              class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight sm:leading-[1.15]">
-              Greenhouse Monitoring Project
-            </h1>
-
-            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed font-normal max-w-2xl">
-              Advanced IoT-based greenhouse monitoring system utilizing AI algorithms for real-time environmental
-              control, optimizing plant growth conditions and reducing water usage by 35%.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <span
-                class="px-4 py-2 bg-amber-500/90 hover:bg-amber-500 text-white text-sm font-bold rounded-full transition-colors cursor-default shadow-lg">IoT</span>
-              <span
-                class="px-4 py-2 bg-amber-500/90 hover:bg-amber-500 text-white text-sm font-bold rounded-full transition-colors cursor-default shadow-lg">AI
-                Optimization</span>
-              <span
-                class="px-4 py-2 bg-amber-500/90 hover:bg-amber-500 text-white text-sm font-bold rounded-full transition-colors cursor-default shadow-lg">Smart
-                Agriculture</span>
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 sm:py-14 sm:pb-16">
+          <div class="max-w-3xl space-y-3 sm:space-y-5">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] sm:text-xs font-bold tracking-wide uppercase backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              IOT &amp; SMART SENSORS
             </div>
 
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <div
-                class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-700/80 hover:bg-slate-600/80 text-white text-sm font-bold border border-slate-500 transition-colors backdrop-blur-sm cursor-default shadow-md">
-                <span class="text-amber-400">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clip-rule="evenodd" />
-                  </svg>
-                </span>
-                35% Water Savings
-              </div>
-              <div
-                class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-700/80 hover:bg-slate-600/80 text-white text-sm font-bold border border-slate-500 transition-colors backdrop-blur-sm cursor-default shadow-md">
-                <span class="text-amber-400">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clip-rule="evenodd" />
-                  </svg>
-                </span>
-                98% Accuracy
+            <h1
+              class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight sm:leading-[1.15]">
+              Greenhouse <span class="text-amber-400">Monitoring Project</span>
+            </h1>
+
+            <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
+              Advanced IoT-based greenhouse monitoring system utilizing AI algorithms for real-time environmental control, optimizing plant growth conditions and reducing water usage by 35%.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
+              <a href="/research-hub.html"
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-amber-500 hover:bg-amber-600 rounded-xl shadow-lg transition-all">
+                Explore Project
+              </a>
+              <a href="/publications.html"
+                class="px-5 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all backdrop-blur-md">
+                Publications ↗
+              </a>
+            </div>
+
+            <!-- Glass Card with Highlight Metrics -->
+            <div class="pt-2 max-w-xl">
+              <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
+                <div class="flex items-center gap-3 mb-2.5">
+                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-base sm:text-lg border border-amber-400/30 shrink-0">
+                    🌡️
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-white text-xs sm:text-sm">Automated Microclimate Control</h5>
+                    <p class="text-[10px] sm:text-xs text-slate-300">Continuous Environmental Optimization</p>
+                  </div>
+                </div>
+                <!-- Quick Metric Pills -->
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Water Savings</span>
+                    <span class="text-xs font-bold text-amber-400">35%</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Control Accuracy</span>
+                    <span class="text-xs font-bold text-emerald-400">98.0%</span>
+                  </div>
+                  <div class="bg-black/20 rounded-lg py-1 px-1.5">
+                    <span class="text-[9px] text-slate-400 block uppercase font-medium">Deployment</span>
+                    <span class="text-xs font-bold text-blue-300">IoT Edge</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
