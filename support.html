@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support & Contact | C-MAC Ghana</title>
-  <meta name="description" content="Contact C-MAC Ghana for support and partnerships." />
+  <title>Support & Contact Helpdesk | C-MAC Ghana</title>
+  <meta name="description" content="Contact C-MAC Ghana for technical support, academic collaboration, and institutional partnerships." />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css" />
   <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
@@ -24,7 +24,7 @@
     <div class="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px] opacity-50"></div>
   </div>
 
-      <!-- 1. TOP UTILITY BAR (Contact details on mobile, Mentorship announcement on desktop) -->
+  <!-- 1. TOP UTILITY BAR (Contact details on mobile, Mentorship announcement on desktop) -->
   <div id="top"
     class="bg-emerald-900 text-emerald-100 text-[11px] sm:text-xs py-1.5 px-4 sm:py-2 sm:px-6 lg:px-8 border-b border-emerald-800">
     <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-4 gap-y-1 font-medium">
@@ -52,7 +52,7 @@
   </div>
 
   <!-- 2. MAIN NAVIGATION HEADER -->
-  <header id="siteNav" class="sticky top-0 z-50 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all shadow-sm">
+  <header id="siteNav" class="sticky top-0 z-50 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <nav class="py-3 px-4 sm:py-4 sm:px-8 flex items-center justify-between max-w-[88rem] mx-auto">
       
       <a href="/index.html#top" class="flex items-center gap-3 group">
@@ -70,19 +70,18 @@
       <nav class="hidden lg:flex items-center space-x-10 text-[15px] font-semibold">
         <a href="/index.html#top" class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors">Home</a>
         <a href="/index.html#about" class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors">About</a>
-        <a href="/research-hub.html" class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors"> Research Hub
-        </a>
+        <a href="/research-hub.html" class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors">Research Hub</a>
         <a href="/sandbox.html" class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors">AI Sandbox</a>
         <a href="/leadership.html" class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors">Team</a>
+        <a href="/publications.html" class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors">Publications</a>
         <a href="/mentorship.html"
           class="nav-link font-black text-blue-600 hover:text-blue-700 transition-colors">Mentorship</a>
       </nav>
 
       <div class="flex items-center gap-3">
-
         <a 
           href="/support.html" 
-          class="hidden sm:inline-flex px-5 py-2.5 bg-blue-900 hover:bg-blue-950 dark:bg-blue-600 dark:hover:bg-blue-50 text-white font-bold text-xs sm:text-sm rounded-full shadow-md transition-all items-center justify-center"
+          class="px-3.5 py-1.5 sm:px-5 sm:py-2.5 bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs sm:text-sm rounded-full shadow-md transition-all inline-flex items-center justify-center"
         >
           Support
         </a>
@@ -99,12 +98,13 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>
           </a>
         </div>
-        <!-- Hamburger Button (ONLY visible on Mobile/Tablet screens) -->
+        <!-- Hamburger Button -->
         <button 
           id="mobileToggleBtn" 
-          class="lg:hidden p-2.5 text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+          class="lg:hidden p-2 text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
           aria-expanded="false" aria-label="Toggle navigation"
-        >  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
@@ -115,28 +115,28 @@
   <!-- Mobile Side Drawer Overlay -->
   <div id="mobileDrawerOverlay" class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
 
-    <!-- Mobile Side Drawer -->
+  <!-- Mobile Side Drawer -->
   <div id="mobileDrawer"
     class="lg:hidden fixed inset-y-0 right-0 w-4/5 max-w-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto flex flex-col">
 
     <!-- Drawer Header -->
-    <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900 sticky top-0 z-20 shrink-0">
+    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900 sticky top-0 z-20 shrink-0">
       <div class="flex items-center gap-3">
-        <img src="/logo.jpeg" alt="C-MAC Ghana" class="h-10 w-auto">
+        <img src="/logo.jpeg" alt="C-MAC Ghana" class="h-9 w-auto">
         <span class="font-bold text-slate-900 dark:text-white text-sm">C-MAC Ghana</span>
       </div>
       <div class="flex items-center gap-2">
         <button id="mobileCloseBtn"
           class="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
           aria-label="Close menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
 
-    <nav class="flex flex-col px-5 pt-6 pb-20 space-y-5 text-[15px] sm:text-base font-bold text-slate-800 dark:text-slate-100 flex-1">
+    <nav class="flex flex-col px-5 pt-6 pb-20 space-y-4 text-[15px] sm:text-base font-bold text-slate-800 dark:text-slate-100 flex-1">
       <a href="/index.html#top" class="nav-link block hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Home</a>
       <a href="/index.html#about" class="nav-link block hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">About</a>
       <a href="/research-hub.html" class="nav-link flex items-center justify-between hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Research Hub</a>
@@ -149,108 +149,342 @@
         <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
       </a>
       <a href="/support.html"
-        class="block w-full text-center mt-4 px-6 py-3 text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-md transition-colors">Support</a>
+        class="block w-full text-center mt-3 px-6 py-2.5 text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-xl shadow-md transition-colors">Support</a>
     </nav>
   </div>
 
-  <main class="min-h-screen">
-    <!-- 9. CONTACT SECTION -->
-    <section id="contact" class="py-24 bg-slate-900 text-white relative h-full min-h-screen flex items-center reveal">
-      <div class="absolute inset-0 bg-topo opacity-10 filter invert"></div>
-      <div class="max-w-7xl reveal w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+  <main>
+    <!-- HERO HEADER SECTION -->
+    <section class="py-12 sm:py-16 bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 text-white relative overflow-hidden">
+      <div class="absolute inset-0 bg-topo opacity-10 filter invert pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest border border-emerald-500/30 mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Direct Support & Helpdesk
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-3xl mx-auto leading-tight">
+          How Can We Help You Build the Future?
+        </h1>
+        <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          Connect with C-MAC Ghana’s research fellows, technical advisors, and administrative team for collaborations, technical inquiries, or institutional partnerships.
+        </p>
+      </div>
+    </section>
 
-          <div>
-            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Get In Touch</span>
-            <h2 class="text-4xl font-extrabold text-white mt-3 mb-6">Partner With Us</h2>
-            <p class="text-slate-400 text-lg leading-relaxed mb-12">
-              Reach out to our administrative office for partnerships, institutional inquiries, or technical support.
-              Let's innovate together.
-            </p>
+    <!-- CONTACT & FORM MAIN SECTION -->
+    <section class="py-12 sm:py-20 bg-slate-900 text-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-            <div class="space-y-6">
+          <!-- LEFT COLUMN: DIRECT CONTACT CHANNELS (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Connect Directly</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-3">Reach Our Offices</h2>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Whether you are a researcher, student applicant, farmer, or healthcare partner, our team is ready to assist you.
+              </p>
+            </div>
+
+            <!-- Channels List -->
+            <div class="space-y-4">
               <!-- Location -->
               <a href="https://maps.google.com/?q=Accra,+Greater+Accra+Region,+Ghana" target="_blank" rel="noopener noreferrer"
-                class="flex items-center gap-6 p-6 bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700 hover:border-emerald-500/60 hover:bg-slate-700/50 transition-all group">
-                <div class="w-12 h-12 bg-slate-700 group-hover:bg-emerald-500/20 rounded-full flex items-center justify-center text-xl transition-colors">📍</div>
+                class="flex items-start gap-4 p-5 bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-700/80 hover:border-emerald-500/60 hover:bg-slate-800 transition-all group">
+                <div class="w-10 h-10 bg-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center text-lg shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
+                  📍
+                </div>
                 <div>
-                  <h4 class="font-bold text-white text-lg">Office Location</h4>
-                  <p class="text-slate-400 text-sm mt-1">Accra, Ghana</p>
-                  <span class="text-emerald-400 text-xs font-semibold mt-1 inline-block">Open in Google Maps →</span>
+                  <h4 class="font-bold text-white text-base">Office Location</h4>
+                  <p class="text-slate-300 text-xs sm:text-sm mt-0.5">Accra, Greater Accra Region, Ghana</p>
+                  <span class="text-emerald-400 text-xs font-semibold mt-1.5 inline-block group-hover:underline">Open in Google Maps ↗</span>
                 </div>
               </a>
 
               <!-- Email -->
-              <div
-                class="flex items-center gap-6 p-6 bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700">
-                <div class="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center text-xl">✉️</div>
-                <div>
-                  <h4 class="font-bold text-white text-lg">Email Address</h4>
-                  <p class="text-slate-400 text-sm mt-1">services@cmacgh.org</p>
+              <a href="mailto:services@cmacgh.org"
+                class="flex items-start gap-4 p-5 bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-700/80 hover:border-blue-500/60 hover:bg-slate-800 transition-all group">
+                <div class="w-10 h-10 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center text-lg shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
+                  ✉️
                 </div>
+                <div>
+                  <h4 class="font-bold text-white text-base">Official Email</h4>
+                  <p class="text-slate-300 text-xs sm:text-sm mt-0.5">services@cmacgh.org</p>
+                  <span class="text-blue-400 text-xs font-semibold mt-1.5 inline-block group-hover:underline">Send Email ↗</span>
+                </div>
+              </a>
+
+              <!-- WhatsApp Desk 1 -->
+              <a href="https://wa.me/233247592931" target="_blank" rel="noopener noreferrer"
+                class="flex items-start gap-4 p-5 bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-700/80 hover:border-green-500/60 hover:bg-slate-800 transition-all group">
+                <div class="w-10 h-10 bg-green-500/20 text-green-400 rounded-xl flex items-center justify-center text-lg shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
+                  💬
+                </div>
+                <div>
+                  <h4 class="font-bold text-white text-base">Directorate & Research WhatsApp</h4>
+                  <p class="text-slate-300 text-xs sm:text-sm mt-0.5">+233 24 759 2931</p>
+                  <span class="text-green-400 text-xs font-semibold mt-1.5 inline-block group-hover:underline">Chat on WhatsApp ↗</span>
+                </div>
+              </a>
+
+              <!-- WhatsApp Desk 2 & Call -->
+              <a href="https://wa.me/233246782166" target="_blank" rel="noopener noreferrer"
+                class="flex items-start gap-4 p-5 bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-700/80 hover:border-green-500/60 hover:bg-slate-800 transition-all group">
+                <div class="w-10 h-10 bg-green-500/20 text-green-400 rounded-xl flex items-center justify-center text-lg shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
+                  📞
+                </div>
+                <div>
+                  <h4 class="font-bold text-white text-base">General Support & Enquiries</h4>
+                  <p class="text-slate-300 text-xs sm:text-sm mt-0.5">+233 24 678 2166</p>
+                  <span class="text-green-400 text-xs font-semibold mt-1.5 inline-block group-hover:underline">Call or WhatsApp ↗</span>
+                </div>
+              </a>
+            </div>
+
+            <!-- Operating Hours Badge -->
+            <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/60 flex items-center justify-between text-xs text-slate-300">
+              <span class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <strong>Operating Hours:</strong> Mon – Fri (8:00 AM – 5:00 PM GMT)
+              </span>
+              <span class="text-emerald-400 font-bold">&lt; 24h SLA</span>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: INTERACTIVE FORM (7 cols) -->
+          <div class="lg:col-span-7">
+            <div class="bg-slate-800/90 backdrop-blur-xl p-6 sm:p-10 rounded-3xl border border-slate-700/80 shadow-2xl relative">
+              
+              <!-- Form Header -->
+              <div class="mb-6">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">Inquiry Form</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Send a Message</h3>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                  Fill out the form below and our team will get back to you promptly.
+                </p>
               </div>
 
-                        <!-- WhatsApp 1 -->
+              <!-- Form -->
+              <form id="cmacContactForm" class="space-y-4 sm:space-y-5">
+                
+                <!-- Name & Email (2 columns on sm+) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contactName" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                      Your Full Name <span class="text-emerald-400">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      id="contactName" 
+                      name="name" 
+                      required
+                      placeholder="e.g. Kwesi Gyan"
+                      class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="contactEmail" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                      Email Address <span class="text-emerald-400">*</span>
+                    </label>
+                    <input 
+                      type="email" 
+                      id="contactEmail" 
+                      name="email" 
+                      required
+                      placeholder="e.g. kwesi.gyan@institution.org"
+                      class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <!-- Category & Phone (2 columns on sm+) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contactCategory" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                      Inquiry Category
+                    </label>
+                    <select 
+                      id="contactCategory" 
+                      name="category"
+                      class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+                    >
+                      <option value="research">🔬 Research Collaboration</option>
+                      <option value="mentorship">🎓 Student Mentorship Program</option>
+                      <option value="technical">💻 AI Sandbox & Technical Support</option>
+                      <option value="partnership">🤝 Institutional Partnership & Grants</option>
+                      <option value="general">📝 General Inquiries</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="contactSubject" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                      Subject
+                    </label>
+                    <input 
+                      type="text" 
+                      id="contactSubject" 
+                      name="subject"
+                      placeholder="e.g. Partnership Request for Agro AI"
+                      class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="contactMessage" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+                    Your Message <span class="text-emerald-400">*</span>
+                  </label>
+                  <textarea 
+                    id="contactMessage" 
+                    name="message" 
+                    rows="4" 
+                    required
+                    placeholder="Tell us about your project, query, or collaboration idea in detail..."
+                    class="w-full px-4 py-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors resize-y"
+                  ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                  type="submit" 
+                  class="w-full py-3.5 px-6 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-emerald-900/40 hover:shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 group cursor-pointer"
+                >
+                  <span>Transmit Inquiry</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+
+                <p class="text-[11px] text-slate-400 text-center mt-2">
+                  🔒 Your information is held strictly confidential under C-MAC Data Governance standards.
+                </p>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS SECTION -->
+    <section class="py-16 sm:py-20 bg-slate-950 text-white border-t border-slate-800">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Help Center</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="p-6 bg-slate-900/80 rounded-2xl border border-slate-800">
+            <h4 class="text-base font-bold text-emerald-400 mb-2">How can university students join the C-MAC Mentorship Program?</h4>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Applications for each mentorship cohort open twice per academic year. Visit our <a href="/mentorship.html" class="text-emerald-400 underline font-semibold">Mentorship Page</a> to view active tracks, requirements, and submit your portfolio directly.
+            </p>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="p-6 bg-slate-900/80 rounded-2xl border border-slate-800">
+            <h4 class="text-base font-bold text-emerald-400 mb-2">Can academic institutions or NGOs collaborate on research?</h4>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              Yes! C-MAC regularly collaborates with universities, polytechnics, and research bodies across Ghana and Africa. Contact our Directorate at <a href="mailto:services@cmacgh.org" class="text-emerald-400 underline">services@cmacgh.org</a> or submit the form above selecting "Research Collaboration".
+            </p>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="p-6 bg-slate-900/80 rounded-2xl border border-slate-800">
+            <h4 class="text-base font-bold text-emerald-400 mb-2">How do I test or access C-MAC's AI diagnostics tools?</h4>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              You can test our live computational simulations (like the Tomato Blight Detector, Medical Image Segmenter, and Soil Moisture Yield Predictor) directly on our interactive <a href="/sandbox.html" class="text-emerald-400 underline font-semibold">AI Sandbox</a>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toastNotification"
+    class="fixed bottom-6 right-6 bg-slate-900 text-white border-l-4 border-emerald-500 p-4 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-4 z-50 pointer-events-none max-w-sm">
+    <div
+      class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold">✓
+    </div>
+    <p id="toastMessageText" class="text-sm font-semibold text-slate-100">Message sent successfully!</p>
+  </div>
+
+  <!-- COMPACT FOOTER -->
+  <footer class="bg-blue-950 text-blue-200 py-6 sm:py-8 border-t border-blue-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        
+        <!-- Col 1: Brand & Bio -->
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <img src="/logo.jpeg" alt="C-MAC Ghana" class="h-8 sm:h-9 w-auto rounded-md shadow-xs">
+            <span class="font-bold text-white text-base sm:text-lg tracking-tight">C-MAC Ghana</span>
+          </div>
+          <p class="text-xs text-blue-200/80 leading-relaxed max-w-xs">
+            Pioneering AI research for African healthcare and agricultural computing.
+          </p>
+        </div>
+
+        <!-- Col 2: Direct Contact -->
+        <div class="col-span-2 md:col-span-1 space-y-2 text-xs">
+          <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2.5">Contact</h5>
+          <p class="text-blue-200/90 flex items-center gap-2">
+            <span>📍</span> Accra, Ghana
+          </p>
           <a href="https://wa.me/233247592931" target="_blank" rel="noopener noreferrer"
-            class="flex items-center gap-3 text-xs sm:text-sm text-blue-200 hover:text-green-400 transition-colors group">
-            <span
-              class="w-8 h-8 rounded-lg bg-blue-900/50 group-hover:bg-green-500/20 flex items-center justify-center transition-colors shadow-sm">
-              <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
-            </span>
-            <span>+233 24 759 2931</span>
+            class="flex items-center gap-2 text-blue-200 hover:text-green-400 transition-colors">
+            <span class="text-green-400 font-bold">💬</span> +233 24 759 2931
           </a>
-
-          <!-- WhatsApp 2 -->
           <a href="https://wa.me/233246782166" target="_blank" rel="noopener noreferrer"
-            class="flex items-center gap-3 text-xs sm:text-sm text-blue-200 hover:text-green-400 transition-colors group">
-            <span
-              class="w-8 h-8 rounded-lg bg-blue-900/50 group-hover:bg-green-500/20 flex items-center justify-center transition-colors shadow-sm">
-              <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
-            </span>
-            <span>+233 24 678 2166</span>
+            class="flex items-center gap-2 text-blue-200 hover:text-green-400 transition-colors">
+            <span class="text-green-400 font-bold">💬</span> +233 24 678 2166
           </a>
-
-          <!-- Email -->
-          <a href="mailto:services@cmacgh.org"
-            class="flex items-center gap-3 text-xs sm:text-sm text-blue-200 hover:text-blue-400 transition-colors group">
-            <span class="w-8 h-8 rounded-lg bg-blue-900/50 group-hover:bg-blue-500/20 flex items-center justify-center transition-colors shadow-sm">
-              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-              </svg>
-            </span>
-            <span>services@cmacgh.org</span>
+          <a href="mailto:services@cmacgh.org" class="flex items-center gap-2 text-blue-200 hover:text-blue-400 transition-colors truncate">
+            <span>✉️</span> services@cmacgh.org
           </a>
         </div>
+
+        <!-- Col 3: Quick Links -->
+        <div class="col-span-1">
+          <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2.5">Explore</h5>
+          <ul class="space-y-1.5 text-xs font-medium text-blue-200/90">
+            <li><a href="/index.html#about" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+            <li><a href="/research-hub.html" class="hover:text-emerald-400 transition-colors">Research Hub</a></li>
+            <li><a href="/sandbox.html" class="hover:text-emerald-400 transition-colors">AI Sandbox</a></li>
+            <li><a href="/leadership.html" class="hover:text-emerald-400 transition-colors">Team</a></li>
+            <li><a href="/publications.html" class="hover:text-emerald-400 transition-colors">Publications</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Opportunities & Help -->
+        <div class="col-span-1">
+          <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2.5">Get Involved</h5>
+          <ul class="space-y-1.5 text-xs font-medium text-blue-200/90">
+            <li><a href="/mentorship.html" class="text-yellow-300 hover:text-yellow-200 font-bold transition-colors">Mentorship ↗</a></li>
+            <li><a href="/support.html" class="hover:text-emerald-400 transition-colors">Support Desk</a></li>
+            <li><a href="/support.html" class="hover:text-emerald-400 transition-colors">Partnerships</a></li>
+          </ul>
+        </div>
+
       </div>
 
-      <div>
-        <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2.5">Explore</h5>
-        <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-blue-200/90">
-          <li><a href="/index.html#about" class="hover:text-emerald-400 transition-colors">About Us</a></li>
-          <li><a href="/index.html#mandate" class="hover:text-emerald-400 transition-colors">Core Mandates</a></li>
-          <li><a href="/index.html#focus" class="hover:text-emerald-400 transition-colors">Focus Divisions</a></li>
-        </ul>
+      <!-- Bottom Bar -->
+      <div class="mt-6 pt-5 border-t border-blue-900/60 flex flex-col sm:flex-row justify-between items-center text-[10px] sm:text-xs font-medium text-blue-300 text-center sm:text-left gap-1">
+        <p>&copy; 2026 C-MAC Ghana. All rights reserved.</p>
+        <p class="text-blue-300/80">Tech blended with health and agriculture</p>
       </div>
 
-      <div>
-        <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2.5">Legal & Support</h5>
-        <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-blue-200/90">
-          <li><a href="/support.html" class="hover:text-emerald-400 transition-colors">Contact Helpdesk</a></li>
-          <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
-          <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="max-w-7xl reveal mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-blue-900/60 flex flex-col sm:flex-row justify-between items-center text-[10px] sm:text-xs font-medium text-blue-300">
-      <p>&copy; 2026 C-MAC Ghana. All rights reserved.</p>
-      <p class="mt-1.5 sm:mt-0 text-blue-300/80">Tech blended with health and agriculture</p>
     </div>
   </footer>
 
