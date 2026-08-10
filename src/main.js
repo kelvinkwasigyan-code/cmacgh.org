@@ -79,6 +79,8 @@ function initMobileMenu() {
         overlay.classList.add('opacity-100', 'pointer-events-auto');
       }
       toggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     } else {
       drawer.classList.remove('translate-x-0');
       drawer.classList.add('translate-x-full');
@@ -87,12 +89,17 @@ function initMobileMenu() {
         overlay.classList.add('opacity-0', 'pointer-events-none');
       }
       toggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
   }
 
   toggleBtn.addEventListener('click', () => toggleMenu());
   if (closeBtn) closeBtn.addEventListener('click', () => toggleMenu(false));
-  if (overlay) overlay.addEventListener('click', () => toggleMenu(false));
+  if (overlay) {
+    overlay.addEventListener('click', () => toggleMenu(false));
+    overlay.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  }
 
   drawer.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => toggleMenu(false));
@@ -586,6 +593,8 @@ function initCitationModal() {
       modalCard.classList.remove('scale-95');
       modalCard.classList.add('scale-100');
     }
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
   }
 
   function closeModal() {
@@ -595,6 +604,8 @@ function initCitationModal() {
       modalCard.classList.remove('scale-100');
       modalCard.classList.add('scale-95');
     }
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
   }
 
   citeTriggerBtns.forEach(btn => {
@@ -746,6 +757,8 @@ window.openCitationModal = function (paperId) {
 }`;
     citeModal.classList.remove('opacity-0', 'pointer-events-none');
     citeModal.classList.add('opacity-100');
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
   }
 };
 
@@ -838,7 +851,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const backdrop = document.getElementById('drawer-backdrop');
 
   if (closeBtn) closeBtn.addEventListener('click', closeDetailsDrawer);
-  if (backdrop) backdrop.addEventListener('click', closeDetailsDrawer);
+  if (backdrop) {
+    backdrop.addEventListener('click', closeDetailsDrawer);
+    backdrop.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  }
 
   // Close on Escape key press
   document.addEventListener('keydown', (e) => {
