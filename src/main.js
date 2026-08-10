@@ -72,6 +72,7 @@ function initMobileMenu() {
     const isOpening = forceState !== undefined ? forceState : drawer.classList.contains('translate-x-full');
 
     if (isOpening) {
+      drawer.scrollTop = 0;
       drawer.classList.remove('translate-x-full');
       drawer.classList.add('translate-x-0');
       if (overlay) {
