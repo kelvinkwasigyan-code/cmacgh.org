@@ -75,7 +75,7 @@ function initMobileMenu() {
 
   function toggleMenu(forceState) {
     const isOpening = forceState !== undefined ? forceState : drawer.classList.contains('translate-x-full');
-    
+
     if (isOpening) {
       drawer.classList.remove('translate-x-full');
       drawer.classList.add('translate-x-0');
@@ -84,8 +84,6 @@ function initMobileMenu() {
         overlay.classList.add('opacity-100', 'pointer-events-auto');
       }
       toggleBtn.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden'; // Lock background scroll
-      document.documentElement.style.overflow = 'hidden';
     } else {
       drawer.classList.remove('translate-x-0');
       drawer.classList.add('translate-x-full');
@@ -94,8 +92,6 @@ function initMobileMenu() {
         overlay.classList.add('opacity-0', 'pointer-events-none');
       }
       toggleBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = ''; // Restore background scroll
-      document.documentElement.style.overflow = '';
     }
   }
 
@@ -155,7 +151,7 @@ function initMetricCounters() {
           function updateCounter(currentTime) {
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            
+
             // Ease out cubic
             const easeProgress = 1 - Math.pow(1 - progress, 3);
             const currentVal = (target * easeProgress);
@@ -371,7 +367,7 @@ function initResearchHub() {
       const category = card.getAttribute('data-category');
       const title = (card.getAttribute('data-title') || '').toLowerCase();
       const desc = (card.getAttribute('data-desc') || '').toLowerCase();
-      
+
       const categoryMatch = currentCategory === 'all' || category === currentCategory;
       const searchMatch = currentSearchQuery === '' || title.includes(currentSearchQuery) || desc.includes(currentSearchQuery);
 
@@ -400,10 +396,10 @@ function initResearchHub() {
         b.classList.remove('active-filter', 'bg-emerald-600', 'text-white');
         b.classList.add('bg-white', 'text-slate-700');
       });
-      
+
       btn.classList.remove('bg-white', 'text-slate-700');
       btn.classList.add('active-filter', 'bg-emerald-600', 'text-white');
-      
+
       currentCategory = btn.getAttribute('data-category');
       filterCards();
     });
@@ -521,7 +517,7 @@ function initHeroCarousel() {
     function handleSwipe() {
       const deltaX = touchEndX - touchStartX;
       const deltaY = touchEndY - touchStartY;
-      
+
       // Ensure horizontal swipe intent (must be > 50px horizontal and 1.5x more than vertical distance)
       if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
         if (deltaX < 0) {
@@ -741,7 +737,7 @@ const researchPapers = [
 ];
 
 // Global Citation Modal Trigger
-window.openCitationModal = function(paperId) {
+window.openCitationModal = function (paperId) {
   const paper = researchPapers.find(p => p.id === paperId) || researchPapers[0];
   const citeModal = document.getElementById('citation-modal');
   const citationContent = document.getElementById('citation-content');
@@ -759,7 +755,7 @@ window.openCitationModal = function(paperId) {
 };
 
 // OPEN SLIDE-OUT DRAWER
-window.openDetailsDrawer = function(paperId) {
+window.openDetailsDrawer = function (paperId) {
   const paper = researchPapers.find(p => p.id === paperId);
   if (!paper) return;
 
@@ -811,12 +807,13 @@ window.openDetailsDrawer = function(paperId) {
   // Slide Drawer In & Darken Backdrop
   backdrop.classList.remove('opacity-0', 'pointer-events-none');
   backdrop.classList.add('opacity-100', 'pointer-events-auto');
-  
+
   drawer.classList.remove('translate-x-full');
   drawer.classList.add('translate-x-0');
 
   // Prevent background scrolling while drawer is open
   document.body.style.overflow = 'hidden';
+  document.documentElement.style.overflow = 'hidden';
 };
 
 // Aliased alias for compatibility
@@ -837,6 +834,7 @@ function closeDetailsDrawer() {
 
   // Re-enable background scrolling
   document.body.style.overflow = '';
+  document.documentElement.style.overflow = '';
 }
 
 // Drawer Event Listeners Setup
@@ -856,7 +854,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // AI MODEL SANDBOX CALCULATOR & SWITCHER
 function initAISandbox() {
   // Model Switcher Logic
-  window.switchSandboxModel = function(modelType) {
+  window.switchSandboxModel = function (modelType) {
     const medView = document.getElementById('sandbox-medical-view');
     const agroView = document.getElementById('sandbox-agro-view');
     const tabMed = document.getElementById('tab-medical');
@@ -995,13 +993,13 @@ document.addEventListener('DOMContentLoaded', () => {
 function initActiveNav() {
   const currentPath = window.location.pathname;
   const navLinks = document.querySelectorAll('nav a');
-  
+
   navLinks.forEach(link => {
     const href = link.getAttribute('href');
     if (!href) return;
-    
+
     let isActive = false;
-    
+
     // Check if we are on the root/home page
     if (currentPath === '/' || currentPath.endsWith('index.html')) {
       if (href === '/' || href.endsWith('index.html') || href === '#top') {
@@ -1010,20 +1008,20 @@ function initActiveNav() {
     } else if (href.includes(currentPath)) {
       isActive = true;
     }
-    
+
     if (isActive) {
       // Desktop link highlighting (and mobile matching)
       link.classList.remove('text-slate-900', 'text-slate-700', 'dark:text-white', 'dark:text-slate-300');
       // Adding text-emerald-600 and a subtle bottom border or bold weight makes it clear
       link.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-black');
-      
+
       // If it's a dropdown item, also highlight the parent "More" button
       const dropdown = link.closest('#more-menu-dropdown');
       if (dropdown) {
         const moreBtn = document.getElementById('more-menu-btn');
         if (moreBtn) {
-           moreBtn.classList.remove('text-amber-500', 'dark:text-amber-400');
-           moreBtn.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-black');
+          moreBtn.classList.remove('text-amber-500', 'dark:text-amber-400');
+          moreBtn.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-black');
         }
       }
     }
@@ -1060,11 +1058,11 @@ const medicalVideo = document.getElementById('medical-card-video');
 if (watchVideoBtn && medicalVideo) {
   watchVideoBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    
+
     // Unmute and show controls for fullscreen viewing
     medicalVideo.muted = false;
     medicalVideo.controls = true;
-    
+
     // Request fullscreen
     if (medicalVideo.requestFullscreen) {
       medicalVideo.requestFullscreen();
@@ -1092,21 +1090,21 @@ if (watchVideoBtn && medicalVideo) {
    ========================================================================== */
 function initCardSlideshow() {
   const slideshows = document.querySelectorAll('.card-slideshow');
-  
+
   slideshows.forEach(show => {
     const slides = show.querySelectorAll('.slide-item');
     if (slides.length < 2) return;
-    
+
     let currentIndex = 0;
-    
+
     setInterval(() => {
       // Fade out current slide
       slides[currentIndex].classList.remove('opacity-100');
       slides[currentIndex].classList.add('opacity-0');
-      
+
       // Move to next slide
       currentIndex = (currentIndex + 1) % slides.length;
-      
+
       // Fade in next slide
       slides[currentIndex].classList.remove('opacity-0');
       slides[currentIndex].classList.add('opacity-100');
