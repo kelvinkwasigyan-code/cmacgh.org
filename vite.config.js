@@ -14,7 +14,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        sandbox: resolve(__dirname, 'sandbox.html'),
         support: resolve(__dirname, 'support.html'),
         leadership: resolve(__dirname, 'leadership.html'),
         mentorship: resolve(__dirname, 'mentorship.html'),
