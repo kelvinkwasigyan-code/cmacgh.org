@@ -159,8 +159,8 @@
     
     <!-- Hero Header -->
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Active Research Projects</h2>
-      <p class="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Active Research Projects</h2>
+      <p class="text-slate-600 dark:text-slate-200 text-base sm:text-lg mt-4 leading-relaxed">
         Search, filter, and inspect C-MAC Ghana’s computational research projects, deep learning medical models, and precision agricultural telemetry systems.
       </p>
     </div>
@@ -171,7 +171,7 @@
       <!-- Live Search Input -->
       <div class="relative w-full md:w-80">
         <input type="text" id="research-search" placeholder="Search research title or keyword..."
-          class="w-full pl-10 pr-4 py-3 bg-white text-slate-800 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs" />
+          class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-900 text-slate-800 dark:text-white placeholder-slate-400 text-sm rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent transition-all shadow-xs" />
         <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-4" fill="none" stroke="currentColor"
           viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -186,11 +186,11 @@
           All Projects
         </button>
         <button data-category="medical"
-          class="filter-btn px-4 py-2.5 text-xs font-bold rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors shadow-2xs">
+          class="filter-btn px-4 py-2.5 text-xs font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-2xs">
           Medical Computing
         </button>
         <button data-category="agro"
-          class="filter-btn px-4 py-2.5 text-xs font-bold rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors shadow-2xs">
+          class="filter-btn px-4 py-2.5 text-xs font-bold rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-2xs">
           Agro Analytics
         </button>
       </div>
@@ -201,7 +201,7 @@
 
       <!-- Card 1: Anemia CNN -->
       <div
-        class="research-card bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden hover:border-blue-300 transition-all hover:-translate-y-1"
+        class="research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-blue-300 transition-all hover:-translate-y-1"
         data-category="medical" data-title="Multi-Architecture CNN for Anemia Screening"
         data-desc="Deep learning model utilizing conjunctival micro-vasculature imagery for real-time pediatric iron deficiency screening.">
         <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80"
@@ -213,15 +213,15 @@
                 class="px-2.5 py-1 bg-blue-50 text-blue-700 font-bold rounded-md uppercase tracking-wider text-[10px]">Medical
                 Computing</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug text-blue-700">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">
               Multi-Architecture CNN for Anemia Screening
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
               Deep learning model utilizing conjunctival micro-vasculature imagery for real-time pediatric iron
               deficiency screening.
             </p>
             <div class="mb-4">
-              <span class="block text-[11px] font-bold text-blue-700 mb-2">Technologies:</span>
+              <span class="block text-[11px] font-bold text-blue-700 dark:text-blue-300 mb-2">Technologies:</span>
               <div class="flex flex-wrap gap-1.5">
                 <span
                   class="px-2.5 py-1 bg-blue-600 text-white text-[10px] font-bold rounded-md shadow-sm">PyTorch</span>
@@ -232,16 +232,16 @@
               </div>
             </div>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
-            <span class="text-slate-400 font-medium">Research Project</span>
-            <button type="button" onclick="openDetailsDrawer('anemia-cnn')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs mt-auto">
+            <span class="text-slate-400 dark:text-slate-400 font-medium">Research Project</span>
+            <button type="button" onclick="openDetailsDrawer('anemia-cnn')" class="font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
           </div>
         </div>
       </div>
 
       <!-- Card 2: Predictive Analytics -->
       <div
-        class="research-card bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden hover:border-amber-300 transition-all hover:-translate-y-1"
+        class="research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-amber-300 transition-all hover:-translate-y-1"
         data-category="medical" data-title="Predictive Analytics"
         data-desc="Creating machine learning models to predict disease progression and treatment outcomes.">
         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
@@ -253,14 +253,14 @@
                 class="px-2.5 py-1 bg-amber-50 text-amber-700 font-bold rounded-md uppercase tracking-wider text-[10px]">Medical
                 Analytics</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug text-amber-600">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">
               Predictive Analytics
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
               Creating machine learning models to predict disease progression and treatment outcomes.
             </p>
             <div class="mb-4">
-              <span class="block text-[11px] font-bold text-amber-600 mb-2">Technologies:</span>
+              <span class="block text-[11px] font-bold text-amber-600 dark:text-amber-300 mb-2">Technologies:</span>
               <div class="flex flex-wrap gap-1.5">
                 <span
                   class="px-2.5 py-1 bg-amber-500 text-white text-[10px] font-bold rounded-md shadow-sm">Scikit-learn</span>
@@ -271,16 +271,16 @@
               </div>
             </div>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
-            <span class="text-slate-400 font-medium">Data Modeling</span>
-            <button type="button" onclick="openDetailsDrawer('predictive-analytics')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs mt-auto">
+            <span class="text-slate-400 dark:text-slate-400 font-medium">Data Modeling</span>
+            <button type="button" onclick="openDetailsDrawer('predictive-analytics')" class="font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
           </div>
         </div>
       </div>
 
       <!-- Card 3: Health Data Infrastructure -->
       <div
-        class="research-card bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden hover:border-sky-300 transition-all hover:-translate-y-1"
+        class="research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-sky-300 transition-all hover:-translate-y-1"
         data-category="medical" data-title="Secure Health Data Infrastructure"
         data-desc="Designing compliant, offline-first database systems for rural health centers.">
         <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80"
@@ -291,14 +291,14 @@
               <span
                 class="px-2.5 py-1 bg-sky-50 text-sky-700 font-bold rounded-md uppercase tracking-wider text-[10px]">Systems</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug text-sky-700">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">
               Secure Health Data Infrastructure
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
               Designing compliant, offline-first database systems for rural health centers.
             </p>
             <div class="mb-4">
-              <span class="block text-[11px] font-bold text-sky-700 mb-2">Technologies:</span>
+              <span class="block text-[11px] font-bold text-sky-700 dark:text-sky-300 mb-2">Technologies:</span>
               <div class="flex flex-wrap gap-1.5">
                 <span
                   class="px-2.5 py-1 bg-sky-600 text-white text-[10px] font-bold rounded-md shadow-sm">PostgreSQL</span>
@@ -309,16 +309,16 @@
               </div>
             </div>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
-            <span class="text-slate-400 font-medium">Platform Dev</span>
-            <button type="button" onclick="openDetailsDrawer('health-db')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs mt-auto">
+            <span class="text-slate-400 dark:text-slate-400 font-medium">Platform Dev</span>
+            <button type="button" onclick="openDetailsDrawer('health-db')" class="font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
           </div>
         </div>
       </div>
 
       <!-- Card 4: Precision Agriculture -->
       <div
-        class="research-card bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1"
+        class="research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1"
         data-category="agro" data-title="Precision Agriculture"
         data-desc="IoT-based systems for real-time monitoring of soil conditions, weather patterns, and crop health.">
         <img src="/precision-agriculture.png"
@@ -330,14 +330,14 @@
                 class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-bold rounded-md uppercase tracking-wider text-[10px]">Agro
                 Analytics</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug text-emerald-700">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">
               Precision Agriculture
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
               IoT-based systems for real-time monitoring of soil conditions, weather patterns, and crop health.
             </p>
             <div class="mb-4">
-              <span class="block text-[11px] font-bold text-emerald-700 mb-2">Technologies:</span>
+              <span class="block text-[11px] font-bold text-emerald-700 dark:text-emerald-300 mb-2">Technologies:</span>
               <div class="flex flex-wrap gap-1.5">
                 <span
                   class="px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-md shadow-sm">Arduino</span>
@@ -348,16 +348,16 @@
               </div>
             </div>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
-            <span class="text-slate-400 font-medium">IoT Systems</span>
-            <button type="button" onclick="openDetailsDrawer('soil-telemetry')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs mt-auto">
+            <span class="text-slate-400 dark:text-slate-400 font-medium">IoT Systems</span>
+            <button type="button" onclick="openDetailsDrawer('soil-telemetry')" class="font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
           </div>
         </div>
       </div>
 
       <!-- Card 5: Crop Disease Detection -->
       <div
-        class="research-card bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1"
+        class="research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1"
         data-category="agro" data-title="Crop Disease Detection"
         data-desc="Computer vision algorithms for early identification of plant diseases using mobile devices.">
         <img src="/crop-disease.png"
@@ -369,14 +369,14 @@
                 class="px-2.5 py-1 bg-amber-50 text-amber-700 font-bold rounded-md uppercase tracking-wider text-[10px]">Agro
                 Analytics</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug text-amber-600">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">
               Crop Disease Detection
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
               Computer vision algorithms for early identification of plant diseases using mobile devices.
             </p>
             <div class="mb-4">
-              <span class="block text-[11px] font-bold text-amber-600 mb-2">Technologies:</span>
+              <span class="block text-[11px] font-bold text-amber-600 dark:text-amber-300 mb-2">Technologies:</span>
               <div class="flex flex-wrap gap-1.5">
                 <span
                   class="px-2.5 py-1 bg-amber-500 text-white text-[10px] font-bold rounded-md shadow-sm">OpenCV</span>
@@ -388,16 +388,16 @@
               </div>
             </div>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
-            <span class="text-slate-400 font-medium">Computer Vision</span>
-            <button type="button" onclick="openDetailsDrawer('cocoa-yield')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs mt-auto">
+            <span class="text-slate-400 dark:text-slate-400 font-medium">Computer Vision</span>
+            <button type="button" onclick="openDetailsDrawer('cocoa-yield')" class="font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
           </div>
         </div>
       </div>
 
       <!-- Card 6: Yield Prediction -->
       <div
-        class="research-card bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1"
+        class="research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1"
         data-category="agro" data-title="Yield Prediction"
         data-desc="Machine learning models to predict crop yields based on historical data and environmental factors.">
         <img src="/yield-prediction.png"
@@ -409,14 +409,14 @@
                 class="px-2.5 py-1 bg-sky-50 text-sky-700 font-bold rounded-md uppercase tracking-wider text-[10px]">Agro
                 Analytics</span>
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug text-sky-700">
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">
               Yield Prediction
             </h3>
-            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
               Machine learning models to predict crop yields based on historical data and environmental factors.
             </p>
             <div class="mb-4">
-              <span class="block text-[11px] font-bold text-sky-700 mb-2">Technologies:</span>
+              <span class="block text-[11px] font-bold text-sky-700 dark:text-sky-300 mb-2">Technologies:</span>
               <div class="flex flex-wrap gap-1.5">
                 <span
                   class="px-2.5 py-1 bg-sky-600 text-white text-[10px] font-bold rounded-md shadow-sm">XGBoost</span>
@@ -427,9 +427,9 @@
               </div>
             </div>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs mt-auto">
-            <span class="text-slate-400 font-medium">Data Modeling</span>
-            <button type="button" onclick="openDetailsDrawer('climate-ai')" class="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs mt-auto">
+            <span class="text-slate-400 dark:text-slate-400 font-medium">Data Modeling</span>
+            <button type="button" onclick="openDetailsDrawer('climate-ai')" class="font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 flex items-center gap-1 text-[11px] tracking-wider uppercase cursor-pointer">INSPECT DATA <span>→</span></button>
           </div>
         </div>
       </div>
@@ -446,8 +446,8 @@
     <!-- Research Collaborations Section -->
     <div class="mt-32 pt-16 border-t border-slate-200">
       <div class="mb-12">
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight text-blue-900">Research Collaborations</h2>
-        <p class="text-slate-500 mt-3 text-base sm:text-lg">Partnering with leading institutions for greater impact</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Research Collaborations</h2>
+        <p class="text-slate-500 dark:text-slate-300 mt-3 text-base sm:text-lg">Partnering with leading institutions for greater impact</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -456,7 +456,7 @@
           <div class="w-28 h-28 flex items-center justify-center mb-6 mx-auto">
             <img src="/ktu.png.png" alt="KTU Logo" class="w-full h-full object-contain">
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2 leading-snug">Koforidua Technical<br>University</h3>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 leading-snug">Koforidua Technical<br>University</h3>
           <p class="text-xs font-semibold text-blue-600">Computer Science Department</p>
         </div>
 
@@ -465,7 +465,7 @@
           <div class="w-28 h-28 flex items-center justify-center mb-6 mx-auto">
             <img src="/GCTU.png.jpg" alt="GCTU Logo" class="w-full h-full object-contain">
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2 leading-snug">Ghana Communications<br>Technology University</h3>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 leading-snug">Ghana Communications<br>Technology University</h3>
           <p class="text-xs font-semibold text-amber-800">Computer Science Department</p>
         </div>
 
@@ -474,7 +474,7 @@
           <div class="w-28 h-28 flex items-center justify-center mb-6 mx-auto">
             <img src="/mug.png.png" alt="MUG Logo" class="w-full h-full object-contain">
           </div>
-          <h3 class="text-lg font-bold text-slate-900 mb-2 leading-snug">Methodist University Ghana -<br>Accra</h3>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 leading-snug">Methodist University Ghana -<br>Accra</h3>
           <p class="text-xs font-semibold text-emerald-600">Department of I.T and Mathematical Sciences</p>
         </div>
       </div>
@@ -634,15 +634,15 @@
     <div id="publications" class="mt-8 pt-12 border-t border-slate-200">
       <div class="text-center mb-16">
         <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">Research Portfolio</span>
-        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">Recent Publications</h2>
-        <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Explore the latest findings and technical reports published by Dr. Justice Williams Asare and the C-MAC Ghana team.</p>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mt-4 tracking-tight">Recent Publications</h2>
+        <p class="text-slate-500 dark:text-slate-300 mt-4 max-w-2xl mx-auto">Explore the latest findings and technical reports published by Dr. Justice Williams Asare and the C-MAC Ghana team.</p>
       </div>
 
       <!-- Publications List -->
       <div class="space-y-6 max-w-4xl mx-auto">
 
         <!-- Pub 1 -->
-        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-300 cursor-pointer">
+        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-400 cursor-pointer">
           <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 flex-shrink-0 border border-emerald-100">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           </div>
@@ -654,7 +654,7 @@
         </a>
 
         <!-- Pub 2 -->
-        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-300 cursor-pointer">
+        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-400 cursor-pointer">
           <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 flex-shrink-0 border border-emerald-100">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           </div>
@@ -666,7 +666,7 @@
         </a>
 
         <!-- Pub 3 -->
-        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-300 cursor-pointer">
+        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-400 cursor-pointer">
           <div class="w-14 h-14 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600 flex-shrink-0 border border-amber-100">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           </div>
@@ -678,7 +678,7 @@
         </a>
 
         <!-- Pub 4 -->
-        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-300 cursor-pointer">
+        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-400 cursor-pointer">
           <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 flex-shrink-0 border border-emerald-100">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           </div>
@@ -690,7 +690,7 @@
         </a>
 
         <!-- Pub 5 -->
-        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-300 cursor-pointer">
+        <a href="https://www.researchgate.net/profile/Justice-Williams-Asare" target="_blank" rel="noopener noreferrer" class="block bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow group flex flex-col md:flex-row gap-6 items-start hover:border-emerald-400 cursor-pointer">
           <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 flex-shrink-0 border border-emerald-100">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           </div>
