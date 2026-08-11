@@ -262,7 +262,6 @@ window.setAuthMode = function (mode) {
   const emailBox = document.getElementById('emailFieldContainer');
   const passBox = document.getElementById('passwordFieldContainer');
   const recoveryBox = document.getElementById('recoveryFieldsContainer');
-  const demoBox = document.getElementById('demoModeContainer');
 
   const authAlert = document.getElementById('authAlert');
   const authSuccess = document.getElementById('authSuccessAlert');
@@ -283,7 +282,6 @@ window.setAuthMode = function (mode) {
     if (emailBox) emailBox.classList.remove('hidden');
     if (passBox) passBox.classList.remove('hidden');
     if (recoveryBox) recoveryBox.classList.add('hidden');
-    if (demoBox) demoBox.classList.remove('hidden');
 
     if (submitBtn) {
       submitBtn.innerHTML = `
@@ -301,7 +299,6 @@ window.setAuthMode = function (mode) {
     if (emailBox) emailBox.classList.remove('hidden');
     if (passBox) passBox.classList.add('hidden');
     if (recoveryBox) recoveryBox.classList.add('hidden');
-    if (demoBox) demoBox.classList.add('hidden');
 
     if (submitBtn) {
       submitBtn.innerHTML = `
@@ -319,7 +316,6 @@ window.setAuthMode = function (mode) {
     if (emailBox) emailBox.classList.add('hidden');
     if (passBox) passBox.classList.add('hidden');
     if (recoveryBox) recoveryBox.classList.remove('hidden');
-    if (demoBox) demoBox.classList.add('hidden');
 
     if (submitBtn) {
       submitBtn.innerHTML = `
@@ -339,7 +335,6 @@ window.setAuthMode = function (mode) {
     if (emailBox) emailBox.classList.remove('hidden');
     if (passBox) passBox.classList.remove('hidden');
     if (recoveryBox) recoveryBox.classList.add('hidden');
-    if (demoBox) demoBox.classList.remove('hidden');
 
     if (submitBtn) {
       submitBtn.innerHTML = `
@@ -512,12 +507,6 @@ if (typeof window !== 'undefined' && window.location.hash) {
     setAuthMode('recovery');
   }
 }
-
-window.bypassAuthDemo = function () {
-  localStorage.setItem('cmac_admin_session', 'active');
-  localStorage.setItem('cmac_admin_email', 'director@cmacgh.org');
-  checkSession();
-};
 
 window.logoutAdmin = async function () {
   try {
