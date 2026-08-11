@@ -624,6 +624,43 @@ function renderProjectsGrid(items) {
     .join('');
 }
 
+// Project & Work Image Upload Handlers (Local Computer Storage)
+window.handleProjImageUpload = function (event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const dataUrl = e.target.result;
+    const imgInput = document.getElementById('projImg');
+    const imgPreview = document.getElementById('projImagePreview');
+    const fileNameEl = document.getElementById('projImageFileName');
+
+    if (imgInput) imgInput.value = dataUrl;
+    if (imgPreview) imgPreview.src = dataUrl;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+  };
+  reader.readAsDataURL(file);
+};
+
+window.handleWorkImageUpload = function (event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const dataUrl = e.target.result;
+    const imgInput = document.getElementById('workImage');
+    const imgPreview = document.getElementById('workImagePreview');
+    const fileNameEl = document.getElementById('workImageFileName');
+
+    if (imgInput) imgInput.value = dataUrl;
+    if (imgPreview) imgPreview.src = dataUrl;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+  };
+  reader.readAsDataURL(file);
+};
+
 const projModal = document.getElementById('projModal');
 const projForm = document.getElementById('projForm');
 
@@ -631,6 +668,11 @@ window.openNewProjModal = function () {
   if (projForm) projForm.reset();
   document.getElementById('projId').value = '';
   document.getElementById('projModalTitle').textContent = 'Create Research Project Card';
+  document.getElementById('projImg').value = '/real-precision-agriculture.png';
+  const preview = document.getElementById('projImagePreview');
+  if (preview) preview.src = '/real-precision-agriculture.png';
+  const fileName = document.getElementById('projImageFileName');
+  if (fileName) fileName.textContent = 'real-precision-agriculture.png';
   if (projModal) projModal.classList.remove('hidden');
 };
 
@@ -638,9 +680,51 @@ window.closeProjModal = function () {
   if (projModal) projModal.classList.add('hidden');
 };
 
+if (projForm) {
+  projForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('projId').value;
+    const techStr = document.getElementById('projTech').value.trim();
+
+    const projData = {
+      title: document.getElementById('projTitle').value.trim(),
+      category: document.getElementById('projCategory').value,
+      badge_label: document.getElementById('projBadge').value.trim(),
+      description: document.getElementById('projDesc').value.trim(),
+      image_url: document.getElementById('projImg').value.trim() || '/real-precision-agriculture.png',
+      technologies: techStr ? techStr.split(',').map((t) => t.trim()) : [],
+      created_at: new Date().toISOString()
+    };
+
+    try {
+      if (id && id.length > 10) {
+        await supabase.from('research_projects').update(projData).eq('id', id);
+      } else {
+        const { data } = await supabase.from('research_projects').insert([projData]).select();
+        if (data && data[0]) projData.id = data[0].id;
+      }
+    } catch (err) {
+      console.warn('Supabase project save error, fallback to local', err);
+    }
+
+    if (!projData.id) projData.id = id || 'proj_' + Date.now();
+
+    if (id) {
+      const idx = projects.findIndex((p) => p.id === id);
+      if (idx !== -1) projects[idx] = projData;
+    } else {
+      projects.unshift(projData);
+    }
+
+    setStoredData('cmac_projects', projects);
+    closeProjModal();
+    renderDashboard();
+  });
+}
+
 window.deleteProject = async function (id) {
-  if (!confirm('Are you sure you want to delete this project?')) return;
-  
+  if (!confirm('Are you sure you want to delete this project card?')) return;
+
   try {
     await supabase.from('research_projects').delete().eq('id', id);
   } catch (err) {
@@ -651,42 +735,6 @@ window.deleteProject = async function (id) {
   setStoredData('cmac_projects', projects);
   renderDashboard();
 };
-
-if (projForm) {
-  projForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const id = document.getElementById('projId').value;
-    const techs = document
-      .getElementById('projTech')
-      .value.split(',')
-      .map((t) => t.trim())
-      .filter(Boolean);
-
-    const projData = {
-      title: document.getElementById('projTitle').value.trim(),
-      category: document.getElementById('projCategory').value,
-      badge_label: document.getElementById('projBadge').value.trim(),
-      description: document.getElementById('projDesc').value.trim(),
-      image_url: document.getElementById('projImg').value.trim() || '/real-precision-agriculture.png',
-      technologies: techs.length > 0 ? techs : ['Python', 'PyTorch'],
-      created_at: new Date().toISOString()
-    };
-
-    try {
-      const { data } = await supabase.from('research_projects').insert([projData]).select();
-      if (data && data[0]) projData.id = data[0].id;
-    } catch (err) {
-      console.warn('Supabase project save error, fallback to local', err);
-    }
-
-    if (!projData.id) projData.id = id || 'proj_' + Date.now();
-
-    projects.unshift(projData);
-    setStoredData('cmac_projects', projects);
-    closeProjModal();
-    renderDashboard();
-  });
-}
 
 // ==============================================================================
 // 8. WORK IN ACTION MANAGEMENT (CLEAN - NO METRICS / CASE IDS)
@@ -756,6 +804,10 @@ window.openNewWorkModal = function () {
   document.getElementById('workId').value = '';
   document.getElementById('workModalTitle').textContent = 'Add Work in Action Deployment';
   document.getElementById('workImage').value = '/client-Agrotech.jpeg';
+  const preview = document.getElementById('workImagePreview');
+  if (preview) preview.src = '/client-Agrotech.jpeg';
+  const fileName = document.getElementById('workImageFileName');
+  if (fileName) fileName.textContent = 'client-Agrotech.jpeg';
   document.getElementById('workBadge').value = 'Active Pilot Farm';
   document.getElementById('workLocation').value = 'Eastern Region, Ghana';
   if (workModal) workModal.classList.remove('hidden');
@@ -774,7 +826,14 @@ window.editWorkInAction = function (id) {
   document.getElementById('workCategory').value = item.category || 'Agro Computing';
   document.getElementById('workBadge').value = item.badge || '';
   document.getElementById('workLocation').value = item.location || '';
-  document.getElementById('workImage').value = item.image_url || '';
+  
+  const imgVal = item.image_url || '/client-Agrotech.jpeg';
+  document.getElementById('workImage').value = imgVal;
+  const preview = document.getElementById('workImagePreview');
+  if (preview) preview.src = imgVal;
+  const fileName = document.getElementById('workImageFileName');
+  if (fileName) fileName.textContent = imgVal.startsWith('data:') ? 'uploaded-image.png' : imgVal.replace(/^\//, '');
+
   document.getElementById('workDesc').value = item.description || '';
   document.getElementById('workQuote').value = item.testimonial_quote || '';
 
@@ -869,44 +928,7 @@ if (announcementForm) {
   });
 }
 
-// ==============================================================================
-// 10. CONFIGURATION MODAL
-// ==============================================================================
-const configModal = document.getElementById('configModal');
-const configForm = document.getElementById('configForm');
 
-window.openConfigModal = function () {
-  document.getElementById('cfgUrl').value = localStorage.getItem('cmac_supabase_url') || 'https://utbekobzypxxtyrvnjbd.supabase.co';
-  document.getElementById('cfgKey').value = localStorage.getItem('cmac_supabase_key') || 'sb_publishable_bZ3COh14J-pfnS7q49NZfg_dJegMJbV';
-  configModal.classList.remove('hidden');
-};
-
-window.closeConfigModal = function () {
-  configModal.classList.add('hidden');
-};
-
-window.resetConfigToDemo = function () {
-  localStorage.removeItem('cmac_supabase_url');
-  localStorage.removeItem('cmac_supabase_key');
-  document.getElementById('dbStatusBadge').innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Local Demo Active';
-  closeConfigModal();
-};
-
-if (configForm) {
-  configForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const url = document.getElementById('cfgUrl').value.trim();
-    const key = document.getElementById('cfgKey').value.trim();
-
-    if (url && key) {
-      localStorage.setItem('cmac_supabase_url', url);
-      localStorage.setItem('cmac_supabase_key', key);
-      document.getElementById('dbStatusBadge').innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Supabase Cloud Active';
-      alert('Cloud Database Connected! Publications and projects will sync with Supabase.');
-    }
-    closeConfigModal();
-  });
-}
 
 // ==============================================================================
 // INITIALIZE SESSION ON LOAD

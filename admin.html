@@ -158,12 +158,6 @@
         </div>
 
         <div class="flex items-center gap-3">
-          <button type="button" onclick="openConfigModal()"
-            class="px-3.5 py-2 light-glass-panel light-glass-panel-hover text-slate-700 hover:text-slate-900 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border border-emerald-500/20 shadow-2xs">
-            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>Database Config</span>
-          </button>
-
           <a href="/index.html" target="_blank"
             class="hidden sm:inline-flex px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-700 rounded-xl text-xs font-bold border border-emerald-200 transition-all items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
@@ -538,9 +532,20 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image URL *</label>
-            <input type="text" id="projImg" required value="/real-precision-agriculture.png"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image (Upload from Computer) *</label>
+            <div class="flex items-center gap-3 p-2 bg-white/90 rounded-2xl border border-emerald-500/25 shadow-2xs">
+              <img id="projImagePreview" src="/real-precision-agriculture.png" alt="Cover Preview" class="w-14 h-12 rounded-xl object-cover border border-slate-200 shrink-0" onerror="this.src='/real-precision-agriculture.png'" />
+              <div class="flex-1 min-w-0">
+                <input type="file" id="projImageFile" accept="image/*" class="hidden" onchange="handleProjImageUpload(event)" />
+                <input type="hidden" id="projImg" required value="/real-precision-agriculture.png" />
+                <button type="button" onclick="document.getElementById('projImageFile').click()"
+                  class="px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold rounded-xl border border-teal-200 cursor-pointer inline-flex items-center gap-1.5 transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span>Choose Image</span>
+                </button>
+                <span id="projImageFileName" class="text-[10px] text-slate-500 block truncate mt-0.5 font-medium">real-precision-agriculture.png</span>
+              </div>
+            </div>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Technologies (Comma separated)</label>
@@ -604,13 +609,24 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Location *</label>
-            <input type="text" id="workLocation" required placeholder="📍 Eastern Region, Ghana"
+            <input type="text" id="workLocation" required placeholder="Eastern Region, Ghana"
               class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image URL *</label>
-            <input type="text" id="workImage" required placeholder="/client-Agrotech.jpeg"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image (Upload from Computer) *</label>
+            <div class="flex items-center gap-3 p-2 bg-white/90 rounded-2xl border border-emerald-500/25 shadow-2xs">
+              <img id="workImagePreview" src="/client-Agrotech.jpeg" alt="Cover Preview" class="w-14 h-12 rounded-xl object-cover border border-slate-200 shrink-0" onerror="this.src='/client-Agrotech.jpeg'" />
+              <div class="flex-1 min-w-0">
+                <input type="file" id="workImageFile" accept="image/*" class="hidden" onchange="handleWorkImageUpload(event)" />
+                <input type="hidden" id="workImage" required value="/client-Agrotech.jpeg" />
+                <button type="button" onclick="document.getElementById('workImageFile').click()"
+                  class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl border border-emerald-200 cursor-pointer inline-flex items-center gap-1.5 transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span>Choose Image</span>
+                </button>
+                <span id="workImageFileName" class="text-[10px] text-slate-500 block truncate mt-0.5 font-medium">client-Agrotech.jpeg</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -636,48 +652,6 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
             <span>Save Deployment Card</span>
           </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- LIGHT GLASS MODAL: DATABASE CONFIGURATION -->
-  <div id="configModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
-    <div class="light-glass-modal rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl">
-      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-4">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span>Cloud Database Configuration</span>
-        </h3>
-        <button type="button" onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
-      </div>
-
-      <p class="text-xs text-slate-500 mb-4 leading-relaxed">
-        Connect your Supabase project to synchronize across devices. Run <code class="text-emerald-700 font-mono font-bold">supabase_schema.sql</code> in your Supabase SQL editor once.
-      </p>
-
-      <form id="configForm" class="space-y-4">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Supabase Project URL</label>
-          <input type="url" id="cfgUrl" placeholder="https://your-project.supabase.co"
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 font-mono placeholder-slate-400 focus:outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Supabase Anon Public Key</label>
-          <input type="text" id="cfgKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 font-mono placeholder-slate-400 focus:outline-none" />
-        </div>
-
-        <div class="pt-4 flex justify-between items-center border-t border-slate-200">
-          <button type="button" onclick="resetConfigToDemo()" class="text-xs text-rose-600 hover:underline font-semibold">Reset to Local</button>
-          <div class="flex gap-2">
-            <button type="button" onclick="closeConfigModal()" class="px-4 py-2 light-glass-panel text-xs text-slate-600 rounded-2xl font-bold">Cancel</button>
-            <button type="submit" class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Save &amp; Connect</span>
-            </button>
-          </div>
         </div>
       </form>
     </div>
