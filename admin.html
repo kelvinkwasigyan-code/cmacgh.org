@@ -13,72 +13,33 @@
   <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
   <link rel="apple-touch-icon" href="/logo.jpeg" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    /* Light Glassmorphism Styles */
-    .light-glass-panel {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(16, 185, 129, 0.18);
-      box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.04), 0 0 15px rgba(16, 185, 129, 0.05);
-    }
-
-    .light-glass-panel-hover:hover {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(16, 185, 129, 0.35);
-      box-shadow: 0 15px 40px -5px rgba(16, 185, 129, 0.12);
-    }
-
-    .light-glass-input {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      color: #0f172a;
-    }
-
-    .light-glass-input:focus {
-      border-color: #059669;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-    }
-
-    .light-glass-modal {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.12), 0 0 40px rgba(16, 185, 129, 0.08);
-    }
-
-    .light-mesh-bg {
-      background-color: #f8fafc;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
-        radial-gradient(at 50% 100%, rgba(5, 150, 105, 0.06) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(241, 245, 249, 0.9) 0px, transparent 50%);
-      background-attachment: fixed;
-    }
-  </style>
+  
 </head>
 
 <body
-  class="light-mesh-bg text-slate-800 min-h-screen antialiased flex flex-col font-sans selection:bg-emerald-500 selection:text-white relative">
+  class="bg-slate-50 text-slate-800 min-h-screen antialiased flex flex-col font-sans selection:bg-emerald-500 selection:text-white relative">
 
-  <!-- AMBIENT LIGHT BLOBS -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-    <div class="absolute -top-40 -left-40 w-[36rem] h-[36rem] bg-emerald-400/10 rounded-full blur-[140px]"></div>
-    <div class="absolute top-1/3 -right-40 w-[32rem] h-[32rem] bg-teal-400/10 rounded-full blur-[140px]"></div>
-    <div class="absolute -bottom-40 left-1/3 w-[40rem] h-[40rem] bg-cyan-400/10 rounded-full blur-[160px]"></div>
+  <!-- WELCOME TOAST NOTIFICATION -->
+  <div id="welcome-toast" class="fixed top-6 right-6 z-[100] bg-white border border-slate-200 shadow-sm rounded-2xl border-l-4 border-l-emerald-500 p-4 shadow-2xl flex items-center gap-3 transform transition-all duration-500 translate-x-[120%] opacity-0">
+    <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+    </div>
+    <div>
+      <p id="welcome-toast-text" class="text-sm font-bold text-slate-800">Welcome back!</p>
+    </div>
+    <button onclick="document.getElementById('welcome-toast').classList.replace('translate-x-0', 'translate-x-[120%]'); document.getElementById('welcome-toast').classList.replace('opacity-100', 'opacity-0');" class="ml-2 text-slate-400 hover:text-slate-700 transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
   </div>
 
   <!-- AUTHENTICATION OVERLAY (LOGIN VIEW) -->
   <div id="authScreen" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xl flex items-center justify-center p-4">
-    <div class="relative w-full max-w-md light-glass-modal rounded-3xl p-8 shadow-2xl border border-emerald-500/30">
+    <div class="relative w-full max-w-md bg-white border border-slate-200 shadow-sm rounded-xl p-8 shadow-2xl border border-emerald-500/30">
 
       <!-- LOGO HEADER -->
       <div class="text-center mb-6">
         <div
-          class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 p-0.5 shadow-xl shadow-emerald-500/20">
+          class="w-20 h-20 mx-auto mb-4 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 p-0.5 shadow-xl shadow-emerald-500/20">
           <div class="w-full h-full bg-white rounded-[22px] flex items-center justify-center overflow-hidden p-2">
             <img src="/logo.jpeg" alt="C-MAC Ghana" class="w-full h-full object-contain" />
           </div>
@@ -124,7 +85,7 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Director Full Name
             *</label>
           <input type="text" id="loginName" placeholder="e.g. Justice Williams Asare"
-            class="w-full px-4 py-3 rounded-2xl light-glass-input text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
+            class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
         </div>
 
         <!-- Email Field (SignIn, SignUp, Forgot) -->
@@ -132,7 +93,7 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Director Email
             *</label>
           <input type="email" id="loginEmail" required placeholder="director@cmacgh.org"
-            class="w-full px-4 py-3 rounded-2xl light-glass-input text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
+            class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
         </div>
 
         <!-- Password Field (SignIn, SignUp) -->
@@ -146,7 +107,7 @@
           </div>
           <div class="relative">
             <input type="password" id="loginPassword" required placeholder="••••••••••••"
-              class="w-full px-4 py-3 pr-10 rounded-2xl light-glass-input text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
+              class="w-full px-4 py-3 pr-10 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
             <button type="button" onclick="togglePasswordVisibility('loginPassword', this)"
               class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -160,7 +121,7 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">New Password *</label>
             <div class="relative">
               <input type="password" id="recoveryNewPassword" minlength="6" placeholder="Min. 6 characters"
-                class="w-full px-4 py-3 pr-10 rounded-2xl light-glass-input text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
+                class="w-full px-4 py-3 pr-10 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
               <button type="button" onclick="togglePasswordVisibility('recoveryNewPassword', this)"
                 class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -172,7 +133,7 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Confirm New Password *</label>
             <div class="relative">
               <input type="password" id="recoveryConfirmPassword" minlength="6" placeholder="Repeat new password"
-                class="w-full px-4 py-3 pr-10 rounded-2xl light-glass-input text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
+                class="w-full px-4 py-3 pr-10 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
               <button type="button" onclick="togglePasswordVisibility('recoveryConfirmPassword', this)"
                 class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -283,7 +244,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <!-- Stat 1: Total Publications -->
         <div
-          class="light-glass-panel light-glass-panel-hover rounded-3xl p-5 relative overflow-hidden transition-all duration-300">
+          class="bg-white border border-slate-200 shadow-sm bg-white border border-slate-200 shadow-sm-hover rounded-xl p-5 relative overflow-hidden transition-all duration-300">
           <div class="flex justify-between items-start">
             <div>
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Publications</p>
@@ -301,7 +262,7 @@
 
         <!-- Stat 2: Active Projects -->
         <div
-          class="light-glass-panel light-glass-panel-hover rounded-3xl p-5 relative overflow-hidden transition-all duration-300">
+          class="bg-white border border-slate-200 shadow-sm bg-white border border-slate-200 shadow-sm-hover rounded-xl p-5 relative overflow-hidden transition-all duration-300">
           <div class="flex justify-between items-start">
             <div>
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Research Projects</p>
@@ -319,7 +280,7 @@
 
         <!-- Stat 3: Mentorship Cohort -->
         <div
-          class="light-glass-panel light-glass-panel-hover rounded-3xl p-5 relative overflow-hidden transition-all duration-300">
+          class="bg-white border border-slate-200 shadow-sm bg-white border border-slate-200 shadow-sm-hover rounded-xl p-5 relative overflow-hidden transition-all duration-300">
           <div class="flex justify-between items-start">
             <div>
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Mentorship Status</p>
@@ -339,7 +300,7 @@
 
         <!-- Stat 4: Fast Actions -->
         <div
-          class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-3xl p-5 flex flex-col justify-between shadow-lg shadow-emerald-600/15">
+          class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-xl p-5 flex flex-col justify-between shadow-lg shadow-emerald-600/15">
           <p class="text-[11px] font-bold text-emerald-100 uppercase tracking-wider">Quick Action</p>
           <button type="button" onclick="openNewPubModal()"
             class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-emerald-900 font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
@@ -353,7 +314,7 @@
 
       <!-- MAIN GLASS SEGMENTED TAB NAVIGATION -->
       <div
-        class="flex items-center gap-2 p-1.5 light-glass-panel rounded-2xl mb-8 overflow-x-auto border border-emerald-500/20">
+        class="flex items-center gap-2 p-1.5 bg-white border border-slate-200 shadow-sm rounded-2xl mb-8 overflow-x-auto border border-emerald-500/20">
         <!-- 1. OUR WORK IN ACTION (1ST TAB) -->
         <button type="button" onclick="switchAdminTab('work')" id="tabBtnWork"
           class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm cursor-pointer whitespace-nowrap flex items-center gap-2">
@@ -386,14 +347,14 @@
           <span>Research Hub Projects</span>
         </button>
 
-        <!-- 4. MENTORSHIP & ANNOUNCEMENTS -->
+        <!-- 4. ANNOUNCEMENTS -->
         <button type="button" onclick="switchAdminTab('announcements')" id="tabBtnAnnounce"
           class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
           </svg>
-          <span>Mentorship &amp; Announcements</span>
+          <span>Announcements</span>
         </button>
 
         <!-- 5. ACCOUNT & SECURITY -->
@@ -410,7 +371,7 @@
       <!-- TAB 1: OUR WORK IN ACTION (FIELD DEPLOYMENTS - 1ST SECTION) -->
       <section id="tabWork" class="space-y-6">
         <div
-          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 light-glass-panel p-4 rounded-3xl border border-emerald-500/20">
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white border border-slate-200 shadow-sm p-4 rounded-xl border border-emerald-500/20">
           <div>
             <h3 class="text-base font-bold text-slate-900">Our Work in Action (Field Deployments)</h3>
             <p class="text-xs text-slate-500">Manage real-world pilot deployments shown on the homepage</p>
@@ -434,7 +395,7 @@
       <!-- TAB 2: PUBLICATIONS MANAGER -->
       <section id="tabPublications" class="hidden space-y-6">
         <div
-          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 light-glass-panel p-4 rounded-3xl border border-emerald-500/20">
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white border border-slate-200 shadow-sm p-4 rounded-xl border border-emerald-500/20">
           <div class="relative flex-1 w-full sm:w-auto">
             <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -444,12 +405,12 @@
             </span>
             <input type="text" id="searchPubInput" oninput="filterAdminPublications()"
               placeholder="Search publications by title, author, or keyword..."
-              class="w-full pl-10 pr-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
 
           <div class="flex items-center gap-3 w-full sm:w-auto">
             <select id="filterPubCategory" onchange="filterAdminPublications()"
-              class="light-glass-input rounded-2xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none">
+              class="bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none">
               <option value="all">All Domains</option>
               <option value="Medical AI">Medical AI</option>
               <option value="Agro Computing">Agro Computing</option>
@@ -468,7 +429,7 @@
         </div>
 
         <!-- Publications Glass Table -->
-        <div class="light-glass-panel rounded-3xl overflow-hidden shadow-sm border border-emerald-500/20">
+        <div class="bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden shadow-sm border border-emerald-500/20">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead
@@ -492,7 +453,7 @@
       <!-- TAB 3: RESEARCH PROJECTS -->
       <section id="tabProjects" class="hidden space-y-6">
         <div
-          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 light-glass-panel p-4 rounded-3xl border border-emerald-500/20">
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white border border-slate-200 shadow-sm p-4 rounded-xl border border-emerald-500/20">
           <div>
             <h3 class="text-base font-bold text-slate-900">Active Research Hub Initiatives</h3>
             <p class="text-xs text-slate-500">Manage interactive models and research cards on the Research Hub page</p>
@@ -507,63 +468,218 @@
           </button>
         </div>
 
-        <!-- Project Cards Grid -->
+        <!-- Project Cards Grid (quick visual overview) -->
         <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Populated dynamically via src/admin.js -->
         </div>
-      </section>
 
-      <!-- TAB 4: MENTORSHIP & ANNOUNCEMENTS -->
-      <section id="tabAnnouncements" class="hidden space-y-6">
-        <div class="light-glass-modal rounded-3xl p-6 sm:p-8 max-w-3xl border border-emerald-500/25 shadow-xl">
-          <h3 class="text-lg font-bold text-slate-900 mb-1">Mentorship Cohort Controls</h3>
-          <p class="text-xs text-slate-500 mb-6">Manage global application banners and cohort settings</p>
-
-          <form id="announcementForm" class="space-y-5">
-            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-200">
-              <div>
-                <p class="font-bold text-sm text-slate-900">Applications Status</p>
-                <p class="text-xs text-slate-500">Toggle whether the mentorship program is accepting applications</p>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="mentorshipToggle" class="sr-only peer" checked />
-                <div
-                  class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600">
-                </div>
-              </label>
-            </div>
-
+        <!-- Manage Published Projects Table -->
+        <div class="bg-white border border-slate-200 shadow-sm rounded-xl border border-emerald-500/20 shadow-sm overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50/70">
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Cohort
-                Name</label>
-              <input type="text" id="cohortNameInput" value="Cohort 2026"
-                class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+              <h4 class="text-sm font-bold text-slate-900">Manage Published Projects</h4>
+              <p class="text-xs text-slate-500">Edit, archive, or permanently delete project cards</p>
             </div>
-
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Top Banner
-                Announcement Text</label>
-              <input type="text" id="announcementTextInput" value="Mentorship is now open! Apply for Cohort 2026"
-                class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
-            </div>
-
-            <button type="submit"
-              class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-600/15 transition-all cursor-pointer flex items-center gap-2">
+            <button type="button" onclick="loadAdminProjects()"
+              class="p-2 rounded-xl text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors cursor-pointer"
+              title="Refresh list">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
-              <span>Save Announcement Settings</span>
             </button>
-          </form>
+          </div>
+
+          <!-- Alert bar -->
+          <div id="projects-list-alert" class="hidden px-5 py-3 text-xs font-bold flex items-center gap-2"></div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50/90 text-slate-500 uppercase font-bold border-b border-slate-200 tracking-wider text-[10px]">
+                <tr>
+                  <th class="py-3 px-5">Project</th>
+                  <th class="py-3 px-5">Category / Badge</th>
+                  <th class="py-3 px-5">Status</th>
+                  <th class="py-3 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projects-list" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="4" class="py-8 text-center text-slate-400 text-xs italic">Loading projects…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
+
+      <!-- TAB 4: ANNOUNCEMENTS -->
+
+      <section id="tabAnnouncements" class="hidden space-y-6">
+
+        <!-- Top: Mentorship quick-status card -->
+        <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-5 border border-emerald-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-900">Mentorship Programme Status</p>
+              <p class="text-xs text-slate-500">Cohort 2026 — toggle application window open/closed</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span id="mentorshipStatusLabel" class="text-xs font-bold text-emerald-700">Open</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="mentorshipToggle" class="sr-only peer" checked
+                onchange="handleMentorshipToggle(this.checked)" />
+              <div
+                class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600">
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Main: Ticker Manager — two-column on large screens -->
+        <div class="grid grid-cols-1 xl:grid-cols-5 gap-6">
+
+          <!-- Left: Add New Announcement (3/5 width) -->
+          <div class="xl:col-span-3 bg-white border border-slate-200 shadow-sm rounded-xl p-6 border border-emerald-500/25 shadow-xl flex flex-col gap-5">
+
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">New Top-Bar Announcement</h3>
+                <p class="text-xs text-slate-500">Appears on homepage as a scrolling ticker immediately on save</p>
+              </div>
+            </div>
+
+            <!-- Live Marquee Preview -->
+            <div class="rounded-2xl bg-emerald-900 overflow-hidden">
+              <p class="px-3 pt-2 text-[9px] uppercase tracking-widest font-bold text-emerald-500 select-none">Live Preview</p>
+              <div class="overflow-hidden px-3 pb-2.5">
+                <p id="announce-preview-text"
+                  class="text-[11px] text-emerald-100 font-medium whitespace-nowrap truncate transition-all">
+                  📢 Your announcement will appear here…
+                </p>
+              </div>
+            </div>
+
+            <!-- Emoji / template quick-fills -->
+            <div>
+              <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Quick Templates</p>
+              <div class="flex flex-wrap gap-2" id="quick-template-chips">
+                <button type="button" onclick="fillTemplate('🚀','New milestone')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold transition-colors cursor-pointer border border-transparent hover:border-emerald-300">🚀 Milestone</button>
+                <button type="button" onclick="fillTemplate('📢','Important update')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold transition-colors cursor-pointer border border-transparent hover:border-emerald-300">📢 Update</button>
+                <button type="button" onclick="fillTemplate('🌱','New research published')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold transition-colors cursor-pointer border border-transparent hover:border-emerald-300">🌱 Research</button>
+                <button type="button" onclick="fillTemplate('🎓','Mentorship applications are open')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold transition-colors cursor-pointer border border-transparent hover:border-emerald-300">🎓 Mentorship</button>
+                <button type="button" onclick="fillTemplate('🏥','New medical computing breakthrough')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold transition-colors cursor-pointer border border-transparent hover:border-emerald-300">🏥 Medical</button>
+                <button type="button" onclick="fillTemplate('📅','Save the date')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold transition-colors cursor-pointer border border-transparent hover:border-emerald-300">📅 Event</button>
+                <button type="button" onclick="fillTemplate('🤝','Partnership announced')"
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold transition-colors cursor-pointer border border-transparent hover:border-emerald-300">🤝 Partnership</button>
+              </div>
+            </div>
+
+            <!-- Status alert -->
+            <div id="announceAlert" class="hidden p-3 rounded-2xl text-xs font-bold flex items-center gap-2"></div>
+
+            <!-- Form -->
+            <form id="announcement-form" class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider"
+                    for="announce-text">Announcement Text *</label>
+                  <span id="announce-char-count" class="text-[10px] text-slate-400 font-mono">0 / 120</span>
+                </div>
+                <input type="text" id="announce-text" required maxlength="120"
+                  placeholder="e.g. 🚀 C-MAC Ghana research wins national recognition!"
+                  oninput="updateAnnouncePreview()"
+                  class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5"
+                    for="announce-link-text">Button Label
+                    <span class="font-normal text-slate-400 normal-case">(optional)</span></label>
+                  <input type="text" id="announce-link-text"
+                    placeholder="e.g. Read More"
+                    oninput="updateAnnouncePreview()"
+                    class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5"
+                    for="announce-link-url">Button URL
+                    <span class="font-normal text-slate-400 normal-case">(optional)</span></label>
+                  <input type="text" id="announce-link-url"
+                    placeholder="/mentorship.html or https://…"
+                    class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+                </div>
+              </div>
+
+              <button type="submit" id="announce-submit-btn"
+                class="w-full py-3 px-6 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-amber-500/20 transition-all cursor-pointer flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Publish to Homepage Ticker</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Live Items List (2/5 width) -->
+          <div class="xl:col-span-2 bg-white border border-slate-200 shadow-sm rounded-xl p-6 border border-emerald-500/25 shadow-xl flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Published Items</h3>
+                <p class="text-xs text-slate-500">Toggle visibility or remove from ticker</p>
+              </div>
+              <button type="button" onclick="loadMarqueeItems()"
+                class="p-2 rounded-xl text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors cursor-pointer" title="Refresh list">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="marquee-items-list" class="flex flex-col gap-2 overflow-y-auto max-h-[520px] pr-0.5">
+              <!-- Populated by admin.js loadMarqueeItems() -->
+              <div class="flex flex-col items-center justify-center py-8 gap-2 text-slate-400">
+                <svg class="w-6 h-6 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <p class="text-xs italic">Loading…</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
 
       <!-- TAB 5: ACCOUNT & SECURITY SETTINGS -->
       <section id="tabProfile" class="hidden space-y-6">
         <!-- Director Identity Overview Card -->
-        <div class="light-glass-modal rounded-3xl p-6 sm:p-8 border border-emerald-500/25 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-6 sm:p-8 border border-emerald-500/25 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="flex items-center gap-4 sm:gap-5">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-cyan-600 text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-emerald-600/20 shrink-0 border-2 border-white"
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-cyan-600 text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-emerald-600/20 shrink-0 border-2 border-white"
               id="profileCardInitials">
               DR
             </div>
@@ -601,7 +717,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           <!-- Panel 1: Profile Information -->
-          <div class="light-glass-modal rounded-3xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
+          <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
                 <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700">
@@ -617,7 +733,7 @@
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name *</label>
                   <input type="text" id="tabProfileFullName" required placeholder="e.g. Justice Williams Asare"
-                    class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                    class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Role Permission</label>
@@ -634,7 +750,7 @@
           </div>
 
           <!-- Panel 2: Update Email Address -->
-          <div class="light-glass-modal rounded-3xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
+          <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
                 <div class="p-2 rounded-xl bg-teal-100 text-teal-700">
@@ -650,7 +766,7 @@
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Email Address *</label>
                   <input type="email" id="tabProfileNewEmail" required placeholder="director@cmacgh.org"
-                    class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                    class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
                 </div>
                 <div class="p-3 bg-teal-50/60 rounded-xl border border-teal-200/60 text-[10px] text-teal-800 leading-relaxed font-medium">
                   💡 Note: Supabase Auth will update your active credentials and send a verification note.
@@ -665,7 +781,7 @@
           </div>
 
           <!-- Panel 3: Change Password -->
-          <div class="light-glass-modal rounded-3xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
+          <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
                 <div class="p-2 rounded-xl bg-blue-100 text-blue-700">
@@ -682,7 +798,7 @@
                   <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Password *</label>
                   <div class="relative">
                     <input type="password" id="tabProfileNewPass" required minlength="6" placeholder="Min. 6 characters"
-                      class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                      class="w-full px-4 py-2.5 pr-10 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
                     <button type="button" onclick="togglePasswordVisibility('tabProfileNewPass', this)"
                       class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -694,7 +810,7 @@
                   <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Confirm New Password *</label>
                   <div class="relative">
                     <input type="password" id="tabProfileConfirmPass" required minlength="6" placeholder="Repeat new password"
-                      class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                      class="w-full px-4 py-2.5 pr-10 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
                     <button type="button" onclick="togglePasswordVisibility('tabProfileConfirmPass', this)"
                       class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -720,7 +836,7 @@
   <!-- LIGHT GLASS MODAL: ADD / EDIT PUBLICATION -->
   <div id="pubModal"
     class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
-    <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white border border-slate-200 shadow-sm rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="pubModalTitle">
           <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -740,20 +856,20 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Paper Title *</label>
           <input type="text" id="pubTitle" required
             placeholder="e.g. Deep Learning Architecture for Pediatric Anemia Screening..."
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Authors *</label>
             <input type="text" id="pubAuthors" required placeholder="e.g. Justice Williams Asare, Nana Akwasi Asare..."
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Journal / Conference
               *</label>
             <input type="text" id="pubJournal" required placeholder="e.g. IEEE Transactions on Medical Robotics"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
@@ -762,13 +878,13 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Publication Year
               *</label>
             <input type="number" id="pubYear" required value="2026"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Research Domain
               *</label>
             <select id="pubCategory" required
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none">
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none">
               <option value="Medical AI">Medical AI</option>
               <option value="Agro Computing">Agro Computing</option>
               <option value="Data Science">Data Science</option>
@@ -782,13 +898,13 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">DOI Link
               (URL)</label>
             <input type="url" id="pubDoi" placeholder="https://doi.org/10.1109/..."
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">PDF Download /
               Scholar URL</label>
             <input type="url" id="pubPdf" placeholder="https://scholar.google.com/..."
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
@@ -796,12 +912,12 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Keywords / Tags (Comma
             separated)</label>
           <input type="text" id="pubTags" placeholder="Computer Vision, Deep Learning, Anemia, CNN"
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closePubModal()"
-            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
+            class="px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
             Cancel
           </button>
           <button type="submit"
@@ -819,7 +935,7 @@
   <!-- LIGHT GLASS MODAL: ADD / EDIT PROJECT -->
   <div id="projModal"
     class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
-    <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white border border-slate-200 shadow-sm rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="projModalTitle">
           <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -840,14 +956,14 @@
             *</label>
           <input type="text" id="projTitle" required
             placeholder="e.g. Soil Moisture Telemetry &amp; Crop Yield Predictor"
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Category *</label>
             <select id="projCategory" required
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none">
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none">
               <option value="medical">Medical AI (Blue Badge)</option>
               <option value="agro">Agro Analytics (Emerald Badge)</option>
               <option value="systems">Computing Systems (Cyan Badge)</option>
@@ -857,7 +973,7 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Badge Subtitle
               *</label>
             <input type="text" id="projBadge" required placeholder="e.g. Agro Analytics / Precision AI"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
@@ -865,7 +981,7 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Description *</label>
           <textarea id="projDesc" required rows="3"
             placeholder="Brief summary of the research methodology and outcome..."
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -897,13 +1013,13 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Technologies (Comma
               separated)</label>
             <input type="text" id="projTech" placeholder="Python, PyTorch, OpenCV, MobileNet"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
         <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closeProjModal()"
-            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
+            class="px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
             Cancel
           </button>
           <button type="submit"
@@ -918,10 +1034,111 @@
     </div>
   </div>
 
+  <!-- LIGHT GLASS MODAL: EDIT EXISTING PROJECT (quick-edit from manage list) -->
+  <div id="edit-project-modal"
+    class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 shadow-sm rounded-xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-5">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          Edit Project Card
+        </h3>
+        <button type="button" onclick="closeEditProjModal()"
+          class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition-colors cursor-pointer">✕</button>
+      </div>
+
+      <form id="edit-project-form" class="space-y-4">
+        <input type="hidden" id="edit-proj-id" />
+        <input type="hidden" id="edit-proj-current-image" />
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Project Title *</label>
+          <input type="text" id="edit-proj-title" required
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Category *</label>
+            <select id="edit-proj-category" required
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none">
+              <option value="medical">Medical AI</option>
+              <option value="agro">Agro Analytics</option>
+              <option value="systems">Computing Systems</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Badge Label *</label>
+            <input type="text" id="edit-proj-badge" required
+              placeholder="e.g. Agro Analytics"
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Description *</label>
+          <textarea id="edit-proj-desc" required rows="3"
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Technologies
+            <span class="font-normal text-slate-400">(comma-separated)</span></label>
+          <input type="text" id="edit-proj-tech"
+            placeholder="e.g. Python, PyTorch, TensorFlow"
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Replace Cover Image
+            <span class="font-normal text-slate-400">(optional — leave blank to keep current)</span></label>
+          <div class="flex items-center gap-3 p-2 bg-white/90 rounded-2xl border border-emerald-500/20">
+            <img id="edit-proj-image-preview" src="/real-precision-agriculture.png" alt="Preview"
+              class="w-14 h-12 rounded-xl object-cover border border-slate-200 shrink-0"
+              onerror="this.src='/real-precision-agriculture.png'" />
+            <div class="flex-1 min-w-0">
+              <input type="file" id="edit-proj-image-file" accept="image/*" class="hidden"
+                onchange="handleEditProjImageUpload(event)" />
+              <button type="button" onclick="document.getElementById('edit-proj-image-file').click()"
+                class="px-3 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold rounded-xl border border-teal-200 cursor-pointer inline-flex items-center gap-1.5 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Choose New Image
+              </button>
+              <p id="edit-proj-image-name" class="text-[10px] text-slate-400 mt-1 font-mono truncate">No new file chosen</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="edit-proj-alert" class="hidden p-3 rounded-2xl text-xs font-bold flex items-center gap-2"></div>
+
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
+          <button type="button" onclick="closeEditProjModal()"
+            class="px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="edit-proj-save-btn"
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- LIGHT GLASS MODAL: ADD / EDIT WORK IN ACTION (CLEAN - NO METRICS / CASE IDS) -->
+
   <div id="workModal"
     class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
-    <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white border border-slate-200 shadow-sm rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="workModalTitle">
           <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -943,7 +1160,7 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Deployment Title
             *</label>
           <input type="text" id="workTitle" required placeholder="e.g. Smart Crop Health Monitoring"
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -951,7 +1168,7 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Domain Category
               *</label>
             <select id="workCategory" required
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none">
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none">
               <option value="Agro Computing">Agro Computing</option>
               <option value="Medical AI">Medical AI</option>
               <option value="Data Systems">Data Systems</option>
@@ -961,7 +1178,7 @@
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Status Badge
               *</label>
             <input type="text" id="workBadge" required placeholder="e.g. Active Pilot Farm / Clinical Trial"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
@@ -969,7 +1186,7 @@
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Location *</label>
             <input type="text" id="workLocation" required placeholder="Eastern Region, Ghana"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image (Upload
@@ -1001,19 +1218,19 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Description *</label>
           <textarea id="workDesc" required rows="3"
             placeholder="Summary of the technology deployed and community outcome..."
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
         </div>
 
         <div>
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Testimonial
             Quote</label>
           <input type="text" id="workQuote" placeholder="Quote from pilot farmer or clinician..."
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closeWorkModal()"
-            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
+            class="px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
             Cancel
           </button>
           <button type="submit"
@@ -1031,7 +1248,7 @@
   <!-- LIGHT GLASS MODAL: DIRECTOR PROFILE & SECURITY SETTINGS -->
   <div id="profileModal"
     class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
-    <div class="light-glass-modal rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white border border-slate-200 shadow-sm rounded-xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-black text-sm flex items-center justify-center shadow-sm"
@@ -1078,11 +1295,11 @@
         <div>
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Director Full Name *</label>
           <input type="text" id="modalProfileFullName" required placeholder="e.g. Justice Williams Asare"
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
         </div>
         <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closeProfileSettingsModal()"
-            class="px-4 py-2 light-glass-panel text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
+            class="px-4 py-2 bg-white border border-slate-200 shadow-sm text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
           <button type="submit"
             class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -1096,14 +1313,14 @@
         <div>
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Email Address *</label>
           <input type="email" id="modalProfileNewEmail" required placeholder="newemail@cmacgh.org"
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
         </div>
         <div class="p-3 bg-teal-50/70 rounded-xl border border-teal-200 text-[11px] text-teal-800 leading-relaxed font-medium">
           💡 Updating your email requires confirming via Supabase Auth.
         </div>
         <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closeProfileSettingsModal()"
-            class="px-4 py-2 light-glass-panel text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
+            class="px-4 py-2 bg-white border border-slate-200 shadow-sm text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
           <button type="submit"
             class="px-5 py-2 bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -1118,7 +1335,7 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Password *</label>
           <div class="relative">
             <input type="password" id="modalProfileNewPass" required minlength="6" placeholder="Min. 6 characters"
-              class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+              class="w-full px-4 py-2.5 pr-10 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
             <button type="button" onclick="togglePasswordVisibility('modalProfileNewPass', this)"
               class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -1130,7 +1347,7 @@
           <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Confirm New Password *</label>
           <div class="relative">
             <input type="password" id="modalProfileConfirmPass" required minlength="6" placeholder="Repeat new password"
-              class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+              class="w-full px-4 py-2.5 pr-10 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs text-slate-900 focus:outline-none" />
             <button type="button" onclick="togglePasswordVisibility('modalProfileConfirmPass', this)"
               class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -1140,7 +1357,7 @@
 
         <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closeProfileSettingsModal()"
-            class="px-4 py-2 light-glass-panel text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
+            class="px-4 py-2 bg-white border border-slate-200 shadow-sm text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
           <button type="submit"
             class="px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>

@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS public.work_in_action (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- 4. ANNOUNCEMENTS & MENTORSHIP TABLE
+-- 4. MENTORSHIP ANNOUNCEMENTS TABLE (cohort banners & mentorship settings)
 CREATE TABLE IF NOT EXISTS public.announcements (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     title TEXT NOT NULL,
@@ -67,8 +67,18 @@ CREATE TABLE IF NOT EXISTS public.announcements (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
+-- 5. MARQUEE ANNOUNCEMENTS TABLE (dynamic scrolling top bar items)
+CREATE TABLE IF NOT EXISTS public.marquee_announcements (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    created_at TIMESTAMPTZ DEFAULT now() NOT NULL,
+    text TEXT NOT NULL,
+    link_text TEXT,
+    link_url TEXT,
+    is_active BOOLEAN DEFAULT true NOT NULL
+);
+
 -- ==============================================================================
--- 5. ROW LEVEL SECURITY (RLS) POLICIES
+-- 6. ROW LEVEL SECURITY (RLS) POLICIES
 -- ==============================================================================
 ALTER TABLE public.publications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_projects ENABLE ROW LEVEL SECURITY;
@@ -76,6 +86,7 @@ ALTER TABLE public.work_in_action ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Public Read WorkInAction" ON public.work_in_action FOR SELECT USING (true);
 CREATE POLICY "Public All WorkInAction" ON public.work_in_action FOR ALL USING (true) WITH CHECK (true);
 ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.marquee_announcements ENABLE ROW LEVEL SECURITY;
 
 -- Drop existing policies if re-running
 DROP POLICY IF EXISTS "Public Read Publications" ON public.publications;
@@ -85,7 +96,13 @@ DROP POLICY IF EXISTS "Public All Publications" ON public.publications;
 DROP POLICY IF EXISTS "Public All Projects" ON public.research_projects;
 DROP POLICY IF EXISTS "Public All Announcements" ON public.announcements;
 
--- Allow Public Read & Full Access
+-- Marquee announcements policies
+DROP POLICY IF EXISTS "Public Read Active Marquee" ON public.marquee_announcements;
+DROP POLICY IF EXISTS "Auth Insert Marquee" ON public.marquee_announcements;
+DROP POLICY IF EXISTS "Auth Update Marquee" ON public.marquee_announcements;
+DROP POLICY IF EXISTS "Auth Delete Marquee" ON public.marquee_announcements;
+
+-- Allow Public Read & Full Access (existing tables)
 CREATE POLICY "Public Read Publications" ON public.publications FOR SELECT USING (true);
 CREATE POLICY "Public Read Projects" ON public.research_projects FOR SELECT USING (true);
 CREATE POLICY "Public Read Announcements" ON public.announcements FOR SELECT USING (true);
@@ -94,8 +111,32 @@ CREATE POLICY "Public All Publications" ON public.publications FOR ALL USING (tr
 CREATE POLICY "Public All Projects" ON public.research_projects FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Public All Announcements" ON public.announcements FOR ALL USING (true) WITH CHECK (true);
 
+-- Add is_archived column to research_projects (safe to re-run)
+ALTER TABLE public.research_projects ADD COLUMN IF NOT EXISTS is_archived BOOLEAN DEFAULT false;
+
+-- Explicit authenticated-only UPDATE & DELETE policies for research_projects
+DROP POLICY IF EXISTS "Auth Update Projects" ON public.research_projects;
+DROP POLICY IF EXISTS "Auth Delete Projects" ON public.research_projects;
+CREATE POLICY "Auth Update Projects" ON public.research_projects
+  FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY "Auth Delete Projects" ON public.research_projects
+  FOR DELETE USING (auth.role() = 'authenticated');
+
+-- Marquee: public read of active items only; only authenticated users can write
+CREATE POLICY "Public Read Active Marquee" ON public.marquee_announcements
+  FOR SELECT USING (is_active = true);
+
+CREATE POLICY "Auth Insert Marquee" ON public.marquee_announcements
+  FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+
+CREATE POLICY "Auth Update Marquee" ON public.marquee_announcements
+  FOR UPDATE USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Auth Delete Marquee" ON public.marquee_announcements
+  FOR DELETE USING (auth.role() = 'authenticated');
+
 -- ==============================================================================
--- 6. INITIAL SEED DATA
+-- 7. INITIAL SEED DATA
 -- ==============================================================================
 INSERT INTO public.publications (title, authors, journal, year, category, doi_url, pdf_url, tags) VALUES
 (
@@ -126,5 +167,33 @@ INSERT INTO public.announcements (title, cohort_name, is_mentorship_open, announ
     'Cohort 2026',
     true,
     'Applications are currently open for the 2026 research mentorship cohort in Medical AI, Agro Telemetry, and AI Policy.'
+)
+ON CONFLICT DO NOTHING;
+
+-- Seed marquee announcements with initial items
+INSERT INTO public.marquee_announcements (text, link_text, link_url, is_active) VALUES
+(
+    '🚀 C-MAC Ghana Mentorship Programme 2026 is now open — apply today!',
+    'Apply Now',
+    '/mentorship.html',
+    true
+),
+(
+    '🌱 New research published: AI-driven soil moisture telemetry for Ghanaian smallholder farms.',
+    'Read Paper',
+    '/#research',
+    true
+),
+(
+    '🏥 Breakthrough: Deep learning screening for pediatric anemia using conjunctival imaging.',
+    'Learn More',
+    '/#research',
+    true
+),
+(
+    '📢 C-MAC Ghana is accepting collaboration proposals for the 2026 research cycle.',
+    'Contact Us',
+    '/#contact',
+    true
 )
 ON CONFLICT DO NOTHING;

@@ -16,6 +16,7 @@ window.toggleTopDropdown = function (menuId) {
 
 import './style.css';
 import { inject } from '@vercel/analytics';
+import { supabase } from './supabase.js';
 
 // Initialize Vercel Analytics
 inject();
@@ -35,7 +36,72 @@ document.addEventListener('DOMContentLoaded', () => {
   initActiveNav();
   initVideoAutoplay();
   initCardSlideshow();
+  loadAnnouncements();
 });
+
+/* ==========================================================================
+   Marquee Announcements (Dynamic from Supabase)
+   ========================================================================== */
+async function loadAnnouncements() {
+  const track = document.getElementById('marquee-track');
+  if (!track) return;
+
+  // Fallback items if Supabase is unavailable
+  const fallbackItems = [
+    {
+      text: '🚀 C-MAC Ghana Mentorship Programme 2026 is now open — apply today!',
+      link_text: 'Apply Now',
+      link_url: '/mentorship.html'
+    },
+    {
+      text: '🌱 New: AI-driven soil moisture telemetry research for Ghanaian smallholder farms.',
+      link_text: 'Read More',
+      link_url: '/#research'
+    },
+    {
+      text: '🏥 Breakthrough: Deep learning screening for pediatric anemia using conjunctival imaging.',
+      link_text: 'Learn More',
+      link_url: '/#research'
+    },
+    {
+      text: '📢 C-MAC Ghana is accepting collaboration proposals for the 2026 research cycle.',
+      link_text: 'Contact Us',
+      link_url: '/#contact'
+    }
+  ];
+
+  let items = fallbackItems;
+
+  try {
+    const { data, error } = await supabase
+      .from('marquee_announcements')
+      .select('*')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false });
+
+    if (!error && data && data.length > 0) {
+      items = data;
+    }
+  } catch (err) {
+    console.warn('loadAnnouncements: using fallback items', err);
+  }
+
+  // Build one set of item HTML
+  function buildItem(item) {
+    const sep = `<span class="inline-block mx-6 text-emerald-600/50 select-none">●</span>`;
+    const linkHtml = item.link_text && item.link_url
+      ? `<a href="${item.link_url}"
+            class="ml-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700/60 hover:bg-emerald-600 text-emerald-100 text-[10px] font-bold uppercase tracking-wide transition-colors"
+            >${item.link_text} →</a>`
+      : '';
+    return `<span class="inline-flex items-center text-emerald-100 text-[11px] font-medium">${item.text}${linkHtml}</span>${sep}`;
+  }
+
+  const singlePass = items.map(buildItem).join('');
+  // Duplicate content so the loop is seamless (CSS animates -50%)
+  track.innerHTML = singlePass + singlePass;
+}
+
 
 /* ==========================================================================
    Navigation & Sticky Header
@@ -1112,11 +1178,78 @@ function initDynamicResearchHydration() {
   } catch (e) {
     console.warn('Hydration skipped', e);
   }
+
+  // Also hydrate project cards from Supabase — filter out archived
+  hydratePublicProjectCards();
+}
+
+/**
+ * Fetch active (non-archived) project cards from Supabase and inject them
+ * into the public Research Projects section (id="research-grid" on research-hub.html).
+ * Falls back silently if the container or Supabase is unavailable.
+ */
+async function hydratePublicProjectCards() {
+  try {
+    const { supabase } = await import('./supabase.js');
+    const container = document.getElementById('research-grid');
+    if (!container) return; // no dynamic container on this page — skip
+
+    const { data, error } = await supabase
+      .from('research_projects')
+      .select('*')
+      .eq('is_archived', false)
+      .order('created_at', { ascending: false });
+
+    if (error || !data || data.length === 0) return;
+
+    data.forEach(proj => {
+      // Prevent duplicates if already hydrated
+      if (container.querySelector(`[data-proj-id="${proj.id}"]`)) return;
+
+      const card = document.createElement('div');
+      // Adding research-card class for the page's category filter
+      card.className = 'research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1 group';
+      card.setAttribute('data-proj-id', proj.id);
+      card.setAttribute('data-category', proj.category || 'medical');
+      card.setAttribute('data-title', proj.title);
+      card.innerHTML = `
+        <div class="h-48 overflow-hidden relative">
+          <img src="${proj.image_url}" alt="${proj.title}"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 border-b border-slate-100"
+            onerror="this.src='/real-precision-agriculture.png'" />
+        </div>
+        <div class="p-6 flex flex-col flex-1 justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-bold rounded-md uppercase tracking-wider text-[10px]">
+                ${proj.badge_label || proj.category}
+              </span>
+            </div>
+            <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">${proj.title}</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 mb-4">${proj.description}</p>
+            <div class="mb-4">
+              <span class="block text-[11px] font-bold text-emerald-700 dark:text-emerald-300 mb-2">Technologies:</span>
+              <div class="flex flex-wrap gap-1.5">
+                ${(proj.technologies || []).map(t =>
+                  `<span class="px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-md shadow-sm">${t}</span>`
+                ).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      // Prepend so dynamic ones show first
+      container.prepend(card);
+    });
+  } catch (e) {
+    // Supabase unavailable or no container — silent fallback
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   initDynamicResearchHydration();
   initWorkInActionHydration();
+
 });
 
 function initWorkInActionHydration() {

@@ -198,6 +198,34 @@ const adminApp = document.getElementById('adminApp');
 const loginForm = document.getElementById('loginForm');
 const authAlert = document.getElementById('authAlert');
 
+window.triggerWelcomeToast = function(user) {
+  if (sessionStorage.getItem('welcomed') === 'true') return;
+  
+  let displayName = 'Director';
+  if (user && user.user_metadata) {
+    displayName = user.user_metadata.full_name || user.user_metadata.name;
+  }
+  if (!displayName && user && user.email) {
+    const prefix = user.email.split('@')[0];
+    displayName = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+  }
+
+  const toast = document.getElementById('welcome-toast');
+  const toastText = document.getElementById('welcome-toast-text');
+  
+  if (toast && toastText) {
+    toastText.textContent = `Welcome back, ${displayName}! 👋`;
+    toast.classList.replace('translate-x-[120%]', 'translate-x-0');
+    toast.classList.replace('opacity-0', 'opacity-100');
+    sessionStorage.setItem('welcomed', 'true');
+    
+    setTimeout(() => {
+      toast.classList.replace('translate-x-0', 'translate-x-[120%]');
+      toast.classList.replace('opacity-100', 'opacity-0');
+    }, 4000);
+  }
+};
+
 function checkSession() {
   const session = localStorage.getItem('cmac_admin_session');
   if (session === 'active') {
@@ -239,6 +267,9 @@ function checkSession() {
     if (avatarEl) avatarEl.textContent = initials;
     if (nameEl) nameEl.textContent = name;
     if (emailEl) emailEl.textContent = email;
+
+    // Trigger toast on initial session load if not already seen
+    triggerWelcomeToast({ email: email, user_metadata: { name: name } });
 
     renderDashboard();
     syncFromSupabase();
@@ -535,6 +566,7 @@ if (loginForm) {
           if (data.session.user?.user_metadata?.name) {
             localStorage.setItem('cmac_admin_name', data.session.user.user_metadata.name);
           }
+          triggerWelcomeToast(data.session.user);
           checkSession();
           return;
         } else {
@@ -584,6 +616,7 @@ window.logoutAdmin = async function () {
   localStorage.removeItem('cmac_admin_session');
   localStorage.removeItem('cmac_admin_email');
   localStorage.removeItem('cmac_admin_name');
+  sessionStorage.removeItem('welcomed');
 
   // Clear URL hash
   if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
@@ -655,6 +688,250 @@ window.switchAdminTab = function (tab) {
     populateProfileTabFields();
   }
 };
+
+// ==============================================================================
+// 4b. MARQUEE ANNOUNCEMENTS — Form submit, list render, helpers
+// ==============================================================================
+
+/** Show / dismiss inline alert inside the ticker panel */
+function showAnnounceAlert(msg, type = 'success') {
+  const el = document.getElementById('announceAlert');
+  if (!el) return;
+  el.className = `p-3 rounded-2xl text-xs font-bold flex items-center gap-2 ${
+    type === 'success'
+      ? 'bg-emerald-50 border border-emerald-300 text-emerald-800'
+      : 'bg-rose-50 border border-rose-300 text-rose-800'
+  }`;
+  const icon = type === 'success' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12';
+  el.innerHTML = `
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${icon}"/>
+    </svg><span>${msg}</span>`;
+  el.classList.remove('hidden');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.add('hidden'), 5000);
+}
+
+/** Update the live preview as the user types */
+window.updateAnnouncePreview = function () {
+  const text = document.getElementById('announce-text')?.value || '';
+  const linkLabel = document.getElementById('announce-link-text')?.value || '';
+  const preview = document.getElementById('announce-preview-text');
+  const counter = document.getElementById('announce-char-count');
+  if (preview) {
+    preview.textContent = text
+      ? `${text}${linkLabel ? '  [' + linkLabel + ' →]' : ''}`
+      : '📢 Your announcement will appear here…';
+  }
+  if (counter) {
+    const len = text.length;
+    counter.textContent = `${len} / 120`;
+    counter.className = `text-[10px] font-mono ${len > 100 ? 'text-orange-500' : 'text-slate-400'}`;
+  }
+};
+
+/** Fill the text field from a quick-template chip */
+window.fillTemplate = function (emoji, phrase) {
+  const input = document.getElementById('announce-text');
+  if (!input) return;
+  input.value = `${emoji} ${phrase} — `;
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+  window.updateAnnouncePreview();
+};
+
+/** Handle mentorship toggle label */
+window.handleMentorshipToggle = function (isChecked) {
+  const label = document.getElementById('mentorshipStatusLabel');
+  if (!label) return;
+  label.textContent = isChecked ? 'Open' : 'Closed';
+  label.className = `text-xs font-bold ${isChecked ? 'text-emerald-700' : 'text-slate-500'}`;
+};
+
+/** Load and render all marquee items in the admin list */
+window.loadMarqueeItems = async function () {
+  const list = document.getElementById('marquee-items-list');
+  if (!list) return;
+
+  list.innerHTML = `
+    <div class="flex flex-col items-center justify-center py-8 gap-2 text-slate-400">
+      <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+      </svg>
+      <p class="text-xs italic">Loading…</p>
+    </div>`;
+
+  try {
+    const { data, error } = await supabase
+      .from('marquee_announcements')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.innerHTML = `
+        <div class="flex flex-col items-center justify-center py-10 gap-2 text-slate-400">
+          <svg class="w-8 h-8 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+          </svg>
+          <p class="text-xs italic">No ticker items yet — add one!</p>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = data.map(item => `
+      <div class="group flex flex-col gap-2 p-3.5 rounded-2xl border transition-all ${
+        item.is_active
+          ? 'bg-white border-emerald-200 shadow-sm'
+          : 'bg-slate-50 border-slate-200 opacity-60'
+      }">
+        <!-- Text -->
+        <p class="text-xs font-semibold text-slate-800 leading-snug line-clamp-2">${item.text}</p>
+
+        <!-- Link badge -->
+        ${item.link_text && item.link_url
+          ? `<a href="${item.link_url}" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 hover:text-emerald-900 hover:underline w-fit">
+               <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+               </svg>
+               ${item.link_text}
+             </a>`
+          : ''
+        }
+
+        <!-- Actions row -->
+        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+          <!-- Active toggle -->
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <div class="relative">
+              <input type="checkbox" class="sr-only peer" ${item.is_active ? 'checked' : ''}
+                onchange="toggleMarqueeItem('${item.id}', this.checked)" />
+              <div class="w-8 h-4 bg-slate-300 rounded-full peer peer-checked:bg-emerald-500
+                peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-0.5 after:left-0.5
+                after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all"></div>
+            </div>
+            <span class="text-[10px] font-bold ${item.is_active ? 'text-emerald-700' : 'text-slate-400'}">
+              ${item.is_active ? 'Live' : 'Hidden'}
+            </span>
+          </label>
+
+          <!-- Delete -->
+          <button type="button" onclick="deleteMarqueeItem('${item.id}')"
+            class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+            title="Delete this ticker item">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    list.innerHTML = `<p class="text-xs text-rose-400 italic p-2">Failed to load items: ${err.message}</p>`;
+    console.error('loadMarqueeItems error', err);
+  }
+};
+
+/** Toggle a marquee item's is_active state */
+window.toggleMarqueeItem = async function (id, isActive) {
+  try {
+    const { error } = await supabase
+      .from('marquee_announcements')
+      .update({ is_active: isActive })
+      .eq('id', id);
+    if (error) throw error;
+    showAnnounceAlert(isActive ? '✅ Item is now live on the homepage ticker.' : 'Item hidden from ticker.', 'success');
+    loadMarqueeItems();
+  } catch (err) {
+    showAnnounceAlert('Failed to update: ' + err.message, 'error');
+    loadMarqueeItems(); // revert UI
+  }
+};
+
+/** Delete a marquee item by id */
+window.deleteMarqueeItem = async function (id) {
+  if (!confirm('Permanently remove this ticker item from the homepage?')) return;
+  try {
+    const { error } = await supabase.from('marquee_announcements').delete().eq('id', id);
+    if (error) throw error;
+    showAnnounceAlert('Ticker item removed.', 'success');
+    loadMarqueeItems();
+  } catch (err) {
+    showAnnounceAlert('Failed to delete: ' + err.message, 'error');
+  }
+};
+
+// Wire up the #announcement-form submit handler
+const announceForm = document.getElementById('announcement-form');
+if (announceForm) {
+  announceForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const text = document.getElementById('announce-text')?.value.trim();
+    const linkText = document.getElementById('announce-link-text')?.value.trim() || null;
+    const linkUrl = document.getElementById('announce-link-url')?.value.trim() || null;
+
+    if (!text) {
+      showAnnounceAlert('Please enter announcement text.', 'error');
+      return;
+    }
+
+    const submitBtn = document.getElementById('announce-submit-btn');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+        </svg>
+        <span>Publishing…</span>`;
+    }
+
+    try {
+      const { error } = await supabase.from('marquee_announcements').insert({
+        text,
+        link_text: linkText,
+        link_url: linkUrl,
+        is_active: true
+      });
+
+      if (error) throw error;
+
+      showAnnounceAlert('🎉 Published! Your announcement is now live on the homepage ticker.', 'success');
+      announceForm.reset();
+      // Reset preview
+      const preview = document.getElementById('announce-preview-text');
+      if (preview) preview.textContent = '📢 Your announcement will appear here…';
+      const counter = document.getElementById('announce-char-count');
+      if (counter) { counter.textContent = '0 / 120'; counter.className = 'text-[10px] text-slate-400 font-mono'; }
+      loadMarqueeItems();
+    } catch (err) {
+      showAnnounceAlert('Failed to publish: ' + err.message, 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Publish to Homepage Ticker</span>`;
+      }
+    }
+  });
+}
+
+// Reload marquee list whenever the announcements tab is opened
+const origSwitchAdminTab = window.switchAdminTab;
+window.switchAdminTab = function (tab) {
+  origSwitchAdminTab(tab);
+  if (tab === 'announcements') loadMarqueeItems();
+};
+
 
 // ==============================================================================
 // 5. RENDER DASHBOARD & STATS
@@ -859,7 +1136,7 @@ function renderProjectsGrid(items) {
   grid.innerHTML = items
     .map(
       (proj) => `
-    <div class="light-glass-panel light-glass-panel-hover rounded-3xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+    <div class="bg-white border border-slate-200 shadow-sm bg-white border border-slate-200 shadow-sm-hover rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
       <div class="h-44 overflow-hidden relative">
         <img src="${proj.image_url}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='/real-precision-agriculture.png'" />
         <span class="absolute top-3 left-3 px-3 py-1 rounded-xl text-[10px] font-bold bg-white/90 backdrop-blur-md text-emerald-800 border border-emerald-200 uppercase tracking-wider font-mono shadow-xs">
@@ -881,6 +1158,10 @@ function renderProjectsGrid(items) {
           .join('')}
           </div>
           <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="openEditProjModal('${proj.id}')"
+              class="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-xl transition-colors cursor-pointer">
+              Edit
+            </button>
             <button type="button" onclick="deleteProject('${proj.id}')"
               class="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-xl transition-colors cursor-pointer">
               Delete
@@ -1004,7 +1285,299 @@ window.deleteProject = async function (id) {
   projects = projects.filter((p) => p.id !== id);
   setStoredData('cmac_projects', projects);
   renderDashboard();
+  loadAdminProjects();
 };
+
+// ==============================================================================
+// 7b. MANAGE PROJECTS TABLE — Load, Edit, Archive, Delete
+// ==============================================================================
+
+function showProjectsListAlert(msg, type = 'success') {
+  const el = document.getElementById('projects-list-alert');
+  if (!el) return;
+  el.className = `px-5 py-3 text-xs font-bold flex items-center gap-2 ${
+    type === 'success'
+      ? 'bg-emerald-50 border-b border-emerald-200 text-emerald-800'
+      : 'bg-rose-50 border-b border-rose-200 text-rose-800'
+  }`;
+  const icon = type === 'success' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12';
+  el.innerHTML = `
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${icon}"/>
+    </svg><span>${msg}</span>`;
+  el.classList.remove('hidden');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.add('hidden'), 5000);
+}
+
+window.loadAdminProjects = async function () {
+  const tbody = document.getElementById('projects-list');
+  if (!tbody) return;
+
+  tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400 text-xs italic">
+    <svg class="w-5 h-5 animate-spin inline-block mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+    </svg>Loading…</td></tr>`;
+
+  try {
+    const { data, error } = await supabase
+      .from('research_projects')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-400 text-xs italic">No projects yet — create one above.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map(proj => `
+      <tr class="hover:bg-slate-50/70 transition-colors ${proj.is_archived ? 'opacity-60' : ''}">
+        <td class="py-3.5 px-5">
+          <div class="flex items-center gap-3">
+            <img src="${proj.image_url}" alt="${proj.title}"
+              class="w-10 h-8 rounded-lg object-cover border border-slate-200 shrink-0"
+              onerror="this.src='/real-precision-agriculture.png'" />
+            <span class="font-semibold text-slate-800 text-xs line-clamp-2 max-w-[220px]">${proj.title}</span>
+          </div>
+        </td>
+        <td class="py-3.5 px-5 whitespace-nowrap">
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            ${proj.badge_label || proj.category}
+          </span>
+        </td>
+        <td class="py-3.5 px-5 whitespace-nowrap">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-1 rounded-full
+            ${proj.is_archived
+              ? 'bg-amber-100 text-amber-700 border border-amber-200'
+              : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}">
+            <span class="w-1.5 h-1.5 rounded-full ${proj.is_archived ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'}"></span>
+            ${proj.is_archived ? 'Archived' : 'Published'}
+          </span>
+        </td>
+        <td class="py-3.5 px-5 whitespace-nowrap text-right">
+          <div class="flex items-center justify-end gap-1.5">
+            <!-- Edit -->
+            <button type="button" onclick="openEditProjModal('${proj.id}')"
+              class="p-2 text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition-colors cursor-pointer" title="Edit">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </button>
+            <!-- Archive / Unarchive -->
+            <button type="button" onclick="toggleArchiveProject('${proj.id}', ${proj.is_archived})"
+              class="p-2 rounded-xl transition-colors cursor-pointer
+                ${proj.is_archived
+                  ? 'text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50'
+                  : 'text-amber-600 hover:text-amber-800 hover:bg-amber-50'}"
+              title="${proj.is_archived ? 'Unarchive (make public)' : 'Archive (hide from public)'}">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                ${proj.is_archived
+                  ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>'
+                  : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>'}
+              </svg>
+            </button>
+            <!-- Delete -->
+            <button type="button" onclick="deleteAdminProject('${proj.id}', '${proj.title.replace(/'/g, "\\'")}')"
+              class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer" title="Delete permanently">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-rose-400 text-xs italic">Failed to load: ${err.message}</td></tr>`;
+    console.error('loadAdminProjects error', err);
+  }
+};
+
+// Store for edit modal
+let _editProjData = null;
+
+window.openEditProjModal = async function (id) {
+  const modal = document.getElementById('edit-project-modal');
+  if (!modal) return;
+
+  // Fetch fresh from Supabase
+  try {
+    const { data, error } = await supabase.from('research_projects').select('*').eq('id', id).single();
+    if (error) throw error;
+    _editProjData = data;
+  } catch (err) {
+    // Fallback to local cache
+    _editProjData = projects.find(p => p.id === id) || null;
+  }
+
+  if (!_editProjData) return;
+
+  document.getElementById('edit-proj-id').value = _editProjData.id;
+  document.getElementById('edit-proj-current-image').value = _editProjData.image_url || '';
+  document.getElementById('edit-proj-title').value = _editProjData.title || '';
+  document.getElementById('edit-proj-category').value = _editProjData.category || 'medical';
+  document.getElementById('edit-proj-badge').value = _editProjData.badge_label || '';
+  document.getElementById('edit-proj-desc').value = _editProjData.description || '';
+  document.getElementById('edit-proj-tech').value = Array.isArray(_editProjData.technologies)
+    ? _editProjData.technologies.join(', ')
+    : '';
+
+  const preview = document.getElementById('edit-proj-image-preview');
+  if (preview) preview.src = _editProjData.image_url || '/real-precision-agriculture.png';
+  const nameLbl = document.getElementById('edit-proj-image-name');
+  if (nameLbl) nameLbl.textContent = 'No new file chosen';
+  const fileInput = document.getElementById('edit-proj-image-file');
+  if (fileInput) fileInput.value = '';
+
+  const alertEl = document.getElementById('edit-proj-alert');
+  if (alertEl) alertEl.classList.add('hidden');
+
+  modal.classList.remove('hidden');
+};
+
+window.closeEditProjModal = function () {
+  const modal = document.getElementById('edit-project-modal');
+  if (modal) modal.classList.add('hidden');
+  _editProjData = null;
+};
+
+window.handleEditProjImageUpload = function (event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const preview = document.getElementById('edit-proj-image-preview');
+    if (preview) preview.src = e.target.result;
+    const nameLbl = document.getElementById('edit-proj-image-name');
+    if (nameLbl) nameLbl.textContent = file.name;
+  };
+  reader.readAsDataURL(file);
+};
+
+function showEditProjAlert(msg, type = 'success') {
+  const el = document.getElementById('edit-proj-alert');
+  if (!el) return;
+  el.className = `p-3 rounded-2xl text-xs font-bold flex items-center gap-2 ${
+    type === 'success' ? 'bg-emerald-50 border border-emerald-300 text-emerald-800' : 'bg-rose-50 border border-rose-300 text-rose-800'
+  }`;
+  const icon = type === 'success' ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12';
+  el.innerHTML = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${icon}"/></svg><span>${msg}</span>`;
+  el.classList.remove('hidden');
+}
+
+const editProjForm = document.getElementById('edit-project-form');
+if (editProjForm) {
+  editProjForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('edit-proj-id').value;
+    const currentImage = document.getElementById('edit-proj-current-image').value;
+    const fileInput = document.getElementById('edit-proj-image-file');
+    const newFile = fileInput && fileInput.files && fileInput.files[0];
+
+    const saveBtn = document.getElementById('edit-proj-save-btn');
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Saving…</span>`;
+    }
+
+    try {
+      // Determine final image_url
+      let imageUrl = currentImage;
+      if (newFile) {
+        // Use base64 data URL since project-images storage may not be set up
+        imageUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = e => resolve(e.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(newFile);
+        });
+      }
+
+      const techStr = document.getElementById('edit-proj-tech').value.trim();
+      const updateData = {
+        title: document.getElementById('edit-proj-title').value.trim(),
+        category: document.getElementById('edit-proj-category').value,
+        badge_label: document.getElementById('edit-proj-badge').value.trim(),
+        description: document.getElementById('edit-proj-desc').value.trim(),
+        image_url: imageUrl,
+        technologies: techStr ? techStr.split(',').map(t => t.trim()).filter(Boolean) : []
+      };
+
+      const { error } = await supabase.from('research_projects').update(updateData).eq('id', id);
+      if (error) throw error;
+
+      showEditProjAlert('✅ Project updated successfully!', 'success');
+
+      // Update local cache
+      const idx = projects.findIndex(p => p.id === id);
+      if (idx !== -1) projects[idx] = { ...projects[idx], ...updateData };
+      setStoredData('cmac_projects', projects);
+
+      setTimeout(() => {
+        window.closeEditProjModal();
+        renderDashboard();
+        loadAdminProjects();
+      }, 1200);
+    } catch (err) {
+      showEditProjAlert('Failed to save: ' + err.message, 'error');
+    } finally {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Save Changes</span>`;
+      }
+    }
+  });
+}
+
+window.toggleArchiveProject = async function (id, currentlyArchived) {
+  const newState = !currentlyArchived;
+  try {
+    const { error } = await supabase
+      .from('research_projects')
+      .update({ is_archived: newState })
+      .eq('id', id);
+    if (error) throw error;
+    showProjectsListAlert(
+      newState ? '📦 Project archived — hidden from public site.' : '✅ Project unarchived — visible on public site.',
+      'success'
+    );
+    loadAdminProjects();
+    renderDashboard();
+  } catch (err) {
+    showProjectsListAlert('Failed to update archive status: ' + err.message, 'error');
+  }
+};
+
+window.deleteAdminProject = async function (id, title) {
+  if (!confirm(`Permanently delete "${title}"?\n\nThis cannot be undone.`)) return;
+  try {
+    const { error } = await supabase.from('research_projects').delete().eq('id', id);
+    if (error) throw error;
+    showProjectsListAlert('Project permanently deleted.', 'success');
+    projects = projects.filter(p => p.id !== id);
+    setStoredData('cmac_projects', projects);
+    renderDashboard();
+    loadAdminProjects();
+  } catch (err) {
+    showProjectsListAlert('Failed to delete: ' + err.message, 'error');
+  }
+};
+
+// Hook: reload manage table when switching to projects tab
+const _origSwitchTab = window.switchAdminTab;
+window.switchAdminTab = function (tab) {
+  _origSwitchTab(tab);
+  if (tab === 'projects') loadAdminProjects();
+};
+
+
 
 // ==============================================================================
 // 8. WORK IN ACTION MANAGEMENT (CLEAN - NO METRICS / CASE IDS)
@@ -1016,7 +1589,7 @@ function renderWorkInActionGrid(items) {
   grid.innerHTML = items
     .map(
       (w) => `
-    <div class="relative light-glass-panel rounded-3xl overflow-hidden shadow-md flex flex-col group min-h-[380px] border border-emerald-500/20">
+    <div class="relative bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden shadow-md flex flex-col group min-h-[380px] border border-emerald-500/20">
       <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
       
