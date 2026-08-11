@@ -527,68 +527,6 @@
       </form>
     </div>
   </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Location *</label>
-            <input type="text" id="workLocation" required placeholder="📍 Eastern Region, Ghana"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image URL *</label>
-            <input type="text" id="workImage" required placeholder="/client-Agrotech.jpeg"
-              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Description *</label>
-          <textarea id="workDesc" required rows="3" placeholder="Brief field summary of technology deployment and clinical/agricultural outcome..."
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
-        </div>
-
-        <!-- 3 Performance Metrics -->
-        <div class="p-4 bg-slate-50/90 rounded-2xl border border-slate-200 space-y-3">
-          <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Field Performance Metrics</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-[10px] text-slate-500 font-bold uppercase mb-1">Metric 1 (Label &amp; Value)</label>
-              <input type="text" id="workM1Label" placeholder="Yield Gain" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 mb-1.5" />
-              <input type="text" id="workM1Val" placeholder="+28%" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-emerald-700 font-bold" />
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-500 font-bold uppercase mb-1">Metric 2 (Label &amp; Value)</label>
-              <input type="text" id="workM2Label" placeholder="Scan Time" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 mb-1.5" />
-              <input type="text" id="workM2Val" placeholder="< 30s" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 font-bold" />
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-500 font-bold uppercase mb-1">Metric 3 (Label &amp; Value)</label>
-              <input type="text" id="workM3Label" placeholder="Disease Risk" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 mb-1.5" />
-              <input type="text" id="workM3Val" placeholder="Low (9%)" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-teal-700 font-bold" />
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Testimonial Quote</label>
-          <input type="text" id="workQuote" placeholder="Direct quote from pilot farmer or clinician..."
-            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
-        </div>
-
-        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
-          <button type="button" onclick="closeWorkModal()"
-            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
-            Cancel
-          </button>
-          <button type="submit"
-            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
-            Save Case Study
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   
   <!-- LIGHT GLASS MODAL: ADD / EDIT WORK IN ACTION (CLEAN - NO METRICS / CASE IDS) -->
   <div id="workModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
