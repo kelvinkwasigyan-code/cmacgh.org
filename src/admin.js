@@ -1651,6 +1651,7 @@ window.openNewWorkModal = function () {
   if (preview) preview.src = '/client-Agrotech.jpeg';
   const fileName = document.getElementById('workImageFileName');
   if (fileName) fileName.textContent = 'client-Agrotech.jpeg';
+  document.getElementById('workVideoUrl').value = '';
   document.getElementById('workBadge').value = 'Active Pilot Farm';
   document.getElementById('workLocation').value = 'Eastern Region, Ghana';
   if (workModal) workModal.classList.remove('hidden');
@@ -1677,6 +1678,7 @@ window.editWorkInAction = function (id) {
   const fileName = document.getElementById('workImageFileName');
   if (fileName) fileName.textContent = imgVal.startsWith('data:') ? 'uploaded-image.png' : imgVal.replace(/^\//, '');
 
+  document.getElementById('workVideoUrl').value = item.video_url || '';
   document.getElementById('workDesc').value = item.description || '';
   document.getElementById('workQuote').value = item.testimonial_quote || '';
 
@@ -1709,6 +1711,7 @@ if (workForm) {
       badge: document.getElementById('workBadge').value.trim(),
       location: document.getElementById('workLocation').value.trim(),
       image_url: document.getElementById('workImage').value.trim() || '/client-Agrotech.jpeg',
+      video_url: document.getElementById('workVideoUrl').value.trim() || null,
       description: document.getElementById('workDesc').value.trim(),
       testimonial_quote: document.getElementById('workQuote').value.trim(),
       created_at: new Date().toISOString()

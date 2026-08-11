@@ -1252,23 +1252,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-function initWorkInActionHydration() {
+async function initWorkInActionHydration() {
   try {
-    const rawWorks = localStorage.getItem('cmac_work_in_action');
     const container = document.querySelector('#client-impact .grid');
     if (!container) return;
 
-    // Check if we need to upgrade stored data to include the 3 curated cards
     let works = null;
-    if (rawWorks) {
-      try {
-        const parsed = JSON.parse(rawWorks);
-        // If it still has the old 4 items with Anemia or old format, reseed to the 3 curated cards
-        const hasAnemia = parsed.some(p => p.title && p.title.toLowerCase().includes('anemia'));
-        if (Array.isArray(parsed) && parsed.length === 3 && !hasAnemia) {
-          works = parsed;
-        }
-      } catch (e) {}
+
+    // 1. Try to fetch from Supabase directly
+    try {
+      const { supabase } = await import('./supabase.js');
+      const { data, error } = await supabase
+        .from('work_in_action')
+        .select('*')
+        .order('created_at', { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        works = data;
+        localStorage.setItem('cmac_work_in_action', JSON.stringify(works));
+      }
+    } catch (dbErr) {
+      console.warn('Failed to fetch work in action from Supabase, using cache', dbErr);
+    }
+
+    // 2. Fallback to localStorage
+    if (!works) {
+      const rawWorks = localStorage.getItem('cmac_work_in_action');
+      if (rawWorks) {
+        try {
+          const parsed = JSON.parse(rawWorks);
+          // If it still has the old 4 items with Anemia or old format, reseed to the 3 curated cards
+          const hasAnemia = parsed.some(p => p.title && p.title.toLowerCase().includes('anemia'));
+          if (Array.isArray(parsed) && parsed.length >= 3 && !hasAnemia) {
+            works = parsed;
+          }
+        } catch (e) {}
+      }
     }
 
     if (!works) {

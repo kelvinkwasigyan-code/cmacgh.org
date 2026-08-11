@@ -164,10 +164,10 @@
   <div id="adminApp" class="hidden h-screen w-full flex bg-slate-50 relative z-10 overflow-hidden">
     
     <!-- LEFT SIDEBAR -->
-    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col h-full shrink-0 hidden md:flex transition-all duration-300 z-50 shadow-2xl relative" id="sidebar">
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col h-full shrink-0 hidden md:flex transition-all duration-300 z-50 shadow-2xl absolute md:relative inset-y-0 left-0" id="sidebar">
       <!-- Sidebar Header (Logo) -->
-      <div class="h-20 flex items-center px-6 border-b border-slate-800">
-        <a href="/index.html" class="flex items-center gap-3 group w-full">
+      <div class="h-20 flex items-center justify-between px-6 border-b border-slate-800">
+        <a href="/index.html" class="flex items-center gap-3 group">
           <div class="p-1 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-500 shadow-sm shrink-0">
             <img src="/logo.jpeg" alt="C-MAC" class="h-8 w-8 object-contain rounded-lg bg-white" />
           </div>
@@ -178,6 +178,9 @@
             <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-0.5 font-mono">Management Portal</span>
           </div>
         </a>
+        <button type="button" class="md:hidden text-slate-400 hover:text-white transition-colors cursor-pointer" onclick="document.getElementById('sidebar').classList.add('hidden')">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
       </div>
 
       <!-- Sidebar Navigation -->
@@ -1165,6 +1168,12 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Video URL (Optional)</label>
+          <input type="text" id="workVideoUrl" placeholder="e.g. /Workfield-video.mp4"
+            class="w-full px-4 py-2.5 bg-white border border-slate-200 shadow-sm text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 rounded-2xl text-xs placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div>
