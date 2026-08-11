@@ -680,6 +680,8 @@ if (configForm) {
 // ==============================================================================
 // INITIALIZE SESSION ON LOAD
 // ==============================================================================
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', checkSession);
+} else {
   checkSession();
-});
+}

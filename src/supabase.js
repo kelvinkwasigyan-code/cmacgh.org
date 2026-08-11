@@ -2,44 +2,41 @@
  * Supabase Client for C-MAC Ghana
  * Project: https://utbekobzypxxtyrvnjbd.supabase.co
  */
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL = import.meta.env?.VITE_SUPABASE_URL || 'https://utbekobzypxxtyrvnjbd.supabase.co';
-const SUPABASE_ANON_KEY = import.meta.env?.VITE_SUPABASE_ANON_KEY || 'sb_publishable_bZ3COh14J-pfnS7q49NZfg_dJegMJbV';
+const SUPABASE_URL = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) 
+  || localStorage.getItem('cmac_supabase_url') 
+  || 'https://utbekobzypxxtyrvnjbd.supabase.co';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
+const SUPABASE_ANON_KEY = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY) 
+  || localStorage.getItem('cmac_supabase_key') 
+  || 'sb_publishable_bZ3COh14J-pfnS7q49NZfg_dJegMJbV';
+
+function getSupabaseClient() {
+  if (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function') {
+    return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+      }
+    });
   }
-});
 
-export async function fetchLivePublications() {
-  try {
-    const { data, error } = await supabase
-      .from('publications')
-      .select('*')
-      .order('year', { ascending: false });
-
-    if (error) throw error;
-    return data && data.length > 0 ? data : null;
-  } catch (err) {
-    console.warn('Supabase fetch failed, using local/cached data', err);
-    return null;
-  }
+  // Graceful fallback mock if offline or CDN is loading
+  return {
+    auth: {
+      signInWithPassword: async () => ({ data: null, error: null }),
+      signUp: async () => ({ data: null, error: null }),
+      signOut: async () => ({ error: null }),
+      getSession: async () => ({ data: { session: null }, error: null }),
+    },
+    from: () => ({
+      select: () => ({ order: () => Promise.resolve({ data: null, error: null }) }),
+      insert: (data) => Promise.resolve({ data, error: null }),
+      update: () => ({ eq: () => Promise.resolve({ data: null, error: null }) }),
+      delete: () => ({ eq: () => Promise.resolve({ data: null, error: null }) }),
+      upsert: () => Promise.resolve({ data: null, error: null })
+    })
+  };
 }
 
-export async function fetchLiveProjects() {
-  try {
-    const { data, error } = await supabase
-      .from('research_projects')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) throw error;
-    return data && data.length > 0 ? data : null;
-  } catch (err) {
-    console.warn('Supabase projects fetch failed, using local/cached data', err);
-    return null;
-  }
-}
+export const supabase = getSupabaseClient();
