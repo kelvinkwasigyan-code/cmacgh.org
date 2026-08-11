@@ -1,7 +1,7 @@
 /**
  * C-MAC GHANA ADMIN PORTAL CONTROLLER
  * Project: https://utbekobzypxxtyrvnjbd.supabase.co
- * Connects directly to Supabase with automatic local fallback
+ * Connects directly to Supabase with automatic local fallback & Light Glassmorphism UI
  */
 import { supabase } from './supabase.js';
 
@@ -80,6 +80,31 @@ const DEFAULT_PROJECTS = [
   }
 ];
 
+const DEFAULT_WORK_IN_ACTION = [
+  {
+    id: 'w1',
+    title: 'Smart Crop Health Monitoring',
+    category: 'Agro Computing',
+    badge: 'Active Pilot Farm',
+    location: '📍 Eastern Region, Ghana',
+    description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil telemetry directly in the field with local farmers.',
+    image_url: '/client-Agrotech.jpeg',
+    testimonial_quote: 'Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads.',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'w2',
+    title: 'Medical Computing in Action',
+    category: 'Medical AI',
+    badge: 'Active Clinical Trial',
+    location: '📍 Greater Accra, Ghana',
+    description: 'Non-invasive smartphone imaging model assisting healthcare workers in early anemia screening and clinical diagnostics in community health clinics.',
+    image_url: '/medical-computing.jpeg',
+    testimonial_quote: 'The point-of-care screening model gives our community nurses fast, objective insights without invasive sampling.',
+    created_at: new Date().toISOString()
+  }
+];
+
 // ==============================================================================
 // 2. STATE MANAGEMENT
 // ==============================================================================
@@ -102,55 +127,14 @@ function setStoredData(key, value) {
 
 let publications = getStoredData('cmac_publications', DEFAULT_PUBLICATIONS);
 let projects = getStoredData('cmac_projects', DEFAULT_PROJECTS);
+let workInAction = getStoredData('cmac_work_in_action', DEFAULT_WORK_IN_ACTION);
 let announcements = getStoredData('cmac_announcements', {
   cohort_name: 'Cohort 2026',
   is_open: true,
   announcement_text: 'Mentorship is now open! Apply for Cohort 2026'
 });
 
-const DEFAULT_WORK_IN_ACTION = [
-  {
-    id: 'w1',
-    title: 'Smart Crop Health Monitoring',
-    category: 'Agro Computing',
-    badge: 'Active Pilot Farm',
-    item_id: 'ID: C-MAC-AGRO-042',
-    location: '📍 Eastern Region, Ghana',
-    description: 'Utilizing C-MAC mobile inference nodes to perform early leaf pathology screening and soil moisture analysis directly in the field.',
-    image_url: '/client-Agrotech.jpeg',
-    metric_1_label: 'Yield Gain',
-    metric_1_val: '+28%',
-    metric_2_label: 'Scan Time',
-    metric_2_val: '< 30s',
-    metric_3_label: 'Disease Risk',
-    metric_3_val: 'Low (9%)',
-    testimonial_quote: 'Having real-time AI diagnostics on my phone right here on the farm helps us detect early fungal infestation before it spreads.',
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'w2',
-    title: 'Pediatric Anemia Screening AI',
-    category: 'Medical AI',
-    badge: 'Active Clinical Trial',
-    item_id: 'ID: C-MAC-MED-089',
-    location: '📍 Greater Accra, Ghana',
-    description: 'Non-invasive smartphone eye-conjunctiva imaging model detecting pediatric hemoglobin deficiency in rural clinic outposts.',
-    image_url: '/medical-computing.jpeg',
-    metric_1_label: 'Diagnostic Acc.',
-    metric_1_val: '94.2%',
-    metric_2_label: 'Latency',
-    metric_2_val: '1.2s',
-    metric_3_label: 'False Pos.',
-    metric_3_val: '3.1%',
-    testimonial_quote: 'The point-of-care screening model gives our community nurses instant objective insights without needle pricks.',
-    created_at: new Date().toISOString()
-  }
-];
-
-let workInAction = getStoredData('cmac_work_in_action', DEFAULT_WORK_IN_ACTION);
-
-
-// Sync with Supabase on load
+// Sync from Supabase on load
 async function syncFromSupabase() {
   try {
     const { data: pubs, error: pubErr } = await supabase
@@ -161,7 +145,6 @@ async function syncFromSupabase() {
     if (!pubErr && pubs && pubs.length > 0) {
       publications = pubs;
       setStoredData('cmac_publications', publications);
-      console.log('✅ Loaded publications from Supabase');
     }
 
     const { data: projs, error: projErr } = await supabase
@@ -172,7 +155,16 @@ async function syncFromSupabase() {
     if (!projErr && projs && projs.length > 0) {
       projects = projs;
       setStoredData('cmac_projects', projects);
-      console.log('✅ Loaded research projects from Supabase');
+    }
+
+    const { data: works, error: workErr } = await supabase
+      .from('work_in_action')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!workErr && works && works.length > 0) {
+      workInAction = works;
+      setStoredData('cmac_work_in_action', workInAction);
     }
 
     renderDashboard();
@@ -182,7 +174,7 @@ async function syncFromSupabase() {
 }
 
 // ==============================================================================
-// 3. AUTHENTICATION
+// 3. AUTHENTICATION CONTROLLER
 // ==============================================================================
 const authScreen = document.getElementById('authScreen');
 const adminApp = document.getElementById('adminApp');
@@ -212,12 +204,12 @@ window.setAuthMode = function(mode) {
   authAlert.classList.add('hidden');
 
   if (mode === 'signup') {
-    btnUp.className = 'flex-1 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer';
-    btnIn.className = 'flex-1 py-2 rounded-lg text-slate-400 hover:text-white font-bold transition-all cursor-pointer';
+    btnUp.className = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-sm transition-all cursor-pointer';
+    btnIn.className = 'flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition-all cursor-pointer';
     submitBtn.textContent = 'Register Admin Account →';
   } else {
-    btnIn.className = 'flex-1 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold transition-all cursor-pointer';
-    btnUp.className = 'flex-1 py-2 rounded-lg text-slate-400 hover:text-white font-bold transition-all cursor-pointer';
+    btnIn.className = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-sm transition-all cursor-pointer';
+    btnUp.className = 'flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition-all cursor-pointer';
     submitBtn.textContent = 'Sign In to Portal →';
   }
 };
@@ -230,14 +222,11 @@ if (loginForm) {
     authAlert.classList.add('hidden');
 
     if (authMode === 'signup') {
-      // 1. Supabase Sign Up
       try {
         const { data, error } = await supabase.auth.signUp({
           email,
           password: pass,
-          options: {
-            data: { role: 'admin', name: 'C-MAC Director' }
-          }
+          options: { data: { role: 'admin', name: 'C-MAC Director' } }
         });
 
         if (error) {
@@ -249,17 +238,16 @@ if (loginForm) {
         if (data?.user) {
           localStorage.setItem('cmac_admin_session', 'active');
           localStorage.setItem('cmac_admin_email', email);
-          alert('Director account created successfully! You are now logged in.');
+          alert('Director account created! Logged into portal.');
           checkSession();
           return;
         }
       } catch (err) {
-        authAlert.textContent = 'Sign up failed: ' + err.message;
+        authAlert.textContent = 'Sign up error: ' + err.message;
         authAlert.classList.remove('hidden');
         return;
       }
     } else {
-      // 2. Supabase Sign In
       try {
         const { data, error } = await supabase.auth.signInWithPassword({
           email,
@@ -271,14 +259,9 @@ if (loginForm) {
           localStorage.setItem('cmac_admin_email', email);
           checkSession();
           return;
-        } else if (error) {
-          console.warn('Supabase Auth error:', error.message);
         }
-      } catch (err) {
-        console.log('Supabase auth fallback to direct check');
-      }
+      } catch (err) {}
 
-      // Direct password validation fallback
       if (
         (email.includes('cmacgh.org') || email.includes('admin')) &&
         pass.length >= 4
@@ -287,7 +270,7 @@ if (loginForm) {
         localStorage.setItem('cmac_admin_email', email);
         checkSession();
       } else {
-        authAlert.textContent = 'Invalid credentials. If you have not created an account yet, click "Register Director" above or run create_admin_user.sql in Supabase.';
+        authAlert.textContent = 'Invalid credentials. If new, click "Register Director" above or run create_admin_user.sql.';
         authAlert.classList.remove('hidden');
       }
     }
@@ -309,44 +292,44 @@ window.logoutAdmin = async function () {
 };
 
 // ==============================================================================
-// 4. TAB SWITCHER
+// 4. TAB SWITCHER (LIGHT GLASS PILL NAVIGATION)
 // ==============================================================================
 window.switchAdminTab = function (tab) {
   const tabPub = document.getElementById('tabPublications');
   const tabProj = document.getElementById('tabProjects');
-  const tabAnn = document.getElementById('tabAnnouncements');
   const tabWork = document.getElementById('tabWork');
+  const tabAnn = document.getElementById('tabAnnouncements');
 
   const btnPub = document.getElementById('tabBtnPub');
   const btnProj = document.getElementById('tabBtnProj');
-  const btnAnn = document.getElementById('tabBtnAnnounce');
   const btnWork = document.getElementById('tabBtnWork');
+  const btnAnn = document.getElementById('tabBtnAnnounce');
 
-  const activeClasses = 'border-emerald-400 text-emerald-400 bg-slate-800/50';
-  const inactiveClasses = 'border-transparent text-slate-400 hover:text-white hover:bg-slate-800/30';
+  const activeClasses = 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm font-bold';
+  const inactiveClasses = 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-bold';
 
   if (tabPub) tabPub.classList.add('hidden');
   if (tabProj) tabProj.classList.add('hidden');
-  if (tabAnn) tabAnn.classList.add('hidden');
   if (tabWork) tabWork.classList.add('hidden');
+  if (tabAnn) tabAnn.classList.add('hidden');
 
-  if (btnPub) btnPub.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${inactiveClasses} cursor-pointer`;
-  if (btnProj) btnProj.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${inactiveClasses} cursor-pointer`;
-  if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${inactiveClasses} cursor-pointer`;
-  if (btnWork) btnWork.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${inactiveClasses} cursor-pointer`;
+  if (btnPub) btnPub.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
+  if (btnProj) btnProj.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
+  if (btnWork) btnWork.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
+  if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
 
   if (tab === 'publications') {
     if (tabPub) tabPub.classList.remove('hidden');
-    if (btnPub) btnPub.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${activeClasses} cursor-pointer`;
+    if (btnPub) btnPub.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
   } else if (tab === 'projects') {
     if (tabProj) tabProj.classList.remove('hidden');
-    if (btnProj) btnProj.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${activeClasses} cursor-pointer`;
-  } else if (tab === 'announcements') {
-    if (tabAnn) tabAnn.classList.remove('hidden');
-    if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${activeClasses} cursor-pointer`;
+    if (btnProj) btnProj.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
   } else if (tab === 'work') {
     if (tabWork) tabWork.classList.remove('hidden');
-    if (btnWork) btnWork.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${activeClasses} cursor-pointer`;
+    if (btnWork) btnWork.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+  } else if (tab === 'announcements') {
+    if (tabAnn) tabAnn.classList.remove('hidden');
+    if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
   }
 };
 
@@ -359,11 +342,11 @@ function renderDashboard() {
 
   const statusEl = document.getElementById('statMentorshipStatus');
   if (announcements.is_open) {
-    statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Applications Open';
-    statusEl.className = 'text-base font-bold text-emerald-400 mt-1 flex items-center gap-1.5';
+    statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Applications Open';
+    statusEl.className = 'text-sm font-bold text-emerald-700 mt-1 flex items-center gap-1.5';
   } else {
     statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span> Applications Closed';
-    statusEl.className = 'text-base font-bold text-slate-400 mt-1 flex items-center gap-1.5';
+    statusEl.className = 'text-sm font-bold text-slate-500 mt-1 flex items-center gap-1.5';
   }
 
   renderPublicationsTable(publications);
@@ -379,51 +362,51 @@ function renderPublicationsTable(items) {
   if (!tbody) return;
 
   if (items.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No publications found. Click "Add Publication" to create one.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400 font-medium">No publications found. Click "Add Paper" to create one.</td></tr>`;
     return;
   }
 
   tbody.innerHTML = items
     .map(
       (pub) => `
-    <tr class="hover:bg-slate-800/40 transition-colors">
-      <td class="py-3.5 px-4 max-w-md">
-        <h4 class="font-bold text-white text-xs leading-snug mb-1">${pub.title}</h4>
-        <p class="text-[11px] text-slate-400 flex items-center gap-1">
+    <tr class="hover:bg-emerald-50/50 transition-colors">
+      <td class="py-4 px-5 max-w-md">
+        <h4 class="font-bold text-slate-900 text-xs leading-snug mb-1">${pub.title}</h4>
+        <p class="text-[11px] text-slate-500 flex items-center gap-1 font-medium">
           <span>👥</span> ${pub.authors}
         </p>
       </td>
-      <td class="py-3.5 px-4 whitespace-nowrap">
-        <span class="font-medium text-slate-300">${pub.journal}</span>
-        <span class="block text-[10px] text-emerald-400 font-bold">${pub.year}</span>
+      <td class="py-4 px-5 whitespace-nowrap">
+        <span class="font-medium text-slate-700">${pub.journal}</span>
+        <span class="block text-[10px] text-emerald-700 font-mono font-bold mt-0.5">${pub.year}</span>
       </td>
-      <td class="py-3.5 px-4 whitespace-nowrap">
-        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-blue-500/10 text-blue-300 border border-blue-500/20">
+      <td class="py-4 px-5 whitespace-nowrap">
+        <span class="px-3 py-1 rounded-xl text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
           ${pub.category}
         </span>
       </td>
-      <td class="py-3.5 px-4 whitespace-nowrap">
+      <td class="py-4 px-5 whitespace-nowrap">
         <div class="flex items-center gap-2">
           ${
             pub.doi_url
-              ? `<a href="${pub.doi_url}" target="_blank" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] font-bold" title="Open DOI">DOI ↗</a>`
+              ? `<a href="${pub.doi_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold border border-slate-200" title="Open DOI">DOI ↗</a>`
               : ''
           }
           ${
             pub.pdf_url
-              ? `<a href="${pub.pdf_url}" target="_blank" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[10px] font-bold" title="View PDF / Scholar">Scholar ↗</a>`
+              ? `<a href="${pub.pdf_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200" title="View Scholar">Scholar ↗</a>`
               : ''
           }
         </div>
       </td>
-      <td class="py-3.5 px-4 text-right whitespace-nowrap">
+      <td class="py-4 px-5 text-right whitespace-nowrap">
         <div class="flex items-center justify-end gap-2">
           <button type="button" onclick="editPublication('${pub.id}')"
-            class="p-1.5 text-blue-400 hover:text-white hover:bg-blue-600/20 rounded-lg transition-colors cursor-pointer" title="Edit">
+            class="p-2 text-emerald-700 hover:text-emerald-900 hover:bg-emerald-100/80 rounded-xl transition-colors cursor-pointer" title="Edit">
             ✏️
           </button>
           <button type="button" onclick="deletePublication('${pub.id}')"
-            class="p-1.5 text-rose-400 hover:text-white hover:bg-rose-600/20 rounded-lg transition-colors cursor-pointer" title="Delete">
+            class="p-2 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer" title="Delete">
             🗑️
           </button>
         </div>
@@ -450,7 +433,6 @@ window.filterAdminPublications = function () {
   renderPublicationsTable(filtered);
 };
 
-// Modal controls for Publications
 const pubModal = document.getElementById('pubModal');
 const pubForm = document.getElementById('pubForm');
 
@@ -458,11 +440,11 @@ window.openNewPubModal = function () {
   if (pubForm) pubForm.reset();
   document.getElementById('pubId').value = '';
   document.getElementById('pubModalTitle').textContent = 'Upload New Publication';
-  pubModal.classList.remove('hidden');
+  if (pubModal) pubModal.classList.remove('hidden');
 };
 
 window.closePubModal = function () {
-  pubModal.classList.add('hidden');
+  if (pubModal) pubModal.classList.add('hidden');
 };
 
 window.editPublication = function (id) {
@@ -480,20 +462,18 @@ window.editPublication = function (id) {
   document.getElementById('pubTags').value = Array.isArray(pub.tags) ? pub.tags.join(', ') : '';
 
   document.getElementById('pubModalTitle').textContent = 'Edit Publication';
-  pubModal.classList.remove('hidden');
+  if (pubModal) pubModal.classList.remove('hidden');
 };
 
 window.deletePublication = async function (id) {
   if (!confirm('Are you sure you want to delete this publication?')) return;
   
-  // 1. Delete from Supabase
   try {
     await supabase.from('publications').delete().eq('id', id);
   } catch (err) {
     console.warn('Supabase delete error', err);
   }
 
-  // 2. Delete from local cache
   publications = publications.filter((p) => p.id !== id);
   setStoredData('cmac_publications', publications);
   renderDashboard();
@@ -521,7 +501,6 @@ if (pubForm) {
       updated_at: new Date().toISOString()
     };
 
-    // Save to Supabase
     try {
       if (id && id.length > 10) {
         await supabase.from('publications').update(pubData).eq('id', id);
@@ -558,30 +537,30 @@ function renderProjectsGrid(items) {
   grid.innerHTML = items
     .map(
       (proj) => `
-    <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
+    <div class="light-glass-panel light-glass-panel-hover rounded-3xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
       <div class="h-44 overflow-hidden relative">
-        <img src="${proj.image_url}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/real-precision-agriculture.png'" />
-        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold bg-slate-900/80 backdrop-blur-md text-emerald-400 border border-emerald-500/30 uppercase tracking-wider">
+        <img src="${proj.image_url}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='/real-precision-agriculture.png'" />
+        <span class="absolute top-3 left-3 px-3 py-1 rounded-xl text-[10px] font-bold bg-white/90 backdrop-blur-md text-emerald-800 border border-emerald-200 uppercase tracking-wider font-mono shadow-xs">
           ${proj.badge_label || proj.category}
         </span>
       </div>
-      <div class="p-5 flex-1 flex flex-col justify-between">
+      <div class="p-6 flex-1 flex flex-col justify-between">
         <div>
-          <h4 class="font-bold text-white text-sm mb-2 leading-snug">${proj.title}</h4>
-          <p class="text-xs text-slate-400 leading-relaxed line-clamp-3 mb-4">${proj.description}</p>
+          <h4 class="font-bold text-slate-900 text-base mb-2 leading-snug">${proj.title}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">${proj.description}</p>
         </div>
         <div>
           <div class="flex flex-wrap gap-1.5 mb-4">
             ${(proj.technologies || [])
               .map(
                 (tech) =>
-                  `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-700/60 text-slate-300">${tech}</span>`
+                  `<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 border border-slate-200 text-slate-700">${tech}</span>`
               )
               .join('')}
           </div>
-          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-700/60">
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
             <button type="button" onclick="deleteProject('${proj.id}')"
-              class="px-3 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+              class="px-3.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-xl transition-colors cursor-pointer">
               Delete
             </button>
           </div>
@@ -600,11 +579,11 @@ window.openNewProjModal = function () {
   if (projForm) projForm.reset();
   document.getElementById('projId').value = '';
   document.getElementById('projModalTitle').textContent = 'Create Research Project Card';
-  projModal.classList.remove('hidden');
+  if (projModal) projModal.classList.remove('hidden');
 };
 
 window.closeProjModal = function () {
-  projModal.classList.add('hidden');
+  if (projModal) projModal.classList.add('hidden');
 };
 
 window.deleteProject = async function (id) {
@@ -658,7 +637,154 @@ if (projForm) {
 }
 
 // ==============================================================================
-// 8. ANNOUNCEMENTS FORM
+// 8. WORK IN ACTION MANAGEMENT (CLEAN - NO METRICS / CASE IDS)
+// ==============================================================================
+function renderWorkInActionGrid(items) {
+  const grid = document.getElementById('workGrid');
+  if (!grid) return;
+
+  grid.innerHTML = items
+    .map(
+      (w) => `
+    <div class="relative light-glass-panel rounded-3xl overflow-hidden shadow-md flex flex-col group min-h-[380px] border border-emerald-500/20">
+      <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
+      
+      <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold rounded-xl border border-emerald-500/30 backdrop-blur-md">
+            ${w.badge || 'Active Pilot'}
+          </span>
+        </div>
+
+        <div class="mt-6">
+          <span class="inline-block px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-xl border border-emerald-500/30 mb-3">
+            ${w.location || '📍 Ghana'}
+          </span>
+
+          <h4 class="text-xl font-bold text-white mb-2">${w.title}</h4>
+          <p class="text-slate-300 text-xs leading-relaxed mb-4 line-clamp-3">${w.description}</p>
+
+          ${
+            w.testimonial_quote
+              ? `
+            <blockquote class="border-l-2 border-emerald-500 pl-3 italic text-[11px] text-emerald-200/80 mb-4">
+              "${w.testimonial_quote}"
+            </blockquote>
+          `
+              : ''
+          }
+
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-emerald-500/20">
+            <button type="button" onclick="editWorkInAction('${w.id}')"
+              class="px-3.5 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold rounded-xl transition-colors cursor-pointer">
+              ✏️ Edit
+            </button>
+            <button type="button" onclick="deleteWorkInAction('${w.id}')"
+              class="px-3.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-xl transition-colors cursor-pointer">
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `
+    )
+    .join('');
+}
+
+const workModal = document.getElementById('workModal');
+const workForm = document.getElementById('workForm');
+
+window.openNewWorkModal = function () {
+  if (workForm) workForm.reset();
+  document.getElementById('workId').value = '';
+  document.getElementById('workModalTitle').textContent = 'Add Work in Action Deployment';
+  document.getElementById('workImage').value = '/client-Agrotech.jpeg';
+  document.getElementById('workBadge').value = 'Active Pilot Farm';
+  document.getElementById('workLocation').value = '📍 Eastern Region, Ghana';
+  if (workModal) workModal.classList.remove('hidden');
+};
+
+window.closeWorkModal = function () {
+  if (workModal) workModal.classList.add('hidden');
+};
+
+window.editWorkInAction = function (id) {
+  const item = workInAction.find((w) => w.id === id);
+  if (!item) return;
+
+  document.getElementById('workId').value = item.id;
+  document.getElementById('workTitle').value = item.title || '';
+  document.getElementById('workCategory').value = item.category || 'Agro Computing';
+  document.getElementById('workBadge').value = item.badge || '';
+  document.getElementById('workLocation').value = item.location || '';
+  document.getElementById('workImage').value = item.image_url || '';
+  document.getElementById('workDesc').value = item.description || '';
+  document.getElementById('workQuote').value = item.testimonial_quote || '';
+
+  document.getElementById('workModalTitle').textContent = 'Edit Work in Action Deployment';
+  if (workModal) workModal.classList.remove('hidden');
+};
+
+window.deleteWorkInAction = async function (id) {
+  if (!confirm('Are you sure you want to delete this deployment?')) return;
+  
+  try {
+    await supabase.from('work_in_action').delete().eq('id', id);
+  } catch (err) {
+    console.warn('Supabase work delete error', err);
+  }
+
+  workInAction = workInAction.filter((w) => w.id !== id);
+  setStoredData('cmac_work_in_action', workInAction);
+  renderDashboard();
+};
+
+if (workForm) {
+  workForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('workId').value;
+
+    const workData = {
+      title: document.getElementById('workTitle').value.trim(),
+      category: document.getElementById('workCategory').value,
+      badge: document.getElementById('workBadge').value.trim(),
+      location: document.getElementById('workLocation').value.trim(),
+      image_url: document.getElementById('workImage').value.trim() || '/client-Agrotech.jpeg',
+      description: document.getElementById('workDesc').value.trim(),
+      testimonial_quote: document.getElementById('workQuote').value.trim(),
+      created_at: new Date().toISOString()
+    };
+
+    try {
+      if (id && id.length > 10) {
+        await supabase.from('work_in_action').update(workData).eq('id', id);
+      } else {
+        const { data } = await supabase.from('work_in_action').insert([workData]).select();
+        if (data && data[0]) workData.id = data[0].id;
+      }
+    } catch (err) {
+      console.warn('Supabase work save error, fallback to local', err);
+    }
+
+    if (!workData.id) workData.id = id || 'work_' + Date.now();
+
+    if (id) {
+      const idx = workInAction.findIndex((w) => w.id === id);
+      if (idx !== -1) workInAction[idx] = workData;
+    } else {
+      workInAction.unshift(workData);
+    }
+
+    setStoredData('cmac_work_in_action', workInAction);
+    closeWorkModal();
+    renderDashboard();
+  });
+}
+
+// ==============================================================================
+// 9. ANNOUNCEMENTS FORM
 // ==============================================================================
 const announcementForm = document.getElementById('announcementForm');
 if (announcementForm) {
@@ -689,7 +815,7 @@ if (announcementForm) {
 }
 
 // ==============================================================================
-// 9. CONFIGURATION MODAL
+// 10. CONFIGURATION MODAL
 // ==============================================================================
 const configModal = document.getElementById('configModal');
 const configForm = document.getElementById('configForm');
@@ -707,7 +833,7 @@ window.closeConfigModal = function () {
 window.resetConfigToDemo = function () {
   localStorage.removeItem('cmac_supabase_url');
   localStorage.removeItem('cmac_supabase_key');
-  document.getElementById('dbStatusBadge').innerHTML = '🟢 Supabase Cloud Active';
+  document.getElementById('dbStatusBadge').innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Local Demo Active';
   closeConfigModal();
 };
 
@@ -720,7 +846,7 @@ if (configForm) {
     if (url && key) {
       localStorage.setItem('cmac_supabase_url', url);
       localStorage.setItem('cmac_supabase_key', key);
-      document.getElementById('dbStatusBadge').innerHTML = '🟢 Supabase Cloud Active';
+      document.getElementById('dbStatusBadge').innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Supabase Cloud Active';
       alert('Cloud Database Connected! Publications and projects will sync with Supabase.');
     }
     closeConfigModal();
@@ -735,183 +861,3 @@ if (document.readyState === 'loading') {
 } else {
   checkSession();
 }
-
-
-// ==============================================================================
-// 10. WORK IN ACTION MANAGEMENT
-// ==============================================================================
-function renderWorkInActionGrid(items) {
-  const grid = document.getElementById('workGrid');
-  if (!grid) return;
-
-  grid.innerHTML = items.map(w => `
-    <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] border border-slate-800">
-      <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
-      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
-      
-      <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
-        <div class="flex items-center justify-between mb-4">
-          <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold rounded-md border border-emerald-500/30 backdrop-blur-sm">
-            ${w.badge || 'Active Case Study'}
-          </span>
-          <span class="text-[10px] font-mono text-slate-300 bg-slate-900/50 px-2 py-1 rounded backdrop-blur-sm">
-            ${w.item_id || 'ID: C-MAC-CASE'}
-          </span>
-        </div>
-
-        <div class="mt-6">
-          <span class="inline-block px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
-            ${w.location || '📍 Ghana'}
-          </span>
-
-          <h4 class="text-xl font-bold text-white mb-2">${w.title}</h4>
-          <p class="text-slate-300 text-xs leading-relaxed mb-4 line-clamp-3">${w.description}</p>
-
-          <div class="grid grid-cols-3 gap-2 bg-slate-900/60 backdrop-blur-md p-3 rounded-xl border border-slate-700 font-mono text-[11px] mb-4">
-            <div>
-              <span class="text-[9px] text-slate-400 uppercase block">${w.metric_1_label || 'Metric 1'}</span>
-              <strong class="text-emerald-400 font-extrabold">${w.metric_1_val || '--'}</strong>
-            </div>
-            <div>
-              <span class="text-[9px] text-slate-400 uppercase block">${w.metric_2_label || 'Metric 2'}</span>
-              <strong class="text-white font-extrabold">${w.metric_2_val || '--'}</strong>
-            </div>
-            <div>
-              <span class="text-[9px] text-slate-400 uppercase block">${w.metric_3_label || 'Metric 3'}</span>
-              <strong class="text-blue-400 font-extrabold">${w.metric_3_val || '--'}</strong>
-            </div>
-          </div>
-
-          ${w.testimonial_quote ? `
-            <blockquote class="border-l-2 border-emerald-500 pl-3 italic text-[10px] text-slate-300 mb-4">
-              "${w.testimonial_quote}"
-            </blockquote>
-          ` : ''}
-
-          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-700/60">
-            <button type="button" onclick="editWorkInAction('${w.id}')"
-              class="px-3 py-1.5 bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
-              ✏️ Edit
-            </button>
-            <button type="button" onclick="deleteWorkInAction('${w.id}')"
-              class="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
-              🗑️ Delete
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-const workModal = document.getElementById('workModal');
-const workForm = document.getElementById('workForm');
-
-window.openNewWorkModal = function () {
-  if (workForm) workForm.reset();
-  document.getElementById('workId').value = '';
-  document.getElementById('workModalTitle').textContent = 'Add Work in Action Case Study';
-  document.getElementById('workImage').value = '/client-Agrotech.jpeg';
-  document.getElementById('workBadge').value = 'Active Pilot Farm';
-  document.getElementById('workItemId').value = 'ID: C-MAC-AGRO-0' + Math.floor(Math.random() * 90 + 10);
-  document.getElementById('workLocation').value = '📍 Eastern Region, Ghana';
-  document.getElementById('workM1Label').value = 'Yield Gain';
-  document.getElementById('workM1Val').value = '+28%';
-  document.getElementById('workM2Label').value = 'Scan Time';
-  document.getElementById('workM2Val').value = '< 30s';
-  document.getElementById('workM3Label').value = 'Disease Risk';
-  document.getElementById('workM3Val').value = 'Low (9%)';
-  if (workModal) workModal.classList.remove('hidden');
-};
-
-window.closeWorkModal = function () {
-  if (workModal) workModal.classList.add('hidden');
-};
-
-window.editWorkInAction = function (id) {
-  const item = workInAction.find(w => w.id === id);
-  if (!item) return;
-
-  document.getElementById('workId').value = item.id;
-  document.getElementById('workTitle').value = item.title || '';
-  document.getElementById('workCategory').value = item.category || 'Agro Computing';
-  document.getElementById('workBadge').value = item.badge || '';
-  document.getElementById('workItemId').value = item.item_id || '';
-  document.getElementById('workLocation').value = item.location || '';
-  document.getElementById('workImage').value = item.image_url || '';
-  document.getElementById('workDesc').value = item.description || '';
-  document.getElementById('workM1Label').value = item.metric_1_label || '';
-  document.getElementById('workM1Val').value = item.metric_1_val || '';
-  document.getElementById('workM2Label').value = item.metric_2_label || '';
-  document.getElementById('workM2Val').value = item.metric_2_val || '';
-  document.getElementById('workM3Label').value = item.metric_3_label || '';
-  document.getElementById('workM3Val').value = item.metric_3_val || '';
-  document.getElementById('workQuote').value = item.testimonial_quote || '';
-
-  document.getElementById('workModalTitle').textContent = 'Edit Work in Action Case Study';
-  if (workModal) workModal.classList.remove('hidden');
-};
-
-window.deleteWorkInAction = async function (id) {
-  if (!confirm('Are you sure you want to delete this case study?')) return;
-  
-  try {
-    await supabase.from('work_in_action').delete().eq('id', id);
-  } catch (err) {
-    console.warn('Supabase work delete error', err);
-  }
-
-  workInAction = workInAction.filter(w => w.id !== id);
-  setStoredData('cmac_work_in_action', workInAction);
-  renderDashboard();
-};
-
-if (workForm) {
-  workForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const id = document.getElementById('workId').value;
-
-    const workData = {
-      title: document.getElementById('workTitle').value.trim(),
-      category: document.getElementById('workCategory').value,
-      badge: document.getElementById('workBadge').value.trim(),
-      item_id: document.getElementById('workItemId').value.trim(),
-      location: document.getElementById('workLocation').value.trim(),
-      image_url: document.getElementById('workImage').value.trim() || '/client-Agrotech.jpeg',
-      description: document.getElementById('workDesc').value.trim(),
-      metric_1_label: document.getElementById('workM1Label').value.trim() || 'Metric 1',
-      metric_1_val: document.getElementById('workM1Val').value.trim() || '--',
-      metric_2_label: document.getElementById('workM2Label').value.trim() || 'Metric 2',
-      metric_2_val: document.getElementById('workM2Val').value.trim() || '--',
-      metric_3_label: document.getElementById('workM3Label').value.trim() || 'Metric 3',
-      metric_3_val: document.getElementById('workM3Val').value.trim() || '--',
-      testimonial_quote: document.getElementById('workQuote').value.trim(),
-      created_at: new Date().toISOString()
-    };
-
-    try {
-      if (id && id.length > 10) {
-        await supabase.from('work_in_action').update(workData).eq('id', id);
-      } else {
-        const { data } = await supabase.from('work_in_action').insert([workData]).select();
-        if (data && data[0]) workData.id = data[0].id;
-      }
-    } catch (err) {
-      console.warn('Supabase work save error', err);
-    }
-
-    if (!workData.id) workData.id = id || 'work_' + Date.now();
-
-    if (id) {
-      const idx = workInAction.findIndex(w => w.id === id);
-      if (idx !== -1) workInAction[idx] = workData;
-    } else {
-      workInAction.unshift(workData);
-    }
-
-    setStoredData('cmac_work_in_action', workInAction);
-    closeWorkModal();
-    renderDashboard();
-  });
-}
-

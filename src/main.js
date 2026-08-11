@@ -1114,7 +1114,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initWorkInActionHydration();
 });
 
-
 function initWorkInActionHydration() {
   try {
     const rawWorks = localStorage.getItem('cmac_work_in_action');
@@ -1124,45 +1123,27 @@ function initWorkInActionHydration() {
     const works = JSON.parse(rawWorks);
     if (Array.isArray(works) && works.length > 0) {
       container.innerHTML = works.map(w => `
-        <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[500px]">
+        <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
           <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-transparent"></div>
           
-          <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow">
-            <div class="flex items-center justify-between mb-auto">
-              <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold rounded-md border border-emerald-500/30 backdrop-blur-sm">
+          <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold rounded-xl border border-emerald-500/30 backdrop-blur-sm">
                 ${w.badge || 'Active Pilot'}
-              </span>
-              <span class="text-[10px] font-mono text-slate-300 bg-slate-900/50 px-2 py-1 rounded backdrop-blur-sm hidden sm:block">
-                ${w.item_id || 'ID: C-MAC-CASE'}
               </span>
             </div>
 
-            <div class="mt-8">
-              <span class="inline-block px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-4">
+            <div class="mt-6">
+              <span class="inline-block px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
                 ${w.location || '📍 Ghana'}
               </span>
 
               <h3 class="text-2xl font-bold text-white mb-2">${w.title}</h3>
               <p class="text-slate-300 text-sm leading-relaxed mb-6">${w.description}</p>
 
-              <div class="grid grid-cols-3 gap-2 bg-slate-900/60 backdrop-blur-md p-4 rounded-xl border border-slate-700 font-mono text-xs mb-4">
-                <div>
-                  <span class="text-[10px] text-slate-400 uppercase block">${w.metric_1_label || 'Metric 1'}</span>
-                  <strong class="text-emerald-400 font-extrabold">${w.metric_1_val || '--'}</strong>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 uppercase block">${w.metric_2_label || 'Metric 2'}</span>
-                  <strong class="text-white font-extrabold">${w.metric_2_val || '--'}</strong>
-                </div>
-                <div>
-                  <span class="text-[10px] text-slate-400 uppercase block">${w.metric_3_label || 'Metric 3'}</span>
-                  <strong class="text-blue-400 font-extrabold">${w.metric_3_val || '--'}</strong>
-                </div>
-              </div>
-
               ${w.testimonial_quote ? `
-                <blockquote class="border-l-2 border-emerald-500 pl-4 italic text-[11px] text-slate-300">
+                <blockquote class="border-l-2 border-emerald-500 pl-4 italic text-xs text-slate-300">
                   "${w.testimonial_quote}"
                 </blockquote>
               ` : ''}
@@ -1175,4 +1156,5 @@ function initWorkInActionHydration() {
     console.warn('Work in action hydration skipped', e);
   }
 }
+
 

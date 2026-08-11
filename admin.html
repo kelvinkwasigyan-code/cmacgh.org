@@ -13,66 +13,114 @@
   <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
   <link rel="apple-touch-icon" href="/logo.jpeg" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* Light Glassmorphism Styles */
+    .light-glass-panel {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.04), 0 0 15px rgba(16, 185, 129, 0.05);
+    }
+    .light-glass-panel-hover:hover {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 15px 40px -5px rgba(16, 185, 129, 0.12);
+    }
+    .light-glass-input {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #0f172a;
+    }
+    .light-glass-input:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+    .light-glass-modal {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.12), 0 0 40px rgba(16, 185, 129, 0.08);
+    }
+    .light-mesh-bg {
+      background-color: #f8fafc;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(5, 150, 105, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(241, 245, 249, 0.9) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+  </style>
 </head>
 
 <body
-  class="bg-slate-900 text-slate-100 min-h-screen antialiased flex flex-col font-sans selection:bg-emerald-500 selection:text-slate-900">
+  class="light-mesh-bg text-slate-800 min-h-screen antialiased flex flex-col font-sans selection:bg-emerald-500 selection:text-white relative">
+
+  <!-- AMBIENT LIGHT BLOBS -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-40 -left-40 w-[36rem] h-[36rem] bg-emerald-400/10 rounded-full blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[32rem] h-[32rem] bg-teal-400/10 rounded-full blur-[140px]"></div>
+    <div class="absolute -bottom-40 left-1/3 w-[40rem] h-[40rem] bg-cyan-400/10 rounded-full blur-[160px]"></div>
+  </div>
 
   <!-- AUTHENTICATION OVERLAY (LOGIN VIEW) -->
-  <div id="authScreen" class="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4">
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-32 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl"></div>
-    </div>
-
+  <div id="authScreen" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xl flex items-center justify-center p-4">
     <div
-      class="relative w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl">
-      <div class="text-center mb-8">
+      class="relative w-full max-w-md light-glass-modal rounded-3xl p-8 shadow-2xl border border-emerald-500/30">
+      
+      <!-- LOGO HEADER -->
+      <div class="text-center mb-6">
         <div
-          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-blue-600 to-emerald-500 p-0.5 shadow-lg shadow-emerald-500/20">
-          <div class="w-full h-full bg-slate-900 rounded-2xl flex items-center justify-center overflow-hidden">
-            <img src="/logo.jpeg" alt="C-MAC Ghana" class="w-12 h-12 object-contain" />
+          class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 p-0.5 shadow-xl shadow-emerald-500/20">
+          <div class="w-full h-full bg-white rounded-[22px] flex items-center justify-center overflow-hidden p-2">
+            <img src="/logo.jpeg" alt="C-MAC Ghana" class="w-full h-full object-contain" />
           </div>
         </div>
-        <h1 class="text-2xl font-black text-white tracking-tight">C-MAC Admin Portal</h1>
-        <p class="text-xs text-slate-400 mt-1">Directorial research &amp; publication management</p>
+        <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center justify-center gap-2">
+          C-MAC <span class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">PORTAL</span>
+        </h1>
+        <p class="text-xs text-slate-500 mt-1 font-medium">Directorial research &amp; publication management</p>
       </div>
 
-      <div class="flex items-center gap-2 p-1 bg-slate-800 rounded-xl mb-6 text-xs font-bold">
+      <!-- SIGN IN / REGISTER TABS -->
+      <div class="flex items-center gap-1.5 p-1 bg-slate-100/90 border border-slate-200 rounded-2xl mb-6 text-xs font-bold">
         <button type="button" id="tabModeSignIn" onclick="setAuthMode('signin')"
-          class="flex-1 py-2 rounded-lg bg-emerald-500 text-slate-950 transition-all cursor-pointer">
+          class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm transition-all cursor-pointer">
           Sign In
         </button>
         <button type="button" id="tabModeSignUp" onclick="setAuthMode('signup')"
-          class="flex-1 py-2 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer">
+          class="flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 transition-all cursor-pointer">
           Register Director
         </button>
       </div>
 
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Director Email</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Director Email</label>
           <input type="email" id="loginEmail" required placeholder="info@cmacgh.org"
-            class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" />
+            class="w-full px-4 py-3 rounded-2xl light-glass-input text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
           <input type="password" id="loginPassword" required placeholder="••••••••••••"
-            class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all" />
+            class="w-full px-4 py-3 rounded-2xl light-glass-input text-slate-900 placeholder-slate-400 text-sm focus:outline-none transition-all shadow-2xs" />
         </div>
 
-        <div id="authAlert" class="hidden p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/20"></div>
+        <div id="authAlert" class="hidden p-3 rounded-2xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200"></div>
 
         <button type="submit" id="loginBtn"
-          class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all cursor-pointer">
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-600/20 transition-all cursor-pointer transform active:scale-95">
           Sign In to Portal →
         </button>
 
-        <div class="pt-4 border-t border-slate-800 text-center">
+        <div class="pt-4 border-t border-slate-200/80 text-center">
           <button type="button" onclick="bypassAuthDemo()"
-            class="text-xs text-slate-400 hover:text-emerald-400 underline transition-colors cursor-pointer">
-            Explore Demo Mode (Offline Local Storage)
+            class="text-xs text-emerald-700 hover:text-emerald-800 underline transition-colors cursor-pointer font-bold">
+            Explore Demo Mode (Offline Storage)
           </button>
         </div>
       </form>
@@ -80,45 +128,47 @@
   </div>
 
   <!-- MAIN ADMIN DASHBOARD INTERFACE -->
-  <div id="adminApp" class="hidden flex-1 flex flex-col">
+  <div id="adminApp" class="hidden flex-1 flex flex-col relative z-10">
 
-    <!-- TOP ADMIN HEADER -->
-    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 py-3.5">
+    <!-- TOP FROSTED WHITE HEADER -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-emerald-500/15 px-4 sm:px-8 py-3.5 shadow-2xs">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <a href="/index.html" class="flex items-center gap-2.5 group">
-            <img src="/logo.jpeg" alt="C-MAC" class="h-9 w-auto object-contain rounded-lg" />
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="/index.html" class="flex items-center gap-3 group">
+            <div class="p-1 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-500 shadow-sm">
+              <img src="/logo.jpeg" alt="C-MAC" class="h-8 w-8 object-contain rounded-lg bg-white" />
+            </div>
             <div class="flex flex-col">
-              <span class="font-black text-white text-base tracking-tight leading-none group-hover:text-emerald-400 transition-colors">
-                C-MAC <span class="text-emerald-400">ADMIN</span>
+              <span class="font-black text-slate-900 text-base tracking-tight leading-none group-hover:text-emerald-600 transition-colors">
+                C-MAC <span class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">ADMIN</span>
               </span>
-              <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">Management Suite</span>
+              <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 font-mono">Management Portal</span>
             </div>
           </a>
-          <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" id="dbStatusBadge">
-            🟢 Cloud Database Active
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" id="dbStatusBadge">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Cloud Database Synced
           </span>
         </div>
 
         <div class="flex items-center gap-3">
           <button type="button" onclick="openConfigModal()"
-            class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-xl text-xs font-semibold border border-slate-700 transition-all flex items-center gap-1.5 cursor-pointer">
+            class="px-3.5 py-2 light-glass-panel light-glass-panel-hover text-slate-700 hover:text-slate-900 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border border-emerald-500/20 shadow-2xs">
             <span>⚙️</span> Database Config
           </button>
 
-          <a href="/publications.html" target="_blank"
-            class="hidden sm:inline-flex px-3 py-1.5 bg-blue-900/40 hover:bg-blue-800/60 text-blue-300 rounded-xl text-xs font-semibold border border-blue-700/50 transition-all items-center gap-1">
-            <span>🌐</span> View Live Site ↗
+          <a href="/index.html" target="_blank"
+            class="hidden sm:inline-flex px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-700 rounded-xl text-xs font-bold border border-emerald-200 transition-all items-center gap-1.5">
+            <span>🌐</span> Live Site ↗
           </a>
 
-          <div class="h-6 w-px bg-slate-800 hidden sm:block"></div>
+          <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
 
           <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 font-bold text-xs flex items-center justify-center">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-black text-xs flex items-center justify-center shadow-sm">
               DR
             </div>
             <button type="button" onclick="logoutAdmin()"
-              class="text-xs text-rose-400 hover:text-rose-300 font-semibold p-1.5 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer" title="Sign Out">
+              class="text-xs text-rose-600 hover:text-rose-700 font-bold p-2 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer" title="Sign Out">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
             </button>
           </div>
@@ -132,83 +182,83 @@
       <!-- STATS OVERVIEW CARDS -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <!-- Stat 1: Total Publications -->
-        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-5 relative overflow-hidden">
+        <div class="light-glass-panel light-glass-panel-hover rounded-3xl p-5 relative overflow-hidden transition-all duration-300">
           <div class="flex justify-between items-start">
             <div>
-              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Publications</p>
-              <h3 class="text-3xl font-black text-white mt-1" id="statPubCount">0</h3>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Publications</p>
+              <h3 class="text-3xl font-black text-slate-900 mt-1" id="statPubCount">0</h3>
             </div>
-            <span class="p-2 rounded-xl bg-blue-500/10 text-blue-400 text-lg">📚</span>
+            <span class="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 text-lg">📚</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">Indexed in Scopus &amp; IEEE</p>
+          <p class="text-[11px] text-slate-500 mt-2">Indexed in Scopus &amp; IEEE</p>
         </div>
 
         <!-- Stat 2: Active Projects -->
-        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-5 relative overflow-hidden">
+        <div class="light-glass-panel light-glass-panel-hover rounded-3xl p-5 relative overflow-hidden transition-all duration-300">
           <div class="flex justify-between items-start">
             <div>
-              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Research Projects</p>
-              <h3 class="text-3xl font-black text-white mt-1" id="statProjCount">0</h3>
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Research Projects</p>
+              <h3 class="text-3xl font-black text-slate-900 mt-1" id="statProjCount">0</h3>
             </div>
-            <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 text-lg">🔬</span>
+            <span class="p-2.5 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200 text-lg">🔬</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">Medical AI &amp; Agro Telemetry</p>
+          <p class="text-[11px] text-slate-500 mt-2">Medical AI &amp; Agro Telemetry</p>
         </div>
 
         <!-- Stat 3: Mentorship Cohort -->
-        <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-5 relative overflow-hidden">
+        <div class="light-glass-panel light-glass-panel-hover rounded-3xl p-5 relative overflow-hidden transition-all duration-300">
           <div class="flex justify-between items-start">
             <div>
-              <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Mentorship Status</p>
-              <h3 class="text-base font-bold text-emerald-400 mt-1 flex items-center gap-1.5" id="statMentorshipStatus">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Applications Open
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Mentorship Status</p>
+              <h3 class="text-sm font-bold text-emerald-600 mt-1 flex items-center gap-1.5" id="statMentorshipStatus">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Applications Open
               </h3>
             </div>
-            <span class="p-2 rounded-xl bg-yellow-500/10 text-yellow-400 text-lg">📢</span>
+            <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 text-lg">📢</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-2">Cohort 2026</p>
+          <p class="text-[11px] text-slate-500 mt-2">Cohort 2026</p>
         </div>
 
         <!-- Stat 4: Fast Actions -->
-        <div class="bg-gradient-to-br from-emerald-950/60 to-blue-950/60 border border-emerald-800/50 rounded-2xl p-5 flex flex-col justify-between">
-          <p class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Quick Action</p>
+        <div class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-3xl p-5 flex flex-col justify-between shadow-lg shadow-emerald-600/15">
+          <p class="text-[11px] font-bold text-emerald-100 uppercase tracking-wider">Quick Upload</p>
           <button type="button" onclick="openNewPubModal()"
-            class="w-full py-2.5 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-emerald-900 font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <span>➕</span> Upload New Paper
           </button>
         </div>
       </div>
 
-      <!-- MAIN TAB NAVIGATION -->
-      <div class="flex items-center gap-2 border-b border-slate-800 mb-6 overflow-x-auto pb-1">
+      <!-- MAIN GLASS SEGMENTED TAB NAVIGATION -->
+      <div class="flex items-center gap-2 p-1.5 light-glass-panel rounded-2xl mb-8 overflow-x-auto border border-emerald-500/20">
         <button type="button" onclick="switchAdminTab('publications')" id="tabBtnPub"
-          class="px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 border-emerald-400 text-emerald-400 bg-slate-800/50 cursor-pointer">
-          📚 Publications Manager
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm cursor-pointer whitespace-nowrap">
+          📚 Publications
         </button>
         <button type="button" onclick="switchAdminTab('projects')" id="tabBtnProj"
-          class="px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 border-transparent text-slate-400 hover:text-white hover:bg-slate-800/30 cursor-pointer">
-          🔬 Research Projects
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap">
+          🔬 Research Hub Projects
         </button>
+        <button type="button" onclick="switchAdminTab('work')" id="tabBtnWork" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap">🎬 Our Work in Action</button>
         <button type="button" onclick="switchAdminTab('announcements')" id="tabBtnAnnounce"
-          class="px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 border-transparent text-slate-400 hover:text-white hover:bg-slate-800/30 cursor-pointer">
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap">
           📢 Mentorship &amp; Announcements
         </button>
-        <button type="button" onclick="switchAdminTab('work')" id="tabBtnWork" class="px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 border-transparent text-slate-400 hover:text-white hover:bg-slate-800/30 cursor-pointer whitespace-nowrap">🎬 Our Work in Action</button>
       </div>
 
       <!-- TAB 1: PUBLICATIONS MANAGER -->
       <section id="tabPublications" class="space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-800/40 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 light-glass-panel p-4 rounded-3xl border border-emerald-500/20">
           <div class="relative flex-1 w-full sm:w-auto">
-            <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm">🔍</span>
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600 text-sm">🔍</span>
             <input type="text" id="searchPubInput" oninput="filterAdminPublications()" placeholder="Search publications by title, author, or keyword..."
-              class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              class="w-full pl-9 pr-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
 
           <div class="flex items-center gap-3 w-full sm:w-auto">
             <select id="filterPubCategory" onchange="filterAdminPublications()"
-              class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              <option value="all">All Categories</option>
+              class="light-glass-input rounded-2xl px-3.5 py-2.5 text-xs text-slate-800 focus:outline-none">
+              <option value="all">All Domains</option>
               <option value="Medical AI">Medical AI</option>
               <option value="Agro Computing">Agro Computing</option>
               <option value="Data Science">Data Science</option>
@@ -216,26 +266,26 @@
             </select>
 
             <button type="button" onclick="openNewPubModal()"
-              class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5 shrink-0 cursor-pointer">
-              <span>➕</span> Add Publication
+              class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl transition-all shadow-md shadow-emerald-600/15 flex items-center gap-1.5 shrink-0 cursor-pointer">
+              <span>➕</span> Add Paper
             </button>
           </div>
         </div>
 
-        <!-- Publications Table / List Container -->
-        <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl overflow-hidden">
+        <!-- Publications Glass Table -->
+        <div class="light-glass-panel rounded-3xl overflow-hidden shadow-sm border border-emerald-500/20">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-slate-900/80 text-slate-400 uppercase font-bold border-b border-slate-700/80 tracking-wider">
+              <thead class="bg-slate-50/90 text-slate-700 uppercase font-bold border-b border-emerald-500/15 tracking-wider">
                 <tr>
-                  <th class="py-3.5 px-4">Publication Title &amp; Authors</th>
-                  <th class="py-3.5 px-4">Venue &amp; Year</th>
-                  <th class="py-3.5 px-4">Category</th>
-                  <th class="py-3.5 px-4">Links</th>
-                  <th class="py-3.5 px-4 text-right">Actions</th>
+                  <th class="py-4 px-5">Title &amp; Authors</th>
+                  <th class="py-4 px-5">Venue &amp; Year</th>
+                  <th class="py-4 px-5">Domain</th>
+                  <th class="py-4 px-5">Paper Links</th>
+                  <th class="py-4 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="publicationsTableBody" class="divide-y divide-slate-700/50">
+              <tbody id="publicationsTableBody" class="divide-y divide-slate-100">
                 <!-- Populated dynamically via src/admin.js -->
               </tbody>
             </table>
@@ -245,15 +295,15 @@
 
       <!-- TAB 2: RESEARCH PROJECTS -->
       <section id="tabProjects" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-800/40 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 light-glass-panel p-4 rounded-3xl border border-emerald-500/20">
           <div>
-            <h3 class="text-base font-bold text-white">Active Research Initiatives</h3>
-            <p class="text-xs text-slate-400">Manage interactive models and research cards on the Research Hub</p>
+            <h3 class="text-base font-bold text-slate-900">Active Research Hub Initiatives</h3>
+            <p class="text-xs text-slate-500">Manage interactive models and research cards on the Research Hub page</p>
           </div>
 
           <button type="button" onclick="openNewProjModal()"
-            class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <span>➕</span> Create New Project Card
+            class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl transition-all shadow-md shadow-emerald-600/15 flex items-center gap-1.5 shrink-0 cursor-pointer">
+            <span>➕</span> Create New Project
           </button>
         </div>
 
@@ -263,55 +313,17 @@
         </div>
       </section>
 
-      <!-- TAB 3: MENTORSHIP & ANNOUNCEMENTS -->
-      <section id="tabAnnouncements" class="hidden space-y-6">
-        <div class="bg-slate-800/60 border border-slate-700/80 rounded-3xl p-6 sm:p-8 max-w-3xl">
-          <h3 class="text-lg font-bold text-white mb-1">Mentorship Cohort Controls</h3>
-          <p class="text-xs text-slate-400 mb-6">Manage global application banners and cohort settings</p>
-
-          <form id="announcementForm" class="space-y-5">
-            <div class="flex items-center justify-between p-4 bg-slate-900/80 rounded-2xl border border-slate-700/80">
-              <div>
-                <p class="font-bold text-sm text-white">Applications Status</p>
-                <p class="text-xs text-slate-400">Toggle whether the mentorship program is accepting applications</p>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="mentorshipToggle" class="sr-only peer" checked />
-                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-              </label>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Cohort Name</label>
-              <input type="text" id="cohortNameInput" value="Cohort 2026"
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Top Banner Announcement Text</label>
-              <input type="text" id="announcementTextInput" value="Mentorship is now open! Apply for Cohort 2026"
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-            </div>
-
-            <button type="submit"
-              class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all cursor-pointer">
-              Save Announcement Settings
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <!-- TAB 4: WORK IN ACTION (FIELD DEPLOYMENTS) -->
+      <!-- TAB 3: OUR WORK IN ACTION (FIELD DEPLOYMENTS) -->
       <section id="tabWork" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-800/40 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 light-glass-panel p-4 rounded-3xl border border-emerald-500/20">
           <div>
-            <h3 class="text-base font-bold text-white">Our Work in Action (Field Deployments)</h3>
-            <p class="text-xs text-slate-400">Manage interactive field pilot showcases and case studies displayed on the homepage</p>
+            <h3 class="text-base font-bold text-slate-900">Our Work in Action (Field Deployments)</h3>
+            <p class="text-xs text-slate-500">Manage real-world pilot deployments shown on the homepage</p>
           </div>
 
           <button type="button" onclick="openNewWorkModal()"
-            class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl transition-all shadow-md flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <span>➕</span> Add Field Case Study
+            class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl transition-all shadow-md shadow-emerald-600/15 flex items-center gap-1.5 shrink-0 cursor-pointer">
+            <span>➕</span> Add Deployment Card
           </button>
         </div>
 
@@ -320,50 +332,92 @@
           <!-- Populated dynamically via src/admin.js -->
         </div>
       </section>
+  
+</section>
+
+      <!-- TAB 4: MENTORSHIP & ANNOUNCEMENTS -->
+      <section id="tabAnnouncements" class="hidden space-y-6">
+        <div class="light-glass-modal rounded-3xl p-6 sm:p-8 max-w-3xl border border-emerald-500/25 shadow-xl">
+          <h3 class="text-lg font-bold text-slate-900 mb-1">Mentorship Cohort Controls</h3>
+          <p class="text-xs text-slate-500 mb-6">Manage global application banners and cohort settings</p>
+
+          <form id="announcementForm" class="space-y-5">
+            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-200">
+              <div>
+                <p class="font-bold text-sm text-slate-900">Applications Status</p>
+                <p class="text-xs text-slate-500">Toggle whether the mentorship program is accepting applications</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="mentorshipToggle" class="sr-only peer" checked />
+                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+              </label>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Cohort Name</label>
+              <input type="text" id="cohortNameInput" value="Cohort 2026"
+                class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Top Banner Announcement Text</label>
+              <input type="text" id="announcementTextInput" value="Mentorship is now open! Apply for Cohort 2026"
+                class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+            </div>
+
+            <button type="submit"
+              class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-600/15 transition-all cursor-pointer">
+              Save Announcement Settings
+            </button>
+          </form>
+        </div>
+      </section>
 
     </div>
   </div>
 
-  <!-- MODAL: ADD / EDIT PUBLICATION -->
-  <div id="pubModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-      <div class="flex justify-between items-center pb-4 border-b border-slate-800 mb-6">
-        <h3 class="text-lg font-bold text-white" id="pubModalTitle">Upload New Publication</h3>
-        <button type="button" onclick="closePubModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
+  <!-- LIGHT GLASS MODAL: ADD / EDIT PUBLICATION -->
+  <div id="pubModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="pubModalTitle">
+          <span>📚</span> Upload New Publication
+        </h3>
+        <button type="button" onclick="closePubModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
 
       <form id="pubForm" class="space-y-4">
         <input type="hidden" id="pubId" />
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Paper Title *</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Paper Title *</label>
           <input type="text" id="pubTitle" required placeholder="e.g. Deep Learning Architecture for Pediatric Anemia Screening..."
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Authors *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Authors *</label>
             <input type="text" id="pubAuthors" required placeholder="e.g. Justice Williams Asare, Nana Akwasi Asare..."
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Journal / Conference *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Journal / Conference *</label>
             <input type="text" id="pubJournal" required placeholder="e.g. IEEE Transactions on Medical Robotics"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Publication Year *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Publication Year *</label>
             <input type="number" id="pubYear" required value="2026"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Research Domain *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Research Domain *</label>
             <select id="pubCategory" required
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none">
               <option value="Medical AI">Medical AI</option>
               <option value="Agro Computing">Agro Computing</option>
               <option value="Data Science">Data Science</option>
@@ -374,30 +428,30 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">DOI Link (URL)</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">DOI Link (URL)</label>
             <input type="url" id="pubDoi" placeholder="https://doi.org/10.1109/..."
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">PDF Download / Scholar URL</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">PDF Download / Scholar URL</label>
             <input type="url" id="pubPdf" placeholder="https://scholar.google.com/..."
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Keywords / Tags (Comma separated)</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Keywords / Tags (Comma separated)</label>
           <input type="text" id="pubTags" placeholder="Computer Vision, Deep Learning, Anemia, CNN"
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
-        <div class="pt-4 flex justify-end gap-3 border-t border-slate-800">
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closePubModal()"
-            class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs rounded-xl transition-all cursor-pointer">
+            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
             Cancel
           </button>
           <button type="submit"
-            class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all cursor-pointer">
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
             Save Publication
           </button>
         </div>
@@ -405,204 +459,245 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD / EDIT PROJECT -->
-  <div id="projModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-      <div class="flex justify-between items-center pb-4 border-b border-slate-800 mb-6">
-        <h3 class="text-lg font-bold text-white" id="projModalTitle">Create Research Project Card</h3>
-        <button type="button" onclick="closeProjModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
+  <!-- LIGHT GLASS MODAL: ADD / EDIT PROJECT -->
+  <div id="projModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="projModalTitle">
+          <span>🔬</span> Create Research Project Card
+        </h3>
+        <button type="button" onclick="closeProjModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
 
       <form id="projForm" class="space-y-4">
         <input type="hidden" id="projId" />
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Project Title *</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Project Title *</label>
           <input type="text" id="projTitle" required placeholder="e.g. Soil Moisture Telemetry &amp; Crop Yield Predictor"
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Category *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Category *</label>
             <select id="projCategory" required
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none">
               <option value="medical">Medical AI (Blue Badge)</option>
-              <option value="agro">Agro Analytics (Amber Badge)</option>
+              <option value="agro">Agro Analytics (Emerald Badge)</option>
               <option value="systems">Computing Systems (Cyan Badge)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Badge Subtitle *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Badge Subtitle *</label>
             <input type="text" id="projBadge" required placeholder="e.g. Agro Analytics / Precision AI"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Description *</label>
-          <textarea id="projDesc" required rows="3" placeholder="Brief summary of the research methodology and clinical/agricultural outcome..."
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Description *</label>
+          <textarea id="projDesc" required rows="3" placeholder="Brief summary of the research methodology and outcome..."
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Cover Image URL *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image URL *</label>
             <input type="text" id="projImg" required value="/real-precision-agriculture.png"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Technologies (Comma separated)</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Technologies (Comma separated)</label>
             <input type="text" id="projTech" placeholder="Python, PyTorch, OpenCV, MobileNet"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
-        <div class="pt-4 flex justify-end gap-3 border-t border-slate-800">
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closeProjModal()"
-            class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs rounded-xl transition-all cursor-pointer">
+            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
             Cancel
           </button>
           <button type="submit"
-            class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all cursor-pointer">
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
             Save Project Card
           </button>
         </div>
       </form>
-    
-  <!-- MODAL: ADD / EDIT WORK IN ACTION -->
-  <div id="workModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-      <div class="flex justify-between items-center pb-4 border-b border-slate-800 mb-6">
-        <h3 class="text-lg font-bold text-white" id="workModalTitle">Add Work in Action Case Study</h3>
-        <button type="button" onclick="closeWorkModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
-      </div>
-
-      <form id="workForm" class="space-y-4">
-        <input type="hidden" id="workId" />
-
-        <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Case Study Title *</label>
-          <input type="text" id="workTitle" required placeholder="e.g. Smart Crop Health Monitoring"
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Category *</label>
-            <select id="workCategory" required
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-              <option value="Agro Computing">Agro Computing</option>
-              <option value="Medical AI">Medical AI</option>
-              <option value="Data Systems">Data Systems</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Status Badge *</label>
-            <input type="text" id="workBadge" required placeholder="Active Pilot Farm / Trial"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">ID Code *</label>
-            <input type="text" id="workItemId" required placeholder="ID: C-MAC-AGRO-042"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
-          </div>
-        </div>
+    </div>
+  </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Location *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Location *</label>
             <input type="text" id="workLocation" required placeholder="📍 Eastern Region, Ghana"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Cover Image URL *</label>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image URL *</label>
             <input type="text" id="workImage" required placeholder="/client-Agrotech.jpeg"
-              class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Description *</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Description *</label>
           <textarea id="workDesc" required rows="3" placeholder="Brief field summary of technology deployment and clinical/agricultural outcome..."
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
         </div>
 
         <!-- 3 Performance Metrics -->
-        <div class="p-4 bg-slate-950/60 rounded-2xl border border-slate-800 space-y-3">
-          <p class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Field Performance Metrics</p>
+        <div class="p-4 bg-slate-50/90 rounded-2xl border border-slate-200 space-y-3">
+          <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Field Performance Metrics</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Metric 1 (Label &amp; Value)</label>
-              <input type="text" id="workM1Label" placeholder="Yield Gain" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-white mb-1.5" />
-              <input type="text" id="workM1Val" placeholder="+28%" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-emerald-400 font-bold" />
+              <label class="block text-[10px] text-slate-500 font-bold uppercase mb-1">Metric 1 (Label &amp; Value)</label>
+              <input type="text" id="workM1Label" placeholder="Yield Gain" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 mb-1.5" />
+              <input type="text" id="workM1Val" placeholder="+28%" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-emerald-700 font-bold" />
             </div>
             <div>
-              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Metric 2 (Label &amp; Value)</label>
-              <input type="text" id="workM2Label" placeholder="Scan Time" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-white mb-1.5" />
-              <input type="text" id="workM2Val" placeholder="< 30s" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-white font-bold" />
+              <label class="block text-[10px] text-slate-500 font-bold uppercase mb-1">Metric 2 (Label &amp; Value)</label>
+              <input type="text" id="workM2Label" placeholder="Scan Time" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 mb-1.5" />
+              <input type="text" id="workM2Val" placeholder="< 30s" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 font-bold" />
             </div>
             <div>
-              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Metric 3 (Label &amp; Value)</label>
-              <input type="text" id="workM3Label" placeholder="Disease Risk" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-white mb-1.5" />
-              <input type="text" id="workM3Val" placeholder="Low (9%)" class="w-full px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs text-blue-400 font-bold" />
+              <label class="block text-[10px] text-slate-500 font-bold uppercase mb-1">Metric 3 (Label &amp; Value)</label>
+              <input type="text" id="workM3Label" placeholder="Disease Risk" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-slate-900 mb-1.5" />
+              <input type="text" id="workM3Val" placeholder="Low (9%)" class="w-full px-3 py-1.5 light-glass-input rounded-xl text-xs text-teal-700 font-bold" />
             </div>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Testimonial Quote</label>
-          <input type="text" id="workQuote" placeholder="Direct quote from pilot farmer or clinic clinician..."
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Testimonial Quote</label>
+          <input type="text" id="workQuote" placeholder="Direct quote from pilot farmer or clinician..."
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
         </div>
 
-        <div class="pt-4 flex justify-end gap-3 border-t border-slate-800">
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
           <button type="button" onclick="closeWorkModal()"
-            class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs rounded-xl transition-all cursor-pointer">
+            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
             Cancel
           </button>
           <button type="submit"
-            class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition-all cursor-pointer">
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
             Save Case Study
           </button>
         </div>
       </form>
     </div>
   </div>
-  
-</div>
-  </div>
 
-  <!-- MODAL: SUPABASE DATABASE CONFIGURATION -->
-  <div id="configModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl">
-      <div class="flex justify-between items-center pb-4 border-b border-slate-800 mb-4">
-        <h3 class="text-base font-bold text-white">⚙️ Cloud Database Configuration</h3>
-        <button type="button" onclick="closeConfigModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
+  
+  <!-- LIGHT GLASS MODAL: ADD / EDIT WORK IN ACTION (CLEAN - NO METRICS / CASE IDS) -->
+  <div id="workModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="workModalTitle">
+          <span>🎬</span> Add Work in Action Deployment
+        </h3>
+        <button type="button" onclick="closeWorkModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
 
-      <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-        Connect your free Supabase project to enable multi-device sync and cloud backup. Run <code class="text-emerald-400 font-mono">supabase_schema.sql</code> in your Supabase SQL editor once.
+      <form id="workForm" class="space-y-4">
+        <input type="hidden" id="workId" />
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Deployment Title *</label>
+          <input type="text" id="workTitle" required placeholder="e.g. Smart Crop Health Monitoring"
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Domain Category *</label>
+            <select id="workCategory" required
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none">
+              <option value="Agro Computing">Agro Computing</option>
+              <option value="Medical AI">Medical AI</option>
+              <option value="Data Systems">Data Systems</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Status Badge *</label>
+            <input type="text" id="workBadge" required placeholder="e.g. Active Pilot Farm / Clinical Trial"
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Location *</label>
+            <input type="text" id="workLocation" required placeholder="📍 Eastern Region, Ghana"
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Cover Image URL *</label>
+            <input type="text" id="workImage" required placeholder="/client-Agrotech.jpeg"
+              class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Description *</label>
+          <textarea id="workDesc" required rows="3" placeholder="Summary of the technology deployed and community outcome..."
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Testimonial Quote</label>
+          <input type="text" id="workQuote" placeholder="Quote from pilot farmer or clinician..."
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
+          <button type="button" onclick="closeWorkModal()"
+            class="px-4 py-2.5 light-glass-panel text-slate-600 font-semibold text-xs rounded-2xl transition-all cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
+            Save Deployment Card
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+
+  <!-- LIGHT GLASS MODAL: DATABASE CONFIGURATION -->
+  <div id="configModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="light-glass-modal rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-4">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span>⚙️</span> Cloud Database Configuration
+        </h3>
+        <button type="button" onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+        Connect your Supabase project to synchronize across devices. Run <code class="text-emerald-700 font-mono font-bold">supabase_schema.sql</code> in your Supabase SQL editor once.
       </p>
 
       <form id="configForm" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Supabase Project URL</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Supabase Project URL</label>
           <input type="url" id="cfgUrl" placeholder="https://your-project.supabase.co"
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white font-mono placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 font-mono placeholder-slate-400 focus:outline-none" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Supabase Anon Public Key</label>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Supabase Anon Public Key</label>
           <input type="text" id="cfgKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-            class="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white font-mono placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 font-mono placeholder-slate-400 focus:outline-none" />
         </div>
 
-        <div class="pt-3 flex justify-between items-center border-t border-slate-800">
-          <button type="button" onclick="resetConfigToDemo()" class="text-xs text-rose-400 hover:underline">Reset to Local Demo</button>
+        <div class="pt-4 flex justify-between items-center border-t border-slate-200">
+          <button type="button" onclick="resetConfigToDemo()" class="text-xs text-rose-600 hover:underline font-semibold">Reset to Local</button>
           <div class="flex gap-2">
-            <button type="button" onclick="closeConfigModal()" class="px-4 py-2 bg-slate-800 text-xs text-slate-300 rounded-xl">Cancel</button>
-            <button type="submit" class="px-5 py-2 bg-emerald-500 text-slate-950 font-bold text-xs rounded-xl shadow-md">Save &amp; Connect</button>
+            <button type="button" onclick="closeConfigModal()" class="px-4 py-2 light-glass-panel text-xs text-slate-600 rounded-2xl font-bold">Cancel</button>
+            <button type="submit" class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md">Save &amp; Connect</button>
           </div>
         </div>
       </form>

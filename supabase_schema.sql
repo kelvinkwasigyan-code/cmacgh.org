@@ -39,22 +39,17 @@ CREATE TABLE IF NOT EXISTS public.research_projects (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- 3. OUR WORK IN ACTION (FIELD DEPLOYMENTS & CASE STUDIES)
+
+
+-- 3. OUR WORK IN ACTION (FIELD DEPLOYMENTS - CLEAN)
 CREATE TABLE IF NOT EXISTS public.work_in_action (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     title TEXT NOT NULL,
     category TEXT NOT NULL DEFAULT 'Agro Computing',
     badge TEXT NOT NULL DEFAULT 'Active Pilot Farm',
-    item_id TEXT NOT NULL DEFAULT 'ID: C-MAC-AGRO-042',
     location TEXT NOT NULL DEFAULT '📍 Eastern Region, Ghana',
     description TEXT NOT NULL,
     image_url TEXT NOT NULL DEFAULT '/client-Agrotech.jpeg',
-    metric_1_label TEXT DEFAULT 'Yield Gain',
-    metric_1_val TEXT DEFAULT '+28%',
-    metric_2_label TEXT DEFAULT 'Scan Time',
-    metric_2_val TEXT DEFAULT '< 30s',
-    metric_3_label TEXT DEFAULT 'Disease Risk',
-    metric_3_val TEXT DEFAULT 'Low (9%)',
     testimonial_quote TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
@@ -78,27 +73,25 @@ CREATE TABLE IF NOT EXISTS public.announcements (
 ALTER TABLE public.publications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.work_in_action ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public Read WorkInAction" ON public.work_in_action FOR SELECT USING (true);
+CREATE POLICY "Public All WorkInAction" ON public.work_in_action FOR ALL USING (true) WITH CHECK (true);
 ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
 
 -- Drop existing policies if re-running
 DROP POLICY IF EXISTS "Public Read Publications" ON public.publications;
 DROP POLICY IF EXISTS "Public Read Projects" ON public.research_projects;
-DROP POLICY IF EXISTS "Public Read WorkInAction" ON public.work_in_action;
 DROP POLICY IF EXISTS "Public Read Announcements" ON public.announcements;
 DROP POLICY IF EXISTS "Public All Publications" ON public.publications;
 DROP POLICY IF EXISTS "Public All Projects" ON public.research_projects;
-DROP POLICY IF EXISTS "Public All WorkInAction" ON public.work_in_action;
 DROP POLICY IF EXISTS "Public All Announcements" ON public.announcements;
 
 -- Allow Public Read & Full Access
 CREATE POLICY "Public Read Publications" ON public.publications FOR SELECT USING (true);
 CREATE POLICY "Public Read Projects" ON public.research_projects FOR SELECT USING (true);
-CREATE POLICY "Public Read WorkInAction" ON public.work_in_action FOR SELECT USING (true);
 CREATE POLICY "Public Read Announcements" ON public.announcements FOR SELECT USING (true);
 
 CREATE POLICY "Public All Publications" ON public.publications FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Public All Projects" ON public.research_projects FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Public All WorkInAction" ON public.work_in_action FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Public All Announcements" ON public.announcements FOR ALL USING (true) WITH CHECK (true);
 
 -- ==============================================================================
@@ -124,35 +117,6 @@ INSERT INTO public.publications (title, authors, journal, year, category, doi_ur
     'https://doi.org/10.1016/j.ajac.2024.11.02',
     'https://scholar.google.com/citations?user=o8sZU4cAAAAJ&hl=en',
     ARRAY['Precision Agriculture', 'Soil Telemetry', 'Random Forest', 'Crop Protection']
-)
-ON CONFLICT DO NOTHING;
-
-INSERT INTO public.work_in_action (title, category, badge, item_id, location, description, image_url, metric_1_label, metric_1_val, metric_2_label, metric_2_val, metric_3_label, metric_3_val, testimonial_quote) VALUES
-(
-    'Smart Crop Health Monitoring',
-    'Agro Computing',
-    'Active Pilot Farm',
-    'ID: C-MAC-AGRO-042',
-    '📍 Eastern Region, Ghana',
-    'Utilizing C-MAC mobile inference nodes to perform early leaf pathology screening and soil moisture analysis directly in the field.',
-    '/client-Agrotech.jpeg',
-    'Yield Gain', '+28%',
-    'Scan Time', '< 30s',
-    'Disease Risk', 'Low (9%)',
-    'Having real-time AI diagnostics on my phone right here on the farm helps us detect early fungal infestation before it spreads.'
-),
-(
-    'Pediatric Anemia Screening AI',
-    'Medical AI',
-    'Active Clinical Trial',
-    'ID: C-MAC-MED-089',
-    '📍 Greater Accra, Ghana',
-    'Non-invasive smartphone eye-conjunctiva imaging model detecting pediatric hemoglobin deficiency in rural clinic outposts.',
-    '/medical-computing.jpeg',
-    'Diagnostic Acc.', '94.2%',
-    'Latency', '1.2s',
-    'False Pos.', '3.1%',
-    'The point-of-care screening model gives our community nurses instant objective insights without needle pricks.'
 )
 ON CONFLICT DO NOTHING;
 
