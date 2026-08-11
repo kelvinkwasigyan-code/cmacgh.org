@@ -1068,10 +1068,15 @@ document.addEventListener('click', (e) => {
    ========================================================================== */
 function initDynamicResearchHydration() {
   try {
+    // Only run on publications or research-hub pages, never on leadership or team pages
+    if (window.location.pathname.includes('leadership') || window.location.pathname.includes('team')) {
+      return;
+    }
+
     const rawPubs = localStorage.getItem('cmac_publications');
     if (rawPubs) {
       const pubs = JSON.parse(rawPubs);
-      const pubContainer = document.querySelector('.publications-list-container, #publications .space-y-6, main .space-y-6');
+      const pubContainer = document.querySelector('#publicationsList, .publications-list-container, #publicationsListContainer');
 
       // If on publications or research-hub page and custom publications exist
       if (pubContainer && Array.isArray(pubs) && pubs.length > 3) {
