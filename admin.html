@@ -189,17 +189,25 @@
 
           <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
 
-          <div class="flex items-center gap-3">
-            <div
-              class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-black text-xs flex items-center justify-center shadow-sm shrink-0"
-              id="adminAvatarInitials">
-              DR
-            </div>
-            <div class="hidden md:flex flex-col text-left">
-              <span class="text-xs font-bold text-slate-800 leading-tight" id="adminDisplayName">Director</span>
-              <span class="text-[10px] text-slate-400 font-mono leading-none"
-                id="adminDisplayEmail">director@cmacgh.org</span>
-            </div>
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button type="button" onclick="openProfileSettingsModal()"
+              class="flex items-center gap-2.5 p-1.5 sm:px-3 sm:py-1.5 rounded-2xl bg-white/80 hover:bg-white border border-emerald-500/20 hover:border-emerald-500/40 shadow-xs transition-all cursor-pointer group text-left"
+              title="Director Profile & Security Settings">
+              <div
+                class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-black text-xs flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform"
+                id="adminAvatarInitials">
+                DR
+              </div>
+              <div class="hidden md:flex flex-col">
+                <span class="text-xs font-bold text-slate-800 leading-tight group-hover:text-emerald-700 transition-colors" id="adminDisplayName">Director</span>
+                <span class="text-[10px] text-slate-400 font-mono leading-none" id="adminDisplayEmail">director@cmacgh.org</span>
+              </div>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 transition-colors hidden sm:block ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+
             <button type="button" onclick="logoutAdmin()"
               class="text-xs text-rose-600 hover:text-rose-700 font-bold p-2 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
               title="Sign Out">
@@ -324,6 +332,14 @@
               d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
           </svg>
           <span>Mentorship &amp; Announcements</span>
+        </button>
+        <button type="button" onclick="switchAdminTab('profile')" id="tabBtnProfile"
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>Account &amp; Security</span>
         </button>
       </div>
 
@@ -475,6 +491,162 @@
               <span>Save Announcement Settings</span>
             </button>
           </form>
+        </div>
+      </section>
+
+      <!-- TAB 5: ACCOUNT & SECURITY SETTINGS -->
+      <section id="tabProfile" class="hidden space-y-6">
+        <!-- Director Identity Overview Card -->
+        <div class="light-glass-modal rounded-3xl p-6 sm:p-8 border border-emerald-500/25 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-center gap-4 sm:gap-5">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-cyan-600 text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-emerald-600/20 shrink-0 border-2 border-white"
+              id="profileCardInitials">
+              DR
+            </div>
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-tight" id="profileCardName">Director</h3>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded-full border border-emerald-300">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Verified Director &amp; Administrator
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 font-mono mt-1" id="profileCardEmail">director@cmacgh.org</p>
+              <p class="text-[11px] text-slate-400 mt-1">C-MAC Centre for Medical &amp; Agro Computing • Executive Portal</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="logoutAdmin()"
+            class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-xl border border-rose-200 transition-colors cursor-pointer flex items-center gap-2 self-start md:self-auto">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+
+        <!-- Global Status Messages -->
+        <div id="tabProfileAlertSuccess" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-2 shadow-xs">
+          <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span id="tabProfileSuccessText">Settings updated successfully!</span>
+        </div>
+        <div id="tabProfileAlertError" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-bold flex items-center gap-2 shadow-xs">
+          <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          <span id="tabProfileErrorText">Failed to update settings.</span>
+        </div>
+
+        <!-- Grid of 3 Settings Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Panel 1: Profile Information -->
+          <div class="light-glass-modal rounded-3xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
+                <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Director Profile</h4>
+                  <p class="text-[10px] text-slate-500">Update your public display name</p>
+                </div>
+              </div>
+
+              <form id="tabProfileNameForm" class="space-y-4">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name *</label>
+                  <input type="text" id="tabProfileFullName" required placeholder="e.g. Justice Williams Asare"
+                    class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Role Permission</label>
+                  <input type="text" value="Executive Director (SuperAdmin)" readonly disabled
+                    class="w-full px-4 py-2.5 bg-slate-100 rounded-2xl text-xs text-slate-500 cursor-not-allowed border border-slate-200 font-mono" />
+                </div>
+                <button type="submit"
+                  class="w-full py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Save Full Name</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Panel 2: Update Email Address -->
+          <div class="light-glass-modal rounded-3xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
+                <div class="p-2 rounded-xl bg-teal-100 text-teal-700">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Change Account Email</h4>
+                  <p class="text-[10px] text-slate-500">Update your login email address</p>
+                </div>
+              </div>
+
+              <form id="tabProfileEmailForm" class="space-y-4">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Email Address *</label>
+                  <input type="email" id="tabProfileNewEmail" required placeholder="director@cmacgh.org"
+                    class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                </div>
+                <div class="p-3 bg-teal-50/60 rounded-xl border border-teal-200/60 text-[10px] text-teal-800 leading-relaxed font-medium">
+                  💡 Note: Supabase Auth will update your active credentials and send a verification note.
+                </div>
+                <button type="submit"
+                  class="w-full py-2.5 px-4 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-extrabold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span>Update Email Address</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Panel 3: Change Password -->
+          <div class="light-glass-modal rounded-3xl p-6 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 pb-3 mb-4 border-b border-slate-200">
+                <div class="p-2 rounded-xl bg-blue-100 text-blue-700">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900">Change Password</h4>
+                  <p class="text-[10px] text-slate-500">Secure your director account</p>
+                </div>
+              </div>
+
+              <form id="tabProfilePasswordForm" class="space-y-3.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Password *</label>
+                  <div class="relative">
+                    <input type="password" id="tabProfileNewPass" required minlength="6" placeholder="Min. 6 characters"
+                      class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                    <button type="button" onclick="togglePasswordVisibility('tabProfileNewPass', this)"
+                      class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Confirm New Password *</label>
+                  <div class="relative">
+                    <input type="password" id="tabProfileConfirmPass" required minlength="6" placeholder="Repeat new password"
+                      class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+                    <button type="button" onclick="togglePasswordVisibility('tabProfileConfirmPass', this)"
+                      class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-2.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5 mt-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  <span>Update Password</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -786,6 +958,129 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
             <span>Save Deployment Card</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHT GLASS MODAL: DIRECTOR PROFILE & SECURITY SETTINGS -->
+  <div id="profileModal"
+    class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="light-glass-modal rounded-3xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-black text-sm flex items-center justify-center shadow-sm"
+            id="modalAvatarInitials">
+            DR
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Director Profile &amp; Security</h3>
+            <p class="text-[11px] text-slate-500 font-mono" id="modalDisplayEmail">director@cmacgh.org</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeProfileSettingsModal()"
+          class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors">✕</button>
+      </div>
+
+      <!-- Quick Segmented View inside Modal -->
+      <div class="flex gap-2 p-1 bg-slate-100 rounded-2xl mb-6">
+        <button type="button" onclick="setProfileModalTab('name')" id="pModalTabBtnName"
+          class="flex-1 py-2 rounded-xl text-xs font-bold bg-white text-emerald-800 shadow-xs transition-all cursor-pointer">
+          Profile Info
+        </button>
+        <button type="button" onclick="setProfileModalTab('email')" id="pModalTabBtnEmail"
+          class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition-all cursor-pointer">
+          Change Email
+        </button>
+        <button type="button" onclick="setProfileModalTab('pass')" id="pModalTabBtnPass"
+          class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition-all cursor-pointer">
+          Password
+        </button>
+      </div>
+
+      <!-- Modal Status Alerts -->
+      <div id="modalProfileAlertSuccess" class="hidden mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span id="modalProfileSuccessText">Updated successfully!</span>
+      </div>
+      <div id="modalProfileAlertError" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-bold flex items-center gap-2">
+        <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <span id="modalProfileErrorText">Failed to update settings.</span>
+      </div>
+
+      <!-- Tab 1: Profile Name Form -->
+      <form id="modalProfileNameForm" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Director Full Name *</label>
+          <input type="text" id="modalProfileFullName" required placeholder="e.g. Justice Williams Asare"
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+        </div>
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
+          <button type="button" onclick="closeProfileSettingsModal()"
+            class="px-4 py-2 light-glass-panel text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
+          <button type="submit"
+            class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Save Profile Name</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Tab 2: Change Email Form -->
+      <form id="modalProfileEmailForm" class="space-y-4 hidden">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Email Address *</label>
+          <input type="email" id="modalProfileNewEmail" required placeholder="newemail@cmacgh.org"
+            class="w-full px-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+        </div>
+        <div class="p-3 bg-teal-50/70 rounded-xl border border-teal-200 text-[11px] text-teal-800 leading-relaxed font-medium">
+          💡 Updating your email requires confirming via Supabase Auth.
+        </div>
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
+          <button type="button" onclick="closeProfileSettingsModal()"
+            class="px-4 py-2 light-glass-panel text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
+          <button type="submit"
+            class="px-5 py-2 bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Update Email</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Tab 3: Change Password Form -->
+      <form id="modalProfilePasswordForm" class="space-y-3.5 hidden">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">New Password *</label>
+          <div class="relative">
+            <input type="password" id="modalProfileNewPass" required minlength="6" placeholder="Min. 6 characters"
+              class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+            <button type="button" onclick="togglePasswordVisibility('modalProfileNewPass', this)"
+              class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">Confirm New Password *</label>
+          <div class="relative">
+            <input type="password" id="modalProfileConfirmPass" required minlength="6" placeholder="Repeat new password"
+              class="w-full px-4 py-2.5 pr-10 light-glass-input rounded-2xl text-xs text-slate-900 focus:outline-none" />
+            <button type="button" onclick="togglePasswordVisibility('modalProfileConfirmPass', this)"
+              class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3 border-t border-slate-200">
+          <button type="button" onclick="closeProfileSettingsModal()"
+            class="px-4 py-2 light-glass-panel text-slate-600 font-semibold text-xs rounded-xl cursor-pointer">Close</button>
+          <button type="submit"
+            class="px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Update Password</span>
           </button>
         </div>
       </form>

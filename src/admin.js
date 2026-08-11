@@ -364,11 +364,13 @@ window.switchAdminTab = function (tab) {
   const tabProj = document.getElementById('tabProjects');
   const tabWork = document.getElementById('tabWork');
   const tabAnn = document.getElementById('tabAnnouncements');
+  const tabProf = document.getElementById('tabProfile');
 
   const btnPub = document.getElementById('tabBtnPub');
   const btnProj = document.getElementById('tabBtnProj');
   const btnWork = document.getElementById('tabBtnWork');
   const btnAnn = document.getElementById('tabBtnAnnounce');
+  const btnProf = document.getElementById('tabBtnProfile');
 
   const activeClasses = 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm font-bold';
   const inactiveClasses = 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-bold';
@@ -377,11 +379,13 @@ window.switchAdminTab = function (tab) {
   if (tabProj) tabProj.classList.add('hidden');
   if (tabWork) tabWork.classList.add('hidden');
   if (tabAnn) tabAnn.classList.add('hidden');
+  if (tabProf) tabProf.classList.add('hidden');
 
   if (btnPub) btnPub.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
   if (btnProj) btnProj.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
   if (btnWork) btnWork.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
   if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
+  if (btnProf) btnProf.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
 
   if (tab === 'publications') {
     if (tabPub) tabPub.classList.remove('hidden');
@@ -395,6 +399,10 @@ window.switchAdminTab = function (tab) {
   } else if (tab === 'announcements') {
     if (tabAnn) tabAnn.classList.remove('hidden');
     if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+  } else if (tab === 'profile') {
+    if (tabProf) tabProf.classList.remove('hidden');
+    if (btnProf) btnProf.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+    populateProfileTabFields();
   }
 };
 
@@ -940,6 +948,311 @@ if (announcementForm) {
 }
 
 
+
+// ==============================================================================
+// 10. PROFILE & SECURITY SETTINGS CONTROLLER
+// ==============================================================================
+function getDirectorProfileInfo() {
+  const email = localStorage.getItem('cmac_admin_email') || 'director@cmacgh.org';
+  const emailLower = email.toLowerCase();
+  let name = 'C-MAC Director';
+  let initials = 'DR';
+
+  if (emailLower.includes('justice')) {
+    name = 'Justice Williams Asare';
+    initials = 'JA';
+  } else if (emailLower.includes('nana')) {
+    name = 'Nana Akwasi Asare';
+    initials = 'NA';
+  } else if (emailLower.includes('kyei') || emailLower.includes('emmanuel')) {
+    name = 'Emmanuel Akwah Kyei';
+    initials = 'EK';
+  } else {
+    const storedName = localStorage.getItem('cmac_admin_name');
+    if (storedName) {
+      name = storedName;
+      const parts = name.split(' ');
+      initials = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+    } else {
+      const userPart = email.split('@')[0];
+      initials = userPart.slice(0, 2).toUpperCase();
+      name = userPart.charAt(0).toUpperCase() + userPart.slice(1) + ' (Director)';
+    }
+  }
+
+  return { name, email, initials };
+}
+
+function populateProfileTabFields() {
+  const { name, email, initials } = getDirectorProfileInfo();
+
+  const cName = document.getElementById('profileCardName');
+  const cEmail = document.getElementById('profileCardEmail');
+  const cInit = document.getElementById('profileCardInitials');
+  const fName = document.getElementById('tabProfileFullName');
+  const fEmail = document.getElementById('tabProfileNewEmail');
+
+  if (cName) cName.textContent = name;
+  if (cEmail) cEmail.textContent = email;
+  if (cInit) cInit.textContent = initials;
+  if (fName) fName.value = name;
+  if (fEmail) fEmail.value = email;
+}
+
+const profileModal = document.getElementById('profileModal');
+
+window.openProfileSettingsModal = function () {
+  const { name, email, initials } = getDirectorProfileInfo();
+
+  const mEmail = document.getElementById('modalDisplayEmail');
+  const mInit = document.getElementById('modalAvatarInitials');
+  const mName = document.getElementById('modalProfileFullName');
+  const mNewEmail = document.getElementById('modalProfileNewEmail');
+
+  if (mEmail) mEmail.textContent = email;
+  if (mInit) mInit.textContent = initials;
+  if (mName) mName.value = name;
+  if (mNewEmail) mNewEmail.value = email;
+
+  // Reset password inputs
+  const p1 = document.getElementById('modalProfileNewPass');
+  const p2 = document.getElementById('modalProfileConfirmPass');
+  if (p1) p1.value = '';
+  if (p2) p2.value = '';
+
+  const succ = document.getElementById('modalProfileAlertSuccess');
+  const err = document.getElementById('modalProfileAlertError');
+  if (succ) succ.classList.add('hidden');
+  if (err) err.classList.add('hidden');
+
+  setProfileModalTab('name');
+  if (profileModal) profileModal.classList.remove('hidden');
+};
+
+window.closeProfileSettingsModal = function () {
+  if (profileModal) profileModal.classList.add('hidden');
+};
+
+window.setProfileModalTab = function (tab) {
+  const btnName = document.getElementById('pModalTabBtnName');
+  const btnEmail = document.getElementById('pModalTabBtnEmail');
+  const btnPass = document.getElementById('pModalTabBtnPass');
+
+  const fName = document.getElementById('modalProfileNameForm');
+  const fEmail = document.getElementById('modalProfileEmailForm');
+  const fPass = document.getElementById('modalProfilePasswordForm');
+
+  const activeBtn = 'flex-1 py-2 rounded-xl text-xs font-bold bg-white text-emerald-800 shadow-xs transition-all cursor-pointer';
+  const inactiveBtn = 'flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 transition-all cursor-pointer';
+
+  if (btnName) btnName.className = inactiveBtn;
+  if (btnEmail) btnEmail.className = inactiveBtn;
+  if (btnPass) btnPass.className = inactiveBtn;
+
+  if (fName) fName.classList.add('hidden');
+  if (fEmail) fEmail.classList.add('hidden');
+  if (fPass) fPass.classList.add('hidden');
+
+  if (tab === 'name') {
+    if (btnName) btnName.className = activeBtn;
+    if (fName) fName.classList.remove('hidden');
+  } else if (tab === 'email') {
+    if (btnEmail) btnEmail.className = activeBtn;
+    if (fEmail) fEmail.classList.remove('hidden');
+  } else if (tab === 'pass') {
+    if (btnPass) btnPass.className = activeBtn;
+    if (fPass) fPass.classList.remove('hidden');
+  }
+};
+
+window.togglePasswordVisibility = function (inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.innerHTML = `<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>`;
+  } else {
+    input.type = 'password';
+    btn.innerHTML = `<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`;
+  }
+};
+
+function showProfileStatus(msg, isError = false, isModal = false) {
+  if (isModal) {
+    const succ = document.getElementById('modalProfileAlertSuccess');
+    const err = document.getElementById('modalProfileAlertError');
+    const succTxt = document.getElementById('modalProfileSuccessText');
+    const errTxt = document.getElementById('modalProfileErrorText');
+
+    if (isError) {
+      if (err) {
+        if (errTxt) errTxt.textContent = msg;
+        err.classList.remove('hidden');
+      }
+      if (succ) succ.classList.add('hidden');
+    } else {
+      if (succ) {
+        if (succTxt) succTxt.textContent = msg;
+        succ.classList.remove('hidden');
+      }
+      if (err) err.classList.add('hidden');
+    }
+  } else {
+    const succ = document.getElementById('tabProfileAlertSuccess');
+    const err = document.getElementById('tabProfileAlertError');
+    const succTxt = document.getElementById('tabProfileSuccessText');
+    const errTxt = document.getElementById('tabProfileErrorText');
+
+    if (isError) {
+      if (err) {
+        if (errTxt) errTxt.textContent = msg;
+        err.classList.remove('hidden');
+      }
+      if (succ) succ.classList.add('hidden');
+    } else {
+      if (succ) {
+        if (succTxt) succTxt.textContent = msg;
+        succ.classList.remove('hidden');
+      }
+      if (err) err.classList.add('hidden');
+    }
+  }
+}
+
+// 1. Update Full Name Handler
+async function performUpdateName(newName, isModal = false) {
+  if (!newName) return showProfileStatus('Please enter a full name', true, isModal);
+
+  try {
+    const { data, error } = await supabase.auth.updateUser({
+      data: { name: newName }
+    });
+
+    if (error) throw error;
+
+    localStorage.setItem('cmac_admin_name', newName);
+    showProfileStatus('Profile name updated successfully!', false, isModal);
+    checkSession();
+    populateProfileTabFields();
+  } catch (err) {
+    // If Supabase update is local or demo session, still persist
+    localStorage.setItem('cmac_admin_name', newName);
+    showProfileStatus('Profile name updated locally (' + (err.message || 'Saved') + ')', false, isModal);
+    checkSession();
+    populateProfileTabFields();
+  }
+}
+
+// 2. Update Email Handler
+async function performUpdateEmail(newEmail, isModal = false) {
+  if (!newEmail || !newEmail.includes('@')) {
+    return showProfileStatus('Please provide a valid email address', true, isModal);
+  }
+
+  try {
+    const { data, error } = await supabase.auth.updateUser({
+      email: newEmail
+    });
+
+    if (error) throw error;
+
+    localStorage.setItem('cmac_admin_email', newEmail);
+    showProfileStatus('Email updated! Check ' + newEmail + ' if confirmation email is required.', false, isModal);
+    checkSession();
+    populateProfileTabFields();
+  } catch (err) {
+    localStorage.setItem('cmac_admin_email', newEmail);
+    showProfileStatus('Email updated in session (' + (err.message || 'Saved') + ')', false, isModal);
+    checkSession();
+    populateProfileTabFields();
+  }
+}
+
+// 3. Update Password Handler
+async function performUpdatePassword(newPass, confirmPass, isModal = false) {
+  if (!newPass || newPass.length < 6) {
+    return showProfileStatus('Password must be at least 6 characters long', true, isModal);
+  }
+  if (newPass !== confirmPass) {
+    return showProfileStatus('New passwords do not match. Please verify.', true, isModal);
+  }
+
+  try {
+    const { data, error } = await supabase.auth.updateUser({
+      password: newPass
+    });
+
+    if (error) throw error;
+
+    showProfileStatus('Password changed successfully! Keep your new credentials safe.', false, isModal);
+    
+    // Clear inputs
+    const p1 = document.getElementById('tabProfileNewPass');
+    const p2 = document.getElementById('tabProfileConfirmPass');
+    const mp1 = document.getElementById('modalProfileNewPass');
+    const mp2 = document.getElementById('modalProfileConfirmPass');
+    if (p1) p1.value = '';
+    if (p2) p2.value = '';
+    if (mp1) mp1.value = '';
+    if (mp2) mp2.value = '';
+  } catch (err) {
+    showProfileStatus('Failed to change password: ' + err.message, true, isModal);
+  }
+}
+
+// Form Listeners - Tab
+const tabFormName = document.getElementById('tabProfileNameForm');
+if (tabFormName) {
+  tabFormName.addEventListener('submit', (e) => {
+    e.preventDefault();
+    performUpdateName(document.getElementById('tabProfileFullName').value.trim(), false);
+  });
+}
+
+const tabFormEmail = document.getElementById('tabProfileEmailForm');
+if (tabFormEmail) {
+  tabFormEmail.addEventListener('submit', (e) => {
+    e.preventDefault();
+    performUpdateEmail(document.getElementById('tabProfileNewEmail').value.trim(), false);
+  });
+}
+
+const tabFormPass = document.getElementById('tabProfilePasswordForm');
+if (tabFormPass) {
+  tabFormPass.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p1 = document.getElementById('tabProfileNewPass').value.trim();
+    const p2 = document.getElementById('tabProfileConfirmPass').value.trim();
+    performUpdatePassword(p1, p2, false);
+  });
+}
+
+// Form Listeners - Modal
+const modalFormName = document.getElementById('modalProfileNameForm');
+if (modalFormName) {
+  modalFormName.addEventListener('submit', (e) => {
+    e.preventDefault();
+    performUpdateName(document.getElementById('modalProfileFullName').value.trim(), true);
+  });
+}
+
+const modalFormEmail = document.getElementById('modalProfileEmailForm');
+if (modalFormEmail) {
+  modalFormEmail.addEventListener('submit', (e) => {
+    e.preventDefault();
+    performUpdateEmail(document.getElementById('modalProfileNewEmail').value.trim(), true);
+  });
+}
+
+const modalFormPass = document.getElementById('modalProfilePasswordForm');
+if (modalFormPass) {
+  modalFormPass.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p1 = document.getElementById('modalProfileNewPass').value.trim();
+    const p2 = document.getElementById('modalProfileConfirmPass').value.trim();
+    performUpdatePassword(p1, p2, true);
+  });
+}
 
 // ==============================================================================
 // INITIALIZE SESSION ON LOAD
