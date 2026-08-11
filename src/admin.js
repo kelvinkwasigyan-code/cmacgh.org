@@ -86,21 +86,23 @@ const DEFAULT_WORK_IN_ACTION = [
     title: 'Smart Crop Health Monitoring',
     category: 'Agro Computing',
     badge: 'Active Pilot Farm',
-    location: '📍 Eastern Region, Ghana',
+    location: 'Eastern Region, Ghana',
     description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil telemetry directly in the field with local farmers.',
     image_url: '/client-Agrotech.jpeg',
+    video_url: '/Workfield-video.mp4',
     testimonial_quote: 'Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads.',
     created_at: new Date().toISOString()
   },
   {
     id: 'w2',
-    title: 'Medical Computing in Action',
-    category: 'Medical AI',
-    badge: 'Active Clinical Trial',
-    location: '📍 Greater Accra, Ghana',
-    description: 'Non-invasive smartphone imaging model assisting healthcare workers in early anemia screening and clinical diagnostics in community health clinics.',
-    image_url: '/medical-computing.jpeg',
-    testimonial_quote: 'The point-of-care screening model gives our community nurses fast, objective insights without invasive sampling.',
+    title: 'Research & Fieldwork Collaboration',
+    category: 'Data Systems',
+    badge: 'Active Collaboration',
+    location: 'Greater Accra & Eastern Region, Ghana',
+    description: 'Direct field engagements with clinical research partners, local farming cooperatives, and universities across Ghana to deploy and validate edge computing models.',
+    image_url: '/Client-Fieldwork.png',
+    video_url: '/workfield-collab.mp4',
+    testimonial_quote: 'Collaborating on the ground ensures our computational solutions address real-world community constraints.',
     created_at: new Date().toISOString()
   }
 ];
@@ -233,7 +235,7 @@ function checkSession() {
 
 let authMode = 'signin';
 
-window.setAuthMode = function(mode) {
+window.setAuthMode = function (mode) {
   authMode = mode;
   const btnIn = document.getElementById('tabModeSignIn');
   const btnUp = document.getElementById('tabModeSignUp');
@@ -311,7 +313,7 @@ if (loginForm) {
           checkSession();
           return;
         }
-      } catch (err) {}
+      } catch (err) { }
 
       if (
         (email.includes('cmacgh.org') || email.includes('admin') || email.includes('@')) &&
@@ -337,7 +339,7 @@ window.bypassAuthDemo = function () {
 window.logoutAdmin = async function () {
   try {
     await supabase.auth.signOut();
-  } catch (e) {}
+  } catch (e) { }
   localStorage.removeItem('cmac_admin_session');
   checkSession();
 };
@@ -439,16 +441,14 @@ function renderPublicationsTable(items) {
       </td>
       <td class="py-4 px-5 whitespace-nowrap">
         <div class="flex items-center gap-2">
-          ${
-            pub.doi_url
-              ? `<a href="${pub.doi_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold border border-slate-200 inline-flex items-center gap-1" title="Open DOI"><span>DOI</span> <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`
-              : ''
-          }
-          ${
-            pub.pdf_url
-              ? `<a href="${pub.pdf_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200 inline-flex items-center gap-1" title="View Scholar"><span>Scholar</span> <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`
-              : ''
-          }
+          ${pub.doi_url
+          ? `<a href="${pub.doi_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold border border-slate-200 inline-flex items-center gap-1" title="Open DOI"><span>DOI</span> <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`
+          : ''
+        }
+          ${pub.pdf_url
+          ? `<a href="${pub.pdf_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200 inline-flex items-center gap-1" title="View Scholar"><span>Scholar</span> <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`
+          : ''
+        }
         </div>
       </td>
       <td class="py-4 px-5 text-right whitespace-nowrap">
@@ -519,7 +519,7 @@ window.editPublication = function (id) {
 
 window.deletePublication = async function (id) {
   if (!confirm('Are you sure you want to delete this publication?')) return;
-  
+
   try {
     await supabase.from('publications').delete().eq('id', id);
   } catch (err) {
@@ -604,11 +604,11 @@ function renderProjectsGrid(items) {
         <div>
           <div class="flex flex-wrap gap-1.5 mb-4">
             ${(proj.technologies || [])
-              .map(
-                (tech) =>
-                  `<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 border border-slate-200 text-slate-700">${tech}</span>`
-              )
-              .join('')}
+          .map(
+            (tech) =>
+              `<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 border border-slate-200 text-slate-700">${tech}</span>`
+          )
+          .join('')}
           </div>
           <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
             <button type="button" onclick="deleteProject('${proj.id}')"
@@ -766,15 +766,14 @@ function renderWorkInActionGrid(items) {
           <h4 class="text-xl font-bold text-white mb-2">${w.title}</h4>
           <p class="text-slate-300 text-xs leading-relaxed mb-4 line-clamp-3">${w.description}</p>
 
-          ${
-            w.testimonial_quote
-              ? `
+          ${w.testimonial_quote
+          ? `
             <blockquote class="border-l-2 border-emerald-500 pl-3 italic text-[11px] text-emerald-200/80 mb-4">
               "${w.testimonial_quote}"
             </blockquote>
           `
-              : ''
-          }
+          : ''
+        }
 
           <div class="flex items-center justify-end gap-2 pt-3 border-t border-emerald-500/20">
             <button type="button" onclick="editWorkInAction('${w.id}')"
@@ -826,7 +825,7 @@ window.editWorkInAction = function (id) {
   document.getElementById('workCategory').value = item.category || 'Agro Computing';
   document.getElementById('workBadge').value = item.badge || '';
   document.getElementById('workLocation').value = item.location || '';
-  
+
   const imgVal = item.image_url || '/client-Agrotech.jpeg';
   document.getElementById('workImage').value = imgVal;
   const preview = document.getElementById('workImagePreview');
@@ -843,7 +842,7 @@ window.editWorkInAction = function (id) {
 
 window.deleteWorkInAction = async function (id) {
   if (!confirm('Are you sure you want to delete this deployment?')) return;
-  
+
   try {
     await supabase.from('work_in_action').delete().eq('id', id);
   } catch (err) {
@@ -909,7 +908,7 @@ if (announcementForm) {
       cohort_name: document.getElementById('cohortNameInput').value.trim(),
       announcement_text: document.getElementById('announcementTextInput').value.trim()
     };
-    
+
     try {
       await supabase.from('announcements').upsert([{
         id: '00000000-0000-0000-0000-000000000001',

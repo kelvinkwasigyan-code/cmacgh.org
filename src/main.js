@@ -1,5 +1,5 @@
 // Global helper for top utility bar dropdowns (Email & Call Us)
-window.toggleTopDropdown = function(menuId) {
+window.toggleTopDropdown = function (menuId) {
   const targetMenu = document.getElementById(menuId);
   if (!targetMenu) return;
   const isHidden = targetMenu.classList.contains('hidden');
@@ -1072,7 +1072,7 @@ function initDynamicResearchHydration() {
     if (rawPubs) {
       const pubs = JSON.parse(rawPubs);
       const pubContainer = document.querySelector('.publications-list-container, #publications .space-y-6, main .space-y-6');
-      
+
       // If on publications or research-hub page and custom publications exist
       if (pubContainer && Array.isArray(pubs) && pubs.length > 3) {
         // Prepend custom added publications to the top

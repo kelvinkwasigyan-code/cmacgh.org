@@ -25,10 +25,12 @@
     <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-blue-400/15 rounded-full blur-3xl transform-gpu"></div>
 
     <!-- Middle Right Soft Emerald Glow (Agro Tech) -->
-    <div class="absolute top-1/3 -right-32 w-[500px] h-[500px] bg-emerald-400/15 rounded-full blur-3xl transform-gpu"></div>
+    <div class="absolute top-1/3 -right-32 w-[500px] h-[500px] bg-emerald-400/15 rounded-full blur-3xl transform-gpu">
+    </div>
 
     <!-- Bottom Left Soft Indigo Glow (Compute/Infrastructure) -->
-    <div class="absolute -bottom-32 -left-20 w-[600px] h-[600px] bg-indigo-400/10 rounded-full blur-3xl transform-gpu"></div>
+    <div class="absolute -bottom-32 -left-20 w-[600px] h-[600px] bg-indigo-400/10 rounded-full blur-3xl transform-gpu">
+    </div>
 
     <!-- Technical Micro-Dot Grid Pattern -->
     <div
@@ -36,71 +38,78 @@
     </div>
 
   </div>
-        <!-- 1. TOP UTILITY BAR (Contact details on mobile, Mentorship announcement on desktop) -->
-  <div id="top" class="bg-emerald-900 text-emerald-100 text-[11px] sm:text-xs py-1.5 px-4 sm:py-2 sm:px-6 lg:px-8 border-b border-emerald-800 relative z-[70]">
+  <!-- 1. TOP UTILITY BAR (Contact details on mobile, Mentorship announcement on desktop) -->
+  <div id="top"
+    class="bg-emerald-900 text-emerald-100 text-[11px] sm:text-xs py-1.5 px-4 sm:py-2 sm:px-6 lg:px-8 border-b border-emerald-800 relative z-[70]">
     <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-4 gap-y-1 font-medium">
-      
+
       <!-- Contact details (visible on mobile & desktop) -->
       <div class="flex items-center gap-3 sm:gap-6 flex-wrap justify-center sm:justify-start w-full sm:w-auto">
         <span class="flex items-center gap-1.5">🌱 Accra, Ghana</span>
 
         <!-- Email Selector Dropdown -->
         <div class="relative inline-block text-left" id="topEmailContainer">
-          <button 
-            type="button" 
-            id="topEmailBtn"
-            onclick="toggleTopDropdown('topEmailMenu')" 
+          <button type="button" id="topEmailBtn" onclick="toggleTopDropdown('topEmailMenu')"
             class="flex items-center gap-1.5 text-emerald-100 hover:text-white transition-colors cursor-pointer py-0.5 font-medium"
-            aria-expanded="false"
-          >
+            aria-expanded="false">
             <span>✉️</span>
             <span class="underline underline-offset-2">Email</span>
-            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
           </button>
-          <div 
-            id="topEmailMenu" 
-            class="top-dropdown-menu hidden absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-[100]"
-          >
-            <a href="mailto:info@cmacgh.org" class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
-              <span class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">info@cmacgh.org</span>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">General Inquiries &amp; Information</span>
+          <div id="topEmailMenu"
+            class="top-dropdown-menu hidden absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-[100]">
+            <a href="mailto:info@cmacgh.org"
+              class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
+              <span
+                class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">info@cmacgh.org</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">General Inquiries &amp;
+                Information</span>
             </a>
             <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
-            <a href="mailto:services@cmacgh.org" class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
-              <span class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">services@cmacgh.org</span>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Services &amp; Technical Support</span>
+            <a href="mailto:services@cmacgh.org"
+              class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
+              <span
+                class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">services@cmacgh.org</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Services &amp; Technical
+                Support</span>
             </a>
           </div>
         </div>
 
         <!-- Phone / Call Selector Dropdown -->
         <div class="relative inline-block text-left" id="topCallContainer">
-          <button 
-            type="button" 
-            id="topCallBtn"
-            onclick="toggleTopDropdown('topCallMenu')" 
+          <button type="button" id="topCallBtn" onclick="toggleTopDropdown('topCallMenu')"
             class="flex items-center gap-1.5 text-emerald-100 hover:text-white transition-colors cursor-pointer py-0.5 font-medium"
-            aria-expanded="false"
-          >
+            aria-expanded="false">
             <span>📞</span>
             <span class="underline underline-offset-2">Call Us</span>
-            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
           </button>
-          <div 
-            id="topCallMenu" 
-            class="top-dropdown-menu hidden absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-[100]"
-          >
-            <a href="tel:+233247592931" class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
-              <span class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">+233 24 759 2931</span>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Line 1 (WhatsApp &amp; Direct Call)</span>
+          <div id="topCallMenu"
+            class="top-dropdown-menu hidden absolute left-0 top-full mt-2 w-64 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 py-2 z-[100]">
+            <a href="tel:+233247592931"
+              class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
+              <span
+                class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">+233
+                24 759 2931</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Line 1 (WhatsApp &amp; Direct
+                Call)</span>
             </a>
             <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
-            <a href="tel:+233246782166" class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
-              <span class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">+233 24 678 2166</span>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Line 2 (WhatsApp &amp; Direct Call)</span>
+            <a href="tel:+233246782166"
+              class="flex flex-col px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors group/item">
+              <span
+                class="text-xs font-bold text-slate-900 dark:text-white group-hover/item:text-emerald-600 dark:group-hover/item:text-emerald-400">+233
+                24 678 2166</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Line 2 (WhatsApp &amp; Direct
+                Call)</span>
             </a>
           </div>
-      </div>
+        </div>
 
       </div>
 
@@ -115,7 +124,8 @@
   </div>
 
   <!-- 2. MAIN NAVIGATION HEADER -->
-  <header id="siteNav" class="sticky top-0 z-40 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all shadow-sm">
+  <header id="siteNav"
+    class="sticky top-0 z-40 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all shadow-sm">
     <nav class="py-1.5 sm:py-2 px-4 sm:px-8 flex items-center justify-between max-w-[88rem] mx-auto">
 
       <!-- 1. Left: Brand Logo -->
@@ -135,31 +145,56 @@
 
       <!-- 2. Center: Primary Desktop Links -->
       <nav class="hidden lg:flex items-center space-x-10 text-[15px] font-semibold">
-        <a href="#top" class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
-        <a href="#about" class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
-        <a href="/research-hub.html" class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Research Hub</a>
-        <a href="/publications.html" class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Publications</a>
-        <a href="/leadership.html" class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Team</a>
-        <a href="/mentorship.html" class="nav-link font-bold text-blue-600 dark:text-blue-400 hover:text-yellow-500 dark:hover:text-yellow-400 transition-colors flex items-center gap-1.5">
+        <a href="#top"
+          class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+        <a href="#about"
+          class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+        <a href="/research-hub.html"
+          class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Research
+          Hub</a>
+        <a href="/publications.html"
+          class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Publications</a>
+        <a href="/leadership.html"
+          class="nav-link text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Team</a>
+        <a href="/mentorship.html"
+          class="nav-link font-bold text-blue-600 dark:text-blue-400 hover:text-yellow-500 dark:hover:text-yellow-400 transition-colors flex items-center gap-1.5">
           Mentorship
           <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
         </a>
       </nav>
 
-            <!-- 3. Right: Action Controls (Mobile Quick-Links + Support CTA + Hamburger Toggle) -->
+      <!-- 3. Right: Action Controls (Mobile Quick-Links + Support CTA + Hamburger Toggle) -->
       <div class="flex items-center gap-2 sm:gap-3">
 
         <!-- Mobile Quick-Links -->
         <div class="flex lg:hidden items-center gap-0.5 sm:gap-1.5 mr-0.5">
-          <a href="/index.html" class="p-2 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="Home">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <a href="/index.html"
+            class="p-2 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+            aria-label="Home">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
           </a>
-          <a href="/research-hub.html" class="p-2 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="Research Hub">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          <a href="/research-hub.html"
+            class="p-2 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+            aria-label="Research Hub">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
           </a>
-          <a href="/mentorship.html" class="p-2 text-yellow-600 hover:text-yellow-700 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 rounded-lg transition-colors relative" aria-label="Mentorship">
+          <a href="/mentorship.html"
+            class="p-2 text-yellow-600 hover:text-yellow-700 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 rounded-lg transition-colors relative"
+            aria-label="Mentorship">
             <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-yellow-500 rounded-full animate-pulse"></span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+            </svg>
           </a>
         </div>
 
@@ -174,7 +209,7 @@
           class="lg:hidden p-2 text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
           aria-expanded="false" aria-label="Toggle navigation">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
       </div>
@@ -186,12 +221,13 @@
     class="lg:hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none">
   </div>
 
-    <!-- Mobile Side Drawer -->
+  <!-- Mobile Side Drawer -->
   <div id="mobileDrawer"
     class="lg:hidden fixed inset-y-0 right-0 w-4/5 max-w-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xl z-50 transition-transform duration-300 transform translate-x-full overflow-y-auto flex flex-col">
 
     <!-- Drawer Header -->
-    <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900 sticky top-0 z-20 shrink-0">
+    <div
+      class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900 sticky top-0 z-20 shrink-0">
       <div class="flex items-center gap-3">
         <img src="/logo.jpeg" alt="C-MAC Ghana" class="h-10 w-auto">
         <span class="font-bold text-slate-900 dark:text-white text-sm">C-MAC Ghana</span>
@@ -207,12 +243,19 @@
       </div>
     </div>
 
-    <nav class="flex flex-col px-5 pt-6 pb-20 space-y-4 text-[15px] sm:text-base font-semibold text-slate-900 dark:text-white flex-1">
-      <a href="/index.html#top" class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
-      <a href="/index.html#about" class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
-      <a href="/research-hub.html" class="nav-link flex items-center justify-between text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Research Hub</a>
-      <a href="/publications.html" class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Publications</a>
-      <a href="/leadership.html" class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Team</a>
+    <nav
+      class="flex flex-col px-5 pt-6 pb-20 space-y-4 text-[15px] sm:text-base font-semibold text-slate-900 dark:text-white flex-1">
+      <a href="/index.html#top"
+        class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+      <a href="/index.html#about"
+        class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+      <a href="/research-hub.html"
+        class="nav-link flex items-center justify-between text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Research
+        Hub</a>
+      <a href="/publications.html"
+        class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Publications</a>
+      <a href="/leadership.html"
+        class="nav-link block text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Team</a>
       <a href="/mentorship.html"
         class="px-3.5 py-2 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100/80 border border-blue-200/80 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-400 font-bold rounded-xl transition-all flex items-center justify-between shadow-2xs">
         Mentorship
@@ -225,7 +268,7 @@
 
   <main>
     <!-- HERO SECTION WITH FULL BACKGROUND IMAGE -->
-        <!-- CAROUSEL HERO BANNER -->
+    <!-- CAROUSEL HERO BANNER -->
     <section id="home"
       class="relative min-h-[500px] sm:min-h-[640px] md:min-h-[80vh] flex items-center bg-slate-950 overflow-hidden group reveal">
 
@@ -255,7 +298,8 @@
             </h1>
 
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
-              Advanced computational algorithms assisting healthcare professionals in early disease detection, medical image analysis, and predictive diagnostics across Africa.
+              Advanced computational algorithms assisting healthcare professionals in early disease detection, medical
+              image analysis, and predictive diagnostics across Africa.
             </p>
 
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
@@ -273,7 +317,8 @@
             <div class="pt-2 max-w-xl">
               <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
                 <div class="flex items-center gap-3 mb-2.5">
-                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-base sm:text-lg border border-blue-400/30 shrink-0">
+                  <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-base sm:text-lg border border-blue-400/30 shrink-0">
                     💻
                   </div>
                   <div>
@@ -328,7 +373,8 @@
             </h1>
 
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
-              Combining satellite images and ground soil sensors to help farmers protect crops, increase harvests, and secure local food supplies.
+              Combining satellite images and ground soil sensors to help farmers protect crops, increase harvests, and
+              secure local food supplies.
             </p>
 
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
@@ -346,7 +392,8 @@
             <div class="pt-2 max-w-xl">
               <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
                 <div class="flex items-center gap-3 mb-2.5">
-                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-base sm:text-lg border border-emerald-400/30 shrink-0">
+                  <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-base sm:text-lg border border-emerald-400/30 shrink-0">
                     🌱
                   </div>
                   <div>
@@ -402,7 +449,8 @@
             </h1>
 
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
-              Turning research into simple, practical digital tools that support local hospitals, health clinics, and farming communities across Ghana.
+              Turning research into simple, practical digital tools that support local hospitals, health clinics, and
+              farming communities across Ghana.
             </p>
 
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
@@ -420,7 +468,8 @@
             <div class="pt-2 max-w-xl">
               <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
                 <div class="flex items-center gap-3 mb-2.5">
-                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center font-bold text-base sm:text-lg border border-orange-400/30 shrink-0">
+                  <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-500/20 text-orange-300 flex items-center justify-center font-bold text-base sm:text-lg border border-orange-400/30 shrink-0">
                     🎯
                   </div>
                   <div>
@@ -476,7 +525,8 @@
             </h1>
 
             <p class="text-slate-300 text-xs sm:text-base leading-relaxed font-normal max-w-2xl">
-              Advanced IoT-based greenhouse monitoring system utilizing AI algorithms for real-time environmental control, optimizing plant growth conditions and reducing water usage by 35%.
+              Advanced IoT-based greenhouse monitoring system utilizing AI algorithms for real-time environmental
+              control, optimizing plant growth conditions and reducing water usage by 35%.
             </p>
 
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
@@ -494,7 +544,8 @@
             <div class="pt-2 max-w-xl">
               <div class="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/15">
                 <div class="flex items-center gap-3 mb-2.5">
-                  <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-base sm:text-lg border border-amber-400/30 shrink-0">
+                  <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-base sm:text-lg border border-amber-400/30 shrink-0">
                     🌡️
                   </div>
                   <div>
@@ -556,7 +607,9 @@
         <!-- BLOCK 1: WHO WE ARE -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
           <div>
-            <span class="inline-block mb-2 text-sm sm:text-base font-black text-sky-700 uppercase tracking-widest bg-sky-50/50 px-4 py-1.5 rounded-full border border-sky-100/50">Who We Are</span>
+            <span
+              class="inline-block mb-2 text-sm sm:text-base font-black text-sky-700 uppercase tracking-widest bg-sky-50/50 px-4 py-1.5 rounded-full border border-sky-100/50">Who
+              We Are</span>
             <h2 class="text-4xl font-extrabold text-slate-900 mt-2 mb-5 leading-tight">Advancing Computing Solutions for
               National Growth</h2>
 
@@ -608,16 +661,16 @@
             </div>
           </div>
 
-                    <!-- WHO WE ARE IMAGERY -->
+          <!-- WHO WE ARE IMAGERY -->
           <div class="relative w-full">
             <div
               class="absolute inset-0 bg-gradient-to-tr from-emerald-200/80 to-sky-200/80 rounded-3xl sm:rounded-[3rem] transform rotate-2 sm:rotate-3 scale-105 -z-10 shadow-lg">
             </div>
-            
-            <div class="rounded-3xl sm:rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900">
-              <img
-                src="/data-researcher.png"
-                alt="African Data Researcher" class="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[480px] object-cover object-center" />
+
+            <div
+              class="rounded-3xl sm:rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900">
+              <img src="/data-researcher.png" alt="African Data Researcher"
+                class="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[480px] object-cover object-center" />
             </div>
 
             <div
@@ -629,22 +682,25 @@
                   ✓</div>
                 <h4 class="font-bold text-white text-xs sm:text-sm">Data Verified</h4>
               </div>
-              <p class="text-[10px] sm:text-xs text-slate-300 leading-tight sm:leading-normal">Evidence-based solutions driving sustainable impact.</p>
+              <p class="text-[10px] sm:text-xs text-slate-300 leading-tight sm:leading-normal">Evidence-based solutions
+                driving sustainable impact.</p>
             </div>
           </div>
         </div>
 
         <!-- BLOCK 2: OUR STORY -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <!-- OUR STORY IMAGERY (Left side) -->
+          <!-- OUR STORY IMAGERY (Left side) -->
           <div class="relative order-2 lg:order-1 w-full">
             <div
               class="absolute inset-0 bg-gradient-to-tr from-emerald-200/80 to-sky-200/80 rounded-3xl sm:rounded-[3rem] transform -rotate-2 sm:-rotate-3 scale-105 -z-10 shadow-lg">
             </div>
-            
-            <div class="rounded-3xl sm:rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900">
+
+            <div
+              class="rounded-3xl sm:rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900">
               <img src="https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&w=1000&q=80"
-                alt="African Farmers" class="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[480px] object-cover object-[center_35%]" />
+                alt="African Farmers"
+                class="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[480px] object-cover object-[center_35%]" />
             </div>
 
             <div
@@ -656,14 +712,18 @@
                   🌱</div>
                 <h4 class="font-bold text-white text-xs sm:text-sm">Agro Empowerment</h4>
               </div>
-              <p class="text-[10px] sm:text-xs text-slate-300 leading-tight sm:leading-normal">Equipping farmers with precision AI tools to scale impact.</p>
+              <p class="text-[10px] sm:text-xs text-slate-300 leading-tight sm:leading-normal">Equipping farmers with
+                precision AI tools to scale impact.</p>
             </div>
           </div>
 
-                    <!-- OUR STORY TEXT (Right side) -->
+          <!-- OUR STORY TEXT (Right side) -->
           <div class="order-1 lg:order-2">
-            <span class="inline-block mb-2 text-sm sm:text-base font-black text-emerald-700 uppercase tracking-widest bg-emerald-50/50 px-4 py-1.5 rounded-full border border-emerald-100/50">Our Story</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-6 leading-tight">Why C-MAC Ghana Exists</h2>
+            <span
+              class="inline-block mb-2 text-sm sm:text-base font-black text-emerald-700 uppercase tracking-widest bg-emerald-50/50 px-4 py-1.5 rounded-full border border-emerald-100/50">Our
+              Story</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-6 leading-tight">Why C-MAC Ghana
+              Exists</h2>
             <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-4">
               We founded C-MAC because we saw Africa being left behind in the global AI race. While artificial
               intelligence is moving at light speed in other parts of the world, the specific needs of our continent are
@@ -680,7 +740,8 @@
               for tomorrow.
             </p>
 
-            <blockquote class="border-l-4 border-emerald-500 pl-5 italic text-slate-800 font-semibold text-lg sm:text-xl">
+            <blockquote
+              class="border-l-4 border-emerald-500 pl-5 italic text-slate-800 font-semibold text-lg sm:text-xl">
               "Building African solutions with African intelligence"
             </blockquote>
           </div>
@@ -689,11 +750,13 @@
         <!-- BLOCK 3: OUR PURPOSE (Aim, Mission & Vision) -->
         <div class="mt-16 sm:mt-20 relative">
           <!-- Glassmorphism underlying blob -->
-          <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/15 via-blue-500/15 to-indigo-500/15 blur-3xl rounded-3xl -z-10">
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-emerald-500/15 via-blue-500/15 to-indigo-500/15 blur-3xl rounded-3xl -z-10">
           </div>
 
           <div class="text-center max-w-3xl mx-auto mb-10 relative z-10">
-            <span class="text-xs font-bold text-blue-700 uppercase tracking-widest block mb-2">Institutional Framework</span>
+            <span class="text-xs font-bold text-blue-700 uppercase tracking-widest block mb-2">Institutional
+              Framework</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Our Aim, Mission &amp; Vision
             </h2>
@@ -714,35 +777,43 @@
               </div>
               <h3 class="relative font-bold text-xl text-white mb-3">Our Aim</h3>
               <p class="relative text-slate-300 text-sm leading-relaxed mb-5 flex-grow">
-                To build the technological backbone for Ghana and Africa by deploying intelligent systems that maximize medical accuracy and agricultural output. We are focused on turning complex research into practical, scalable products that save lives and secure food sources.
+                To build the technological backbone for Ghana and Africa by deploying intelligent systems that maximize
+                medical accuracy and agricultural output. We are focused on turning complex research into practical,
+                scalable products that save lives and secure food sources.
               </p>
               <ul class="relative space-y-2.5">
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Create self-sustaining innovation ecosystem</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Create self-sustaining innovation
+                    ecosystem</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Democratize access to advanced computing tools</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Democratize access to advanced computing
+                    tools</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Translate lab innovation to real-world impact</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Translate lab innovation to real-world
+                    impact</span>
                 </li>
               </ul>
             </div>
@@ -761,35 +832,42 @@
               </div>
               <h3 class="relative font-bold text-xl text-white mb-3">Our Mission</h3>
               <p class="relative text-slate-300 text-sm leading-relaxed mb-5 flex-grow">
-                To ship cutting-edge AI solutions built for the African context and provide direct mentorship to university students, scaling a workforce equipped to sustain African medical and agro computing.
+                To ship cutting-edge AI solutions built for the African context and provide direct mentorship to
+                university students, scaling a workforce equipped to sustain African medical and agro computing.
               </p>
               <ul class="relative space-y-2.5">
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-sky-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Build robust computational and AI software solutions</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Build robust computational and AI software
+                    solutions</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-sky-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Foster community of thinkers and builders</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Foster community of thinkers and
+                    builders</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-sky-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Transition students to professional excellence</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Transition students to professional
+                    excellence</span>
                 </li>
               </ul>
             </div>
@@ -808,35 +886,42 @@
               </div>
               <h3 class="relative font-bold text-xl text-white mb-3">Our Vision</h3>
               <p class="relative text-slate-300 text-sm leading-relaxed mb-5 flex-grow">
-                To be the primary engine of AI innovation in Africa, recognized for transforming the continent through bold technology, ethical computing, and local empowerment.
+                To be the primary engine of AI innovation in Africa, recognized for transforming the continent through
+                bold technology, ethical computing, and local empowerment.
               </p>
               <ul class="relative space-y-2.5">
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-indigo-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Power healthcare and agriculture with AI</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Power healthcare and agriculture with
+                    AI</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-indigo-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Make Africa a global leader in ethical computing</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Make Africa a global leader in ethical
+                    computing</span>
                 </li>
                 <li class="flex items-start gap-3">
                   <div
                     class="w-4 h-4 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-indigo-500/40 transition-colors">
-                    <svg class="w-2.5 h-2.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <svg class="w-2.5 h-2.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="3">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Cultivate world-class talent locally</span>
+                  <span class="text-xs sm:text-sm text-slate-200 font-medium">Cultivate world-class talent
+                    locally</span>
                 </li>
               </ul>
             </div>
@@ -846,8 +931,9 @@
     </section>
 
     <!-- CORE STRATEGIC MANDATES SECTION -->
-    <section id="mandate" class="py-12 sm:py-24 relative border-y border-slate-200 bg-[url('/hero-image2.jpg')] bg-cover bg-center bg-fixed z-10 reveal">
-      
+    <section id="mandate"
+      class="py-12 sm:py-24 relative border-y border-slate-200 bg-[url('/hero-image2.jpg')] bg-cover bg-center bg-fixed z-10 reveal">
+
       <!-- Overlay -->
       <div class="absolute inset-0 bg-slate-50/20 backdrop-blur-[1px]"></div>
 
@@ -855,53 +941,59 @@
         <!-- Section Title with explicit bottom margin -->
         <div class="text-center mb-8 sm:mb-12">
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Core Strategic Mandates
-        </h2>
-      </div>
-
-      <!-- Cards Grid: Stacked vertically on mobile, 3 columns on tablet/desktop -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-        
-        <!-- Card 1 -->
-        <div class="bg-gradient-to-br from-emerald-100 to-emerald-300/90 border-2 border-emerald-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
-          <div class="w-14 h-14 rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
-            1
-          </div>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
-            Research &amp; Dev
-          </h3>
-          <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-            Applied computational research to solve pressing challenges in health data and crop diagnostics.
-          </p>
+            Core Strategic Mandates
+          </h2>
         </div>
 
-        <!-- Card 2 -->
-        <div class="bg-gradient-to-br from-blue-100 to-blue-300/90 border-2 border-blue-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
-          <div class="w-14 h-14 rounded-full bg-blue-500 text-white shadow-lg shadow-blue-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
-            2
-          </div>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
-            Capacity Building
-          </h3>
-          <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-            Delivering hands-on technical training and mentorship across institutions in Ghana.
-          </p>
-        </div>
+        <!-- Cards Grid: Stacked vertically on mobile, 3 columns on tablet/desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
 
-        <!-- Card 3 -->
-        <div class="bg-gradient-to-br from-amber-100 to-amber-300/90 border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
-          <div class="w-14 h-14 rounded-full bg-amber-500 text-white shadow-lg shadow-amber-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
-            3
+          <!-- Card 1 -->
+          <div
+            class="bg-gradient-to-br from-emerald-100 to-emerald-300/90 border-2 border-emerald-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+            <div
+              class="w-14 h-14 rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
+              1
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+              Research &amp; Dev
+            </h3>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              Applied computational research to solve pressing challenges in health data and crop diagnostics.
+            </p>
           </div>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
-            Field Deployment
-          </h3>
-          <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-            Deploying practical AI and computational solutions directly into local health and agricultural sectors.
-          </p>
-        </div>
 
-      </div>
+          <!-- Card 2 -->
+          <div
+            class="bg-gradient-to-br from-blue-100 to-blue-300/90 border-2 border-blue-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+            <div
+              class="w-14 h-14 rounded-full bg-blue-500 text-white shadow-lg shadow-blue-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
+              2
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+              Capacity Building
+            </h3>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              Delivering hands-on technical training and mentorship across institutions in Ghana.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-gradient-to-br from-amber-100 to-amber-300/90 border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group">
+            <div
+              class="w-14 h-14 rounded-full bg-amber-500 text-white shadow-lg shadow-amber-500/40 font-black flex items-center justify-center text-xl mb-5 shrink-0 group-hover:scale-110 transition-transform">
+              3
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+              Field Deployment
+            </h3>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              Deploying practical AI and computational solutions directly into local health and agricultural sectors.
+            </p>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -950,8 +1042,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-4">
-              <a href="/research-hub.html" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-bold text-sm sm:text-base rounded-2xl shadow-xl transition-all flex items-center gap-2 group hover:scale-[1.02]"> Research Hub
-        </a>
+              <a href="/research-hub.html"
+                class="px-8 py-4 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-bold text-sm sm:text-base rounded-2xl shadow-xl transition-all flex items-center gap-2 group hover:scale-[1.02]">
+                Research Hub
+              </a>
               <a href="/research-hub.html#publications"
                 class="px-6 py-4 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-2xl border border-slate-200 shadow-sm transition-all">
                 View Publications
@@ -960,7 +1054,8 @@
           </div>
 
           <!-- Highlight Preview Card -->
-          <div class="bg-gradient-to-r from-blue-600 via-emerald-600 to-amber-500 p-8 rounded-[2.5rem] shadow-xl relative text-white">
+          <div
+            class="bg-gradient-to-r from-blue-600 via-emerald-600 to-amber-500 p-8 rounded-[2.5rem] shadow-xl relative text-white">
             <div class="flex items-center justify-between mb-6 border-b border-white/20 pb-4">
               <span
                 class="px-3 py-1 bg-white/20 text-white font-mono text-xs font-bold rounded-lg border border-white/30 uppercase">
@@ -982,8 +1077,10 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
                 LIVE REPOSITORY
               </div>
-              <a href="/research-hub.html" class="text-xs font-bold text-white hover:text-blue-100 transition-colors flex items-center gap-1 uppercase tracking-wider"> Research Hub
-        </a>
+              <a href="/research-hub.html"
+                class="text-xs font-bold text-white hover:text-blue-100 transition-colors flex items-center gap-1 uppercase tracking-wider">
+                Research Hub
+              </a>
             </div>
           </div>
 
@@ -993,8 +1090,8 @@
 
     </section>
 
-  
-    <!-- OUR WORK IN ACTION SECTION (CLEAN & DIRECT - NO CONFUSING METRICS/CASE IDS) -->
+
+    <!-- OUR WORK IN ACTION SECTION (CLEAN & DIRECT - WITH REAL FIELD VIDEOS) -->
     <section id="client-impact" class="py-16 bg-slate-100 dark:bg-slate-900/60 transition-colors duration-300 reveal">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1003,37 +1100,50 @@
           <div
             class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold uppercase mb-3">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Field Deployments
+            Field Deployments in Action
           </div>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Our Work in Action
           </h2>
           <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">
-            See how our technology is actively deployed across farms and healthcare centers in Ghana.
+            See how our technology and research teams are actively deployed across farming communities and clinical labs in Ghana.
           </p>
         </div>
 
-        <!-- Cards Container (2 Columns) -->
+        <!-- Cards Container (2 Columns with Videos) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mt-8">
 
-          <!-- Card 1: Agro Field Pilot -->
-          <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
-            <img src="/client-Agrotech.jpeg" alt="C-MAC Precision Agriculture"
-              class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-transparent"></div>
+          <!-- Card 1: Agro Field Pilot Video Card -->
+          <div
+            class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/client-Agrotech.jpeg">
+              <source src="/Workfield-video.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/20"></div>
 
             <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
-              <div>
+              <div class="flex items-center justify-between">
                 <span
                   class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold rounded-xl border border-emerald-500/30 backdrop-blur-sm">
                   Active Pilot Farm
                 </span>
+                <button type="button" onclick="openFieldVideoModal('/Workfield-video.mp4', 'Smart Crop Health Monitoring - Field Pilot Video')"
+                  class="px-3.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-900 font-bold text-xs shadow-lg backdrop-blur-md transition-all transform hover:scale-105 cursor-pointer inline-flex items-center gap-2 border border-white/50">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                  <svg class="w-3.5 h-3.5 text-emerald-600 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Watch with Audio</span>
+                </button>
               </div>
 
               <div class="mt-6">
                 <span
                   class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
-                  <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
                   <span>Eastern Region, Ghana</span>
                 </span>
 
@@ -1041,46 +1151,61 @@
                   Smart Crop Health Monitoring
                 </h3>
                 <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                  Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil telemetry directly in the field with local farmers.
+                  Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil telemetry
+                  directly in the field with local farmers.
                 </p>
 
                 <blockquote class="border-l-2 border-emerald-500 pl-4 italic text-xs text-slate-300">
-                  "Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads."
+                  "Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation
+                  before it spreads."
                 </blockquote>
               </div>
             </div>
           </div>
 
-          <!-- Card 2: Medical Point-of-Care Pilot -->
-          <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
-            <img src="/medical-computing.jpeg" alt="Medical Computing in Action"
-              class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-transparent"></div>
+          <!-- Card 2: Research & Fieldwork Collaboration Video Card -->
+          <div
+            class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/Client-Fieldwork.png">
+              <source src="/workfield-collab.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/20"></div>
 
             <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
-              <div>
+              <div class="flex items-center justify-between">
                 <span
-                  class="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 font-mono text-xs font-bold rounded-xl border border-blue-500/30 backdrop-blur-sm">
-                  Active Clinical Trial
+                  class="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold rounded-xl border border-cyan-500/30 backdrop-blur-sm">
+                  Active Collaboration
                 </span>
+                <button type="button" onclick="openFieldVideoModal('/workfield-collab.mp4', 'Research & Fieldwork Collaboration Video')"
+                  class="px-3.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-900 font-bold text-xs shadow-lg backdrop-blur-md transition-all transform hover:scale-105 cursor-pointer inline-flex items-center gap-2 border border-white/50">
+                  <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
+                  <svg class="w-3.5 h-3.5 text-cyan-600 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Watch with Audio</span>
+                </button>
               </div>
 
               <div class="mt-6">
                 <span
-                  class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/80 backdrop-blur-md text-blue-400 text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
-                  <svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                  <span>Greater Accra, Ghana</span>
+                  class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/80 backdrop-blur-md text-cyan-400 text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
+                  <svg class="w-3 h-3 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Greater Accra &amp; Eastern Region, Ghana</span>
                 </span>
 
                 <h3 class="text-2xl font-bold text-white mb-2">
-                  Medical Computing in Action
+                  Research &amp; Fieldwork Collaboration
                 </h3>
                 <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                  Non-invasive smartphone imaging model assisting healthcare workers in early anemia screening and clinical diagnostics in community health clinics.
+                  Direct field engagements with clinical research partners, local farming cooperatives, and universities across Ghana to deploy and validate edge computing models.
                 </p>
 
-                <blockquote class="border-l-2 border-blue-500 pl-4 italic text-xs text-slate-300">
-                  "The point-of-care screening model gives our community nurses fast, objective insights without invasive sampling."
+                <blockquote class="border-l-2 border-cyan-500 pl-4 italic text-xs text-slate-300">
+                  "Collaborating on the ground ensures our computational solutions address real-world community constraints."
                 </blockquote>
               </div>
             </div>
@@ -1089,7 +1214,28 @@
         </div>
       </div>
     </section>
-  
+
+    <!-- FIELD VIDEO LIGHTBOX MODAL -->
+    <div id="fieldVideoModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xl hidden flex items-center justify-center p-4 sm:p-6 transition-all duration-300">
+      <div class="relative w-full max-w-4xl bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/60">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <h3 class="text-sm font-bold text-white tracking-wide" id="fieldVideoModalTitle">Field Pilot Video</h3>
+          </div>
+          <button type="button" onclick="closeFieldVideoModal()" class="text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-slate-800 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="aspect-video w-full bg-black relative flex items-center justify-center">
+          <video id="fieldVideoPlayer" class="w-full h-full object-contain" controls playsinline preload="metadata">
+            <source src="" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+    </div>
+
 
   </main>
 
@@ -1161,10 +1307,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
-              <a href="/research-hub.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-900/20 hover:bg-slate-900/30 text-slate-900 text-sm font-bold rounded-full border border-slate-900/20 backdrop-blur-sm transition-all"> Research Hub
-        </a>
+              <a href="/research-hub.html"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-900/20 hover:bg-slate-900/30 text-slate-900 text-sm font-bold rounded-full border border-slate-900/20 backdrop-blur-sm transition-all">
+                Research Hub
+              </a>
             </div>
-                        <!-- Stats -->
+            <!-- Stats -->
             <div class="flex items-center justify-between sm:justify-start gap-6 pt-2 border-t border-slate-900/20">
               <div class="text-center">
                 <div class="text-base font-black text-emerald-800">15+</div>
@@ -1195,36 +1343,43 @@
     <p id="toastMessageText" class="text-sm font-semibold text-slate-700">Message sent successfully!</p>
   </div>
 
-    <!-- FOOTER -->
+  <!-- FOOTER -->
   <footer class="bg-blue-950 text-blue-200 py-6 sm:py-8 border-t border-blue-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <!-- Main Footer Content -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 mb-6">
-        
+
         <!-- Left: Brand & Contact (7 cols on desktop) -->
         <div class="md:col-span-6 lg:col-span-7 space-y-3">
           <h4 class="text-white font-black text-base sm:text-lg tracking-tight flex items-center gap-1.5">
             C-MAC <span class="text-emerald-400">GHANA</span>
           </h4>
           <p class="text-xs leading-relaxed text-blue-200/80 max-w-md">
-            Dedicated to computational research, technical development, and health-agro technology integration across West Africa.
+            Dedicated to computational research, technical development, and health-agro technology integration across
+            West Africa.
           </p>
 
           <!-- Compact Contact Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
             <!-- Location -->
-            <a href="https://maps.google.com/?q=Accra,+Greater+Accra+Region,+Ghana" target="_blank" rel="noopener noreferrer"
+            <a href="https://maps.google.com/?q=Accra,+Greater+Accra+Region,+Ghana" target="_blank"
+              rel="noopener noreferrer"
               class="flex items-center gap-2 text-xs text-blue-200 hover:text-emerald-400 transition-colors group p-1.5 rounded-lg hover:bg-blue-900/40">
-              <span class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-emerald-500/20 flex items-center justify-center text-xs shrink-0">📍</span>
+              <span
+                class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-emerald-500/20 flex items-center justify-center text-xs shrink-0">📍</span>
               <span class="truncate">Accra, Ghana</span>
             </a>
 
             <!-- Email -->
             <a href="mailto:services@cmacgh.org"
               class="flex items-center gap-2 text-xs text-blue-200 hover:text-blue-400 transition-colors group p-1.5 rounded-lg hover:bg-blue-900/40">
-              <span class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span
+                class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
               </span>
               <span class="truncate">services@cmacgh.org</span>
             </a>
@@ -1232,8 +1387,12 @@
             <!-- WhatsApp Line 1 -->
             <a href="https://wa.me/233247592931" target="_blank" rel="noopener noreferrer"
               class="flex items-center gap-2 text-xs text-blue-200 hover:text-green-400 transition-colors group p-1.5 rounded-lg hover:bg-blue-900/40">
-              <span class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-green-500/20 flex items-center justify-center text-green-500 shrink-0">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span
+                class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-green-500/20 flex items-center justify-center text-green-500 shrink-0">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
               </span>
               <span>+233 24 759 2931</span>
             </a>
@@ -1241,8 +1400,12 @@
             <!-- WhatsApp Line 2 -->
             <a href="https://wa.me/233246782166" target="_blank" rel="noopener noreferrer"
               class="flex items-center gap-2 text-xs text-blue-200 hover:text-green-400 transition-colors group p-1.5 rounded-lg hover:bg-blue-900/40">
-              <span class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-green-500/20 flex items-center justify-center text-green-500 shrink-0">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span
+                class="w-6 h-6 rounded-md bg-blue-900/60 group-hover:bg-green-500/20 flex items-center justify-center text-green-500 shrink-0">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
               </span>
               <span>+233 24 678 2166</span>
             </a>
@@ -1252,7 +1415,8 @@
         <!-- Right: Links organized 2-columns on mobile (5 cols on desktop) -->
         <div class="md:col-span-6 lg:col-span-5 grid grid-cols-2 gap-4 pt-2 md:pt-0">
           <div>
-            <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2 text-emerald-400">Explore</h5>
+            <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2 text-emerald-400">
+              Explore</h5>
             <ul class="space-y-1.5 text-xs font-medium text-blue-200/90">
               <li><a href="/index.html#about" class="hover:text-emerald-400 transition-colors">About Us</a></li>
               <li><a href="/research-hub.html" class="hover:text-emerald-400 transition-colors">Research Hub</a></li>
@@ -1262,11 +1426,14 @@
           </div>
 
           <div>
-            <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2 text-emerald-400">Support &amp; Legal</h5>
+            <h5 class="text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-2 text-emerald-400">
+              Support &amp; Legal</h5>
             <ul class="space-y-1.5 text-xs font-medium text-blue-200/90">
               <li><a href="/support.html" class="hover:text-emerald-400 transition-colors">Helpdesk</a></li>
               <li><a href="/mentorship.html" class="hover:text-emerald-400 transition-colors">Mentorship</a></li>
-              <li><a href="/admin.html" class="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-1"><span class="text-[10px]">🔒</span> Admin Portal</a></li>
+              <li><a href="/admin.html"
+                  class="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-1"><span
+                    class="text-[10px]">🔒</span> Admin Portal</a></li>
             </ul>
           </div>
         </div>
@@ -1276,14 +1443,18 @@
       <!-- Bottom Bar: All Rights Reserved -->
       <div class="flex items-center gap-3 pt-2 pb-1">
         <!-- LinkedIn Link with Name -->
-        <a href="https://www.linkedin.com/company/cmacgh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-900/60 hover:bg-blue-600 text-blue-200 hover:text-white text-xs font-bold transition-all border border-blue-800/80 shadow-xs group" aria-label="LinkedIn Profile">
+        <a href="https://www.linkedin.com/company/cmacgh" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-900/60 hover:bg-blue-600 text-blue-200 hover:text-white text-xs font-bold transition-all border border-blue-800/80 shadow-xs group"
+          aria-label="LinkedIn Profile">
           <svg class="w-4 h-4 fill-current text-blue-400 group-hover:text-white transition-colors" viewBox="0 0 24 24">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25a1.62 1.62 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/>
+            <path
+              d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25a1.62 1.62 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z" />
           </svg>
           <span>LinkedIn</span>
         </a>
       </div>
-      <div class="pt-3 border-t border-blue-900/60 flex flex-col sm:flex-row justify-between items-center text-[10px] sm:text-xs font-medium text-blue-300/90 gap-1 text-center sm:text-left">
+      <div
+        class="pt-3 border-t border-blue-900/60 flex flex-col sm:flex-row justify-between items-center text-[10px] sm:text-xs font-medium text-blue-300/90 gap-1 text-center sm:text-left">
         <p>&copy; 2026 C-MAC Ghana. All rights reserved.</p>
         <p class="text-blue-300/60">Tech blended with health and agriculture</p>
       </div>
