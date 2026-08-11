@@ -87,7 +87,7 @@ const DEFAULT_WORK_IN_ACTION = [
     category: 'Agro Computing',
     badge: 'Active Pilot Farm',
     location: 'Eastern Region, Ghana',
-    description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil telemetry directly in the field with local farmers.',
+    description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil moisture analysis directly in the field with local farmers.',
     image_url: '/client-Agrotech.jpeg',
     video_url: '/Workfield-video.mp4',
     testimonial_quote: 'Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads.',
@@ -95,6 +95,18 @@ const DEFAULT_WORK_IN_ACTION = [
   },
   {
     id: 'w2',
+    title: 'Clinical Point-of-Care Diagnostics',
+    category: 'Medical AI',
+    badge: 'Regional Health Center Pilot',
+    location: 'Ashanti Region, Ghana',
+    description: 'Edge-computed automated screening models running on offline clinical tablets to aid community health workers in triage and rapid medical evaluation.',
+    image_url: '/medical-computin(2).jpeg',
+    video_url: '',
+    testimonial_quote: 'Fast offline diagnostic inference enables our rural health centers to triage high-risk patients efficiently.',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'w3',
     title: 'Research & Fieldwork Collaboration',
     category: 'Data Systems',
     badge: 'Active Collaboration',
