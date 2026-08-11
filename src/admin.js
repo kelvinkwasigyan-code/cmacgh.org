@@ -108,6 +108,48 @@ let announcements = getStoredData('cmac_announcements', {
   announcement_text: 'Mentorship is now open! Apply for Cohort 2026'
 });
 
+const DEFAULT_WORK_IN_ACTION = [
+  {
+    id: 'w1',
+    title: 'Smart Crop Health Monitoring',
+    category: 'Agro Computing',
+    badge: 'Active Pilot Farm',
+    item_id: 'ID: C-MAC-AGRO-042',
+    location: '📍 Eastern Region, Ghana',
+    description: 'Utilizing C-MAC mobile inference nodes to perform early leaf pathology screening and soil moisture analysis directly in the field.',
+    image_url: '/client-Agrotech.jpeg',
+    metric_1_label: 'Yield Gain',
+    metric_1_val: '+28%',
+    metric_2_label: 'Scan Time',
+    metric_2_val: '< 30s',
+    metric_3_label: 'Disease Risk',
+    metric_3_val: 'Low (9%)',
+    testimonial_quote: 'Having real-time AI diagnostics on my phone right here on the farm helps us detect early fungal infestation before it spreads.',
+    created_at: new Date().toISOString()
+  },
+  {
+    id: 'w2',
+    title: 'Pediatric Anemia Screening AI',
+    category: 'Medical AI',
+    badge: 'Active Clinical Trial',
+    item_id: 'ID: C-MAC-MED-089',
+    location: '📍 Greater Accra, Ghana',
+    description: 'Non-invasive smartphone eye-conjunctiva imaging model detecting pediatric hemoglobin deficiency in rural clinic outposts.',
+    image_url: '/medical-computing.jpeg',
+    metric_1_label: 'Diagnostic Acc.',
+    metric_1_val: '94.2%',
+    metric_2_label: 'Latency',
+    metric_2_val: '1.2s',
+    metric_3_label: 'False Pos.',
+    metric_3_val: '3.1%',
+    testimonial_quote: 'The point-of-care screening model gives our community nurses instant objective insights without needle pricks.',
+    created_at: new Date().toISOString()
+  }
+];
+
+let workInAction = getStoredData('cmac_work_in_action', DEFAULT_WORK_IN_ACTION);
+
+
 // Sync with Supabase on load
 async function syncFromSupabase() {
   try {
@@ -273,6 +315,8 @@ window.switchAdminTab = function (tab) {
   const tabPub = document.getElementById('tabPublications');
   const tabProj = document.getElementById('tabProjects');
   const tabAnn = document.getElementById('tabAnnouncements');
+  const tabWork = document.getElementById('tabWork');
+  const btnWork = document.getElementById('tabBtnWork');
 
   const btnPub = document.getElementById('tabBtnPub');
   const btnProj = document.getElementById('tabBtnProj');
@@ -284,6 +328,8 @@ window.switchAdminTab = function (tab) {
   tabPub.classList.add('hidden');
   tabProj.classList.add('hidden');
   tabAnn.classList.add('hidden');
+  if (tabWork) tabWork.classList.add('hidden');
+  if (btnWork) btnWork.className = 'px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ' + inactiveClasses + ' cursor-pointer';
 
   btnPub.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${inactiveClasses} cursor-pointer`;
   btnProj.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${inactiveClasses} cursor-pointer`;
@@ -297,7 +343,10 @@ window.switchAdminTab = function (tab) {
     btnProj.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${activeClasses} cursor-pointer`;
   } else if (tab === 'announcements') {
     tabAnn.classList.remove('hidden');
-    btnAnn.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${activeClasses} cursor-pointer`;
+    btnAnn.className = `px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ${activeClasses} else if (tab === 'work') {
+    if (tabWork) tabWork.classList.remove('hidden');
+    if (btnWork) btnWork.className = 'px-5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm transition-all border-b-2 ' + activeClasses + ' cursor-pointer';
+  } cursor-pointer`;
   }
 };
 
@@ -319,6 +368,7 @@ function renderDashboard() {
 
   renderPublicationsTable(publications);
   renderProjectsGrid(projects);
+  renderWorkInActionGrid(workInAction);
 }
 
 // ==============================================================================
@@ -685,3 +735,183 @@ if (document.readyState === 'loading') {
 } else {
   checkSession();
 }
+
+
+// ==============================================================================
+// 10. WORK IN ACTION MANAGEMENT
+// ==============================================================================
+function renderWorkInActionGrid(items) {
+  const grid = document.getElementById('workGrid');
+  if (!grid) return;
+
+  grid.innerHTML = items.map(w => `
+    <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] border border-slate-800">
+      <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
+      
+      <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold rounded-md border border-emerald-500/30 backdrop-blur-sm">
+            ${w.badge || 'Active Case Study'}
+          </span>
+          <span class="text-[10px] font-mono text-slate-300 bg-slate-900/50 px-2 py-1 rounded backdrop-blur-sm">
+            ${w.item_id || 'ID: C-MAC-CASE'}
+          </span>
+        </div>
+
+        <div class="mt-6">
+          <span class="inline-block px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
+            ${w.location || '📍 Ghana'}
+          </span>
+
+          <h4 class="text-xl font-bold text-white mb-2">${w.title}</h4>
+          <p class="text-slate-300 text-xs leading-relaxed mb-4 line-clamp-3">${w.description}</p>
+
+          <div class="grid grid-cols-3 gap-2 bg-slate-900/60 backdrop-blur-md p-3 rounded-xl border border-slate-700 font-mono text-[11px] mb-4">
+            <div>
+              <span class="text-[9px] text-slate-400 uppercase block">${w.metric_1_label || 'Metric 1'}</span>
+              <strong class="text-emerald-400 font-extrabold">${w.metric_1_val || '--'}</strong>
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 uppercase block">${w.metric_2_label || 'Metric 2'}</span>
+              <strong class="text-white font-extrabold">${w.metric_2_val || '--'}</strong>
+            </div>
+            <div>
+              <span class="text-[9px] text-slate-400 uppercase block">${w.metric_3_label || 'Metric 3'}</span>
+              <strong class="text-blue-400 font-extrabold">${w.metric_3_val || '--'}</strong>
+            </div>
+          </div>
+
+          ${w.testimonial_quote ? `
+            <blockquote class="border-l-2 border-emerald-500 pl-3 italic text-[10px] text-slate-300 mb-4">
+              "${w.testimonial_quote}"
+            </blockquote>
+          ` : ''}
+
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-700/60">
+            <button type="button" onclick="editWorkInAction('${w.id}')"
+              class="px-3 py-1.5 bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+              ✏️ Edit
+            </button>
+            <button type="button" onclick="deleteWorkInAction('${w.id}')"
+              class="px-3 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+const workModal = document.getElementById('workModal');
+const workForm = document.getElementById('workForm');
+
+window.openNewWorkModal = function () {
+  if (workForm) workForm.reset();
+  document.getElementById('workId').value = '';
+  document.getElementById('workModalTitle').textContent = 'Add Work in Action Case Study';
+  document.getElementById('workImage').value = '/client-Agrotech.jpeg';
+  document.getElementById('workBadge').value = 'Active Pilot Farm';
+  document.getElementById('workItemId').value = 'ID: C-MAC-AGRO-0' + Math.floor(Math.random() * 90 + 10);
+  document.getElementById('workLocation').value = '📍 Eastern Region, Ghana';
+  document.getElementById('workM1Label').value = 'Yield Gain';
+  document.getElementById('workM1Val').value = '+28%';
+  document.getElementById('workM2Label').value = 'Scan Time';
+  document.getElementById('workM2Val').value = '< 30s';
+  document.getElementById('workM3Label').value = 'Disease Risk';
+  document.getElementById('workM3Val').value = 'Low (9%)';
+  if (workModal) workModal.classList.remove('hidden');
+};
+
+window.closeWorkModal = function () {
+  if (workModal) workModal.classList.add('hidden');
+};
+
+window.editWorkInAction = function (id) {
+  const item = workInAction.find(w => w.id === id);
+  if (!item) return;
+
+  document.getElementById('workId').value = item.id;
+  document.getElementById('workTitle').value = item.title || '';
+  document.getElementById('workCategory').value = item.category || 'Agro Computing';
+  document.getElementById('workBadge').value = item.badge || '';
+  document.getElementById('workItemId').value = item.item_id || '';
+  document.getElementById('workLocation').value = item.location || '';
+  document.getElementById('workImage').value = item.image_url || '';
+  document.getElementById('workDesc').value = item.description || '';
+  document.getElementById('workM1Label').value = item.metric_1_label || '';
+  document.getElementById('workM1Val').value = item.metric_1_val || '';
+  document.getElementById('workM2Label').value = item.metric_2_label || '';
+  document.getElementById('workM2Val').value = item.metric_2_val || '';
+  document.getElementById('workM3Label').value = item.metric_3_label || '';
+  document.getElementById('workM3Val').value = item.metric_3_val || '';
+  document.getElementById('workQuote').value = item.testimonial_quote || '';
+
+  document.getElementById('workModalTitle').textContent = 'Edit Work in Action Case Study';
+  if (workModal) workModal.classList.remove('hidden');
+};
+
+window.deleteWorkInAction = async function (id) {
+  if (!confirm('Are you sure you want to delete this case study?')) return;
+  
+  try {
+    await supabase.from('work_in_action').delete().eq('id', id);
+  } catch (err) {
+    console.warn('Supabase work delete error', err);
+  }
+
+  workInAction = workInAction.filter(w => w.id !== id);
+  setStoredData('cmac_work_in_action', workInAction);
+  renderDashboard();
+};
+
+if (workForm) {
+  workForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('workId').value;
+
+    const workData = {
+      title: document.getElementById('workTitle').value.trim(),
+      category: document.getElementById('workCategory').value,
+      badge: document.getElementById('workBadge').value.trim(),
+      item_id: document.getElementById('workItemId').value.trim(),
+      location: document.getElementById('workLocation').value.trim(),
+      image_url: document.getElementById('workImage').value.trim() || '/client-Agrotech.jpeg',
+      description: document.getElementById('workDesc').value.trim(),
+      metric_1_label: document.getElementById('workM1Label').value.trim() || 'Metric 1',
+      metric_1_val: document.getElementById('workM1Val').value.trim() || '--',
+      metric_2_label: document.getElementById('workM2Label').value.trim() || 'Metric 2',
+      metric_2_val: document.getElementById('workM2Val').value.trim() || '--',
+      metric_3_label: document.getElementById('workM3Label').value.trim() || 'Metric 3',
+      metric_3_val: document.getElementById('workM3Val').value.trim() || '--',
+      testimonial_quote: document.getElementById('workQuote').value.trim(),
+      created_at: new Date().toISOString()
+    };
+
+    try {
+      if (id && id.length > 10) {
+        await supabase.from('work_in_action').update(workData).eq('id', id);
+      } else {
+        const { data } = await supabase.from('work_in_action').insert([workData]).select();
+        if (data && data[0]) workData.id = data[0].id;
+      }
+    } catch (err) {
+      console.warn('Supabase work save error', err);
+    }
+
+    if (!workData.id) workData.id = id || 'work_' + Date.now();
+
+    if (id) {
+      const idx = workInAction.findIndex(w => w.id === id);
+      if (idx !== -1) workInAction[idx] = workData;
+    } else {
+      workInAction.unshift(workData);
+    }
+
+    setStoredData('cmac_work_in_action', workInAction);
+    closeWorkModal();
+    renderDashboard();
+  });
+}
+
