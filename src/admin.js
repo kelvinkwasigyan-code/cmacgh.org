@@ -649,14 +649,15 @@ window.switchAdminTab = function (tab) {
   const tabAnn = document.getElementById('tabAnnouncements');
   const tabProf = document.getElementById('tabProfile');
 
-  const btnPub = document.getElementById('tabBtnPub');
-  const btnProj = document.getElementById('tabBtnProj');
-  const btnWork = document.getElementById('tabBtnWork');
-  const btnAnn = document.getElementById('tabBtnAnnounce');
-  const btnProf = document.getElementById('tabBtnProfile');
+  const btnPub = document.getElementById('sidebarBtnPub');
+  const btnProj = document.getElementById('sidebarBtnProj');
+  const btnWork = document.getElementById('sidebarBtnWork');
+  const btnAnn = document.getElementById('sidebarBtnAnnounce');
+  const btnProf = document.getElementById('sidebarBtnProfile');
 
-  const activeClasses = 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm font-bold';
-  const inactiveClasses = 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-bold';
+  const activeClasses = 'text-white bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400';
+  const inactiveClasses = 'text-slate-400 hover:text-white hover:bg-slate-800';
+  const baseClasses = 'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all group';
 
   if (tabPub) tabPub.classList.add('hidden');
   if (tabProj) tabProj.classList.add('hidden');
@@ -664,27 +665,27 @@ window.switchAdminTab = function (tab) {
   if (tabAnn) tabAnn.classList.add('hidden');
   if (tabProf) tabProf.classList.add('hidden');
 
-  if (btnPub) btnPub.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
-  if (btnProj) btnProj.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
-  if (btnWork) btnWork.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
-  if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
-  if (btnProf) btnProf.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${inactiveClasses} cursor-pointer whitespace-nowrap`;
+  if (btnPub) btnPub.className = `${baseClasses} ${inactiveClasses}`;
+  if (btnProj) btnProj.className = `${baseClasses} ${inactiveClasses}`;
+  if (btnWork) btnWork.className = `${baseClasses} ${inactiveClasses}`;
+  if (btnAnn) btnAnn.className = `${baseClasses} ${inactiveClasses}`;
+  if (btnProf) btnProf.className = `${baseClasses} ${inactiveClasses}`;
 
   if (tab === 'publications') {
     if (tabPub) tabPub.classList.remove('hidden');
-    if (btnPub) btnPub.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+    if (btnPub) btnPub.className = `${baseClasses} ${activeClasses}`;
   } else if (tab === 'projects') {
     if (tabProj) tabProj.classList.remove('hidden');
-    if (btnProj) btnProj.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+    if (btnProj) btnProj.className = `${baseClasses} ${activeClasses}`;
   } else if (tab === 'work') {
     if (tabWork) tabWork.classList.remove('hidden');
-    if (btnWork) btnWork.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+    if (btnWork) btnWork.className = `${baseClasses} ${activeClasses}`;
   } else if (tab === 'announcements') {
     if (tabAnn) tabAnn.classList.remove('hidden');
-    if (btnAnn) btnAnn.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+    if (btnAnn) btnAnn.className = `${baseClasses} ${activeClasses}`;
   } else if (tab === 'profile') {
     if (tabProf) tabProf.classList.remove('hidden');
-    if (btnProf) btnProf.className = `px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${activeClasses} cursor-pointer whitespace-nowrap`;
+    if (btnProf) btnProf.className = `${baseClasses} ${activeClasses}`;
     populateProfileTabFields();
   }
 };
