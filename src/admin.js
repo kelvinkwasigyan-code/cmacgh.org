@@ -249,39 +249,185 @@ let authMode = 'signin';
 
 window.setAuthMode = function (mode) {
   authMode = mode;
+  const tabsContainer = document.getElementById('authTabsContainer');
+  const recoveryHeader = document.getElementById('authRecoveryHeader');
+  const recoveryTitle = document.getElementById('recoveryTitleText');
+  const recoverySubtitle = document.getElementById('recoverySubtitleText');
+
   const btnIn = document.getElementById('tabModeSignIn');
   const btnUp = document.getElementById('tabModeSignUp');
   const submitBtn = document.getElementById('loginBtn');
+
   const nameBox = document.getElementById('nameFieldContainer');
-  authAlert.classList.add('hidden');
+  const emailBox = document.getElementById('emailFieldContainer');
+  const passBox = document.getElementById('passwordFieldContainer');
+  const recoveryBox = document.getElementById('recoveryFieldsContainer');
+  const demoBox = document.getElementById('demoModeContainer');
+
+  const authAlert = document.getElementById('authAlert');
+  const authSuccess = document.getElementById('authSuccessAlert');
+  if (authAlert) authAlert.classList.add('hidden');
+  if (authSuccess) authSuccess.classList.add('hidden');
+
+  const activeTabClass = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-sm transition-all cursor-pointer';
+  const inactiveTabClass = 'flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition-all cursor-pointer';
 
   if (mode === 'signup') {
-    btnUp.className = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-sm transition-all cursor-pointer';
-    btnIn.className = 'flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition-all cursor-pointer';
+    if (tabsContainer) tabsContainer.classList.remove('hidden');
+    if (recoveryHeader) recoveryHeader.classList.add('hidden');
+
+    if (btnUp) btnUp.className = activeTabClass;
+    if (btnIn) btnIn.className = inactiveTabClass;
+
     if (nameBox) nameBox.classList.remove('hidden');
-    submitBtn.innerHTML = `
-      <span>Register Director Account</span>
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-    `;
-  } else {
-    btnIn.className = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-sm transition-all cursor-pointer';
-    btnUp.className = 'flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition-all cursor-pointer';
+    if (emailBox) emailBox.classList.remove('hidden');
+    if (passBox) passBox.classList.remove('hidden');
+    if (recoveryBox) recoveryBox.classList.add('hidden');
+    if (demoBox) demoBox.classList.remove('hidden');
+
+    if (submitBtn) {
+      submitBtn.innerHTML = `
+        <span>Register Director Account</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      `;
+    }
+  } else if (mode === 'forgot') {
+    if (tabsContainer) tabsContainer.classList.add('hidden');
+    if (recoveryHeader) recoveryHeader.classList.remove('hidden');
+    if (recoveryTitle) recoveryTitle.textContent = 'Forgot Your Password?';
+    if (recoverySubtitle) recoverySubtitle.textContent = "Enter your registered director email and we'll send a secure password reset link directly to your inbox.";
+
     if (nameBox) nameBox.classList.add('hidden');
-    submitBtn.innerHTML = `
-      <span>Sign In to Portal</span>
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-    `;
+    if (emailBox) emailBox.classList.remove('hidden');
+    if (passBox) passBox.classList.add('hidden');
+    if (recoveryBox) recoveryBox.classList.add('hidden');
+    if (demoBox) demoBox.classList.add('hidden');
+
+    if (submitBtn) {
+      submitBtn.innerHTML = `
+        <span>Send Password Reset Link</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      `;
+    }
+  } else if (mode === 'recovery') {
+    if (tabsContainer) tabsContainer.classList.add('hidden');
+    if (recoveryHeader) recoveryHeader.classList.remove('hidden');
+    if (recoveryTitle) recoveryTitle.textContent = 'Set New Password';
+    if (recoverySubtitle) recoverySubtitle.textContent = 'Enter your new director account password below to finish recovery.';
+
+    if (nameBox) nameBox.classList.add('hidden');
+    if (emailBox) emailBox.classList.add('hidden');
+    if (passBox) passBox.classList.add('hidden');
+    if (recoveryBox) recoveryBox.classList.remove('hidden');
+    if (demoBox) demoBox.classList.add('hidden');
+
+    if (submitBtn) {
+      submitBtn.innerHTML = `
+        <span>Update Password &amp; Log In</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      `;
+    }
+  } else {
+    // Default 'signin'
+    if (tabsContainer) tabsContainer.classList.remove('hidden');
+    if (recoveryHeader) recoveryHeader.classList.add('hidden');
+
+    if (btnIn) btnIn.className = activeTabClass;
+    if (btnUp) btnUp.className = inactiveTabClass;
+
+    if (nameBox) nameBox.classList.add('hidden');
+    if (emailBox) emailBox.classList.remove('hidden');
+    if (passBox) passBox.classList.remove('hidden');
+    if (recoveryBox) recoveryBox.classList.add('hidden');
+    if (demoBox) demoBox.classList.remove('hidden');
+
+    if (submitBtn) {
+      submitBtn.innerHTML = `
+        <span>Sign In to Portal</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      `;
+    }
   }
 };
 
 if (loginForm) {
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = document.getElementById('loginEmail').value.trim();
-    const pass = document.getElementById('loginPassword').value.trim();
+    const email = document.getElementById('loginEmail')?.value.trim() || '';
+    const pass = document.getElementById('loginPassword')?.value.trim() || '';
     const fullName = document.getElementById('loginName')?.value.trim() || 'C-MAC Director';
-    authAlert.classList.add('hidden');
+    
+    const authAlert = document.getElementById('authAlert');
+    const authSuccess = document.getElementById('authSuccessAlert');
+    if (authAlert) authAlert.classList.add('hidden');
+    if (authSuccess) authSuccess.classList.add('hidden');
 
+    // 1. FORGOT PASSWORD MODE
+    if (authMode === 'forgot') {
+      if (!email || !email.includes('@')) {
+        authAlert.textContent = 'Please enter a valid email address.';
+        authAlert.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + '/admin.html'
+        });
+
+        if (error) {
+          authAlert.textContent = error.message;
+          authAlert.classList.remove('hidden');
+        } else {
+          authSuccess.innerHTML = `
+            <strong>Reset link sent!</strong><br />
+            A secure recovery email has been sent to <strong>${email}</strong>. Please check your inbox (and spam/junk folder) and click the link to reset your password.
+          `;
+          authSuccess.classList.remove('hidden');
+        }
+      } catch (err) {
+        authAlert.textContent = 'Password reset request failed: ' + err.message;
+        authAlert.classList.remove('hidden');
+      }
+      return;
+    }
+
+    // 2. RECOVERY (SET NEW PASSWORD) MODE
+    if (authMode === 'recovery') {
+      const p1 = document.getElementById('recoveryNewPassword')?.value.trim() || '';
+      const p2 = document.getElementById('recoveryConfirmPassword')?.value.trim() || '';
+
+      if (p1.length < 6) {
+        authAlert.textContent = 'Password must be at least 6 characters long.';
+        authAlert.classList.remove('hidden');
+        return;
+      }
+      if (p1 !== p2) {
+        authAlert.textContent = 'New passwords do not match. Please verify.';
+        authAlert.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase.auth.updateUser({ password: p1 });
+        if (error) {
+          authAlert.textContent = error.message;
+          authAlert.classList.remove('hidden');
+        } else {
+          localStorage.setItem('cmac_admin_session', 'active');
+          if (data?.user?.email) localStorage.setItem('cmac_admin_email', data.user.email);
+          alert('Password successfully reset! Welcome to the portal.');
+          window.location.hash = '';
+          checkSession();
+        }
+      } catch (err) {
+        authAlert.textContent = 'Failed to set new password: ' + err.message;
+        authAlert.classList.remove('hidden');
+      }
+      return;
+    }
+
+    // 3. REGISTER DIRECTOR (SIGNUP) MODE
     if (authMode === 'signup') {
       try {
         const { data, error } = await supabase.auth.signUp({
@@ -310,6 +456,7 @@ if (loginForm) {
         return;
       }
     } else {
+      // 4. SIGN IN MODE
       try {
         const { data, error } = await supabase.auth.signInWithPassword({
           email,
@@ -335,11 +482,35 @@ if (loginForm) {
         localStorage.setItem('cmac_admin_email', email);
         checkSession();
       } else {
-        authAlert.textContent = 'Invalid credentials. If this is your first time, click "Register Director" above to set up your account.';
+        authAlert.textContent = 'Invalid credentials. If you forgot your password, click "Forgot Password?" above or use "Register Director".';
         authAlert.classList.remove('hidden');
       }
     }
   });
+}
+
+// Listen for Supabase password recovery events from email links
+try {
+  supabase.auth.onAuthStateChange(async (event) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      const authScr = document.getElementById('authScreen');
+      const appScr = document.getElementById('adminApp');
+      if (authScr) authScr.classList.remove('hidden');
+      if (appScr) appScr.classList.add('hidden');
+      setAuthMode('recovery');
+    }
+  });
+} catch (e) {}
+
+// Check on initial page load if redirected with recovery token in URL hash
+if (typeof window !== 'undefined' && window.location.hash) {
+  if (window.location.hash.includes('type=recovery') || window.location.hash.includes('access_token')) {
+    const authScr = document.getElementById('authScreen');
+    const appScr = document.getElementById('adminApp');
+    if (authScr) authScr.classList.remove('hidden');
+    if (appScr) appScr.classList.add('hidden');
+    setAuthMode('recovery');
+  }
 }
 
 window.bypassAuthDemo = function () {
