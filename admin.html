@@ -16,14 +16,14 @@
   <style>
     /* Light Glassmorphism Styles */
     .light-glass-panel {
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(16, 185, 129, 0.18);
       box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.04), 0 0 15px rgba(16, 185, 129, 0.05);
     }
     .light-glass-panel-hover:hover {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-color: rgba(16, 185, 129, 0.35);
       box-shadow: 0 15px 40px -5px rgba(16, 185, 129, 0.12);
     }
@@ -38,7 +38,7 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
     }
     .light-glass-modal {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
       border: 1px solid rgba(16, 185, 129, 0.25);
@@ -113,8 +113,9 @@
         <div id="authAlert" class="hidden p-3 rounded-2xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200"></div>
 
         <button type="submit" id="loginBtn"
-          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-600/20 transition-all cursor-pointer transform active:scale-95">
-          Sign In to Portal →
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-xl shadow-emerald-600/20 transition-all cursor-pointer transform active:scale-95 flex items-center justify-center gap-2">
+          <span>Sign In to Portal</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
 
         <div class="pt-4 border-t border-slate-200/80 text-center">
@@ -153,12 +154,15 @@
         <div class="flex items-center gap-3">
           <button type="button" onclick="openConfigModal()"
             class="px-3.5 py-2 light-glass-panel light-glass-panel-hover text-slate-700 hover:text-slate-900 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border border-emerald-500/20 shadow-2xs">
-            <span>⚙️</span> Database Config
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Database Config</span>
           </button>
 
           <a href="/index.html" target="_blank"
             class="hidden sm:inline-flex px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-700 rounded-xl text-xs font-bold border border-emerald-200 transition-all items-center gap-1.5">
-            <span>🌐</span> Live Site ↗
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            <span>Live Site</span>
+            <svg class="w-3 h-3 ml-0.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
 
           <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
@@ -188,7 +192,9 @@
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Publications</p>
               <h3 class="text-3xl font-black text-slate-900 mt-1" id="statPubCount">0</h3>
             </div>
-            <span class="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 text-lg">📚</span>
+            <span class="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </span>
           </div>
           <p class="text-[11px] text-slate-500 mt-2">Indexed in Scopus &amp; IEEE</p>
         </div>
@@ -200,7 +206,9 @@
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Research Projects</p>
               <h3 class="text-3xl font-black text-slate-900 mt-1" id="statProjCount">0</h3>
             </div>
-            <span class="p-2.5 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200 text-lg">🔬</span>
+            <span class="p-2.5 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </span>
           </div>
           <p class="text-[11px] text-slate-500 mt-2">Medical AI &amp; Agro Telemetry</p>
         </div>
@@ -214,17 +222,20 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Applications Open
               </h3>
             </div>
-            <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 text-lg">📢</span>
+            <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+            </span>
           </div>
           <p class="text-[11px] text-slate-500 mt-2">Cohort 2026</p>
         </div>
 
         <!-- Stat 4: Fast Actions -->
         <div class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white rounded-3xl p-5 flex flex-col justify-between shadow-lg shadow-emerald-600/15">
-          <p class="text-[11px] font-bold text-emerald-100 uppercase tracking-wider">Quick Upload</p>
+          <p class="text-[11px] font-bold text-emerald-100 uppercase tracking-wider">Quick Action</p>
           <button type="button" onclick="openNewPubModal()"
-            class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-emerald-900 font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-            <span>➕</span> Upload New Paper
+            class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-emerald-900 font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            <span>Upload New Paper</span>
           </button>
         </div>
       </div>
@@ -232,17 +243,24 @@
       <!-- MAIN GLASS SEGMENTED TAB NAVIGATION -->
       <div class="flex items-center gap-2 p-1.5 light-glass-panel rounded-2xl mb-8 overflow-x-auto border border-emerald-500/20">
         <button type="button" onclick="switchAdminTab('publications')" id="tabBtnPub"
-          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm cursor-pointer whitespace-nowrap">
-          📚 Publications
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm cursor-pointer whitespace-nowrap flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Publications</span>
         </button>
         <button type="button" onclick="switchAdminTab('projects')" id="tabBtnProj"
-          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap">
-          🔬 Research Hub Projects
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          <span>Research Hub Projects</span>
         </button>
-        <button type="button" onclick="switchAdminTab('work')" id="tabBtnWork" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap">🎬 Our Work in Action</button>
+        <button type="button" onclick="switchAdminTab('work')" id="tabBtnWork"
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Our Work in Action</span>
+        </button>
         <button type="button" onclick="switchAdminTab('announcements')" id="tabBtnAnnounce"
-          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap">
-          📢 Mentorship &amp; Announcements
+          class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 cursor-pointer whitespace-nowrap flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+          <span>Mentorship &amp; Announcements</span>
         </button>
       </div>
 
@@ -250,9 +268,11 @@
       <section id="tabPublications" class="space-y-6">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 light-glass-panel p-4 rounded-3xl border border-emerald-500/20">
           <div class="relative flex-1 w-full sm:w-auto">
-            <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600 text-sm">🔍</span>
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </span>
             <input type="text" id="searchPubInput" oninput="filterAdminPublications()" placeholder="Search publications by title, author, or keyword..."
-              class="w-full pl-9 pr-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
+              class="w-full pl-10 pr-4 py-2.5 light-glass-input rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none" />
           </div>
 
           <div class="flex items-center gap-3 w-full sm:w-auto">
@@ -267,7 +287,8 @@
 
             <button type="button" onclick="openNewPubModal()"
               class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl transition-all shadow-md shadow-emerald-600/15 flex items-center gap-1.5 shrink-0 cursor-pointer">
-              <span>➕</span> Add Paper
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+              <span>Add Paper</span>
             </button>
           </div>
         </div>
@@ -303,7 +324,8 @@
 
           <button type="button" onclick="openNewProjModal()"
             class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl transition-all shadow-md shadow-emerald-600/15 flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <span>➕</span> Create New Project
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            <span>Create New Project</span>
           </button>
         </div>
 
@@ -323,7 +345,8 @@
 
           <button type="button" onclick="openNewWorkModal()"
             class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl transition-all shadow-md shadow-emerald-600/15 flex items-center gap-1.5 shrink-0 cursor-pointer">
-            <span>➕</span> Add Deployment Card
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Deployment Card</span>
           </button>
         </div>
 
@@ -332,8 +355,6 @@
           <!-- Populated dynamically via src/admin.js -->
         </div>
       </section>
-  
-</section>
 
       <!-- TAB 4: MENTORSHIP & ANNOUNCEMENTS -->
       <section id="tabAnnouncements" class="hidden space-y-6">
@@ -366,8 +387,9 @@
             </div>
 
             <button type="submit"
-              class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-600/15 transition-all cursor-pointer">
-              Save Announcement Settings
+              class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-600/15 transition-all cursor-pointer flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Save Announcement Settings</span>
             </button>
           </form>
         </div>
@@ -381,7 +403,8 @@
     <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="pubModalTitle">
-          <span>📚</span> Upload New Publication
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Upload New Publication</span>
         </h3>
         <button type="button" onclick="closePubModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
@@ -451,8 +474,9 @@
             Cancel
           </button>
           <button type="submit"
-            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
-            Save Publication
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Save Publication</span>
           </button>
         </div>
       </form>
@@ -464,7 +488,8 @@
     <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="projModalTitle">
-          <span>🔬</span> Create Research Project Card
+          <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          <span>Create Research Project Card</span>
         </h3>
         <button type="button" onclick="closeProjModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
@@ -520,8 +545,9 @@
             Cancel
           </button>
           <button type="submit"
-            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
-            Save Project Card
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Save Project Card</span>
           </button>
         </div>
       </form>
@@ -533,7 +559,8 @@
     <div class="light-glass-modal rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-6">
         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2" id="workModalTitle">
-          <span>🎬</span> Add Work in Action Deployment
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Add Work in Action Deployment</span>
         </h3>
         <button type="button" onclick="closeWorkModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
@@ -595,21 +622,22 @@
             Cancel
           </button>
           <button type="submit"
-            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer">
-            Save Deployment Card
+            class="px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md transition-all cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Save Deployment Card</span>
           </button>
         </div>
       </form>
     </div>
   </div>
-  
 
   <!-- LIGHT GLASS MODAL: DATABASE CONFIGURATION -->
   <div id="configModal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
     <div class="light-glass-modal rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-4">
         <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <span>⚙️</span> Cloud Database Configuration
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Cloud Database Configuration</span>
         </h3>
         <button type="button" onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
       </div>
@@ -635,7 +663,10 @@
           <button type="button" onclick="resetConfigToDemo()" class="text-xs text-rose-600 hover:underline font-semibold">Reset to Local</button>
           <div class="flex gap-2">
             <button type="button" onclick="closeConfigModal()" class="px-4 py-2 light-glass-panel text-xs text-slate-600 rounded-2xl font-bold">Cancel</button>
-            <button type="submit" class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md">Save &amp; Connect</button>
+            <button type="submit" class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-xs rounded-2xl shadow-md flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Save &amp; Connect</span>
+            </button>
           </div>
         </div>
       </form>

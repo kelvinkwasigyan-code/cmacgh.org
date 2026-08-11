@@ -372,8 +372,9 @@ function renderPublicationsTable(items) {
     <tr class="hover:bg-emerald-50/50 transition-colors">
       <td class="py-4 px-5 max-w-md">
         <h4 class="font-bold text-slate-900 text-xs leading-snug mb-1">${pub.title}</h4>
-        <p class="text-[11px] text-slate-500 flex items-center gap-1 font-medium">
-          <span>👥</span> ${pub.authors}
+        <p class="text-[11px] text-slate-500 flex items-center gap-1.5 font-medium">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>${pub.authors}</span>
         </p>
       </td>
       <td class="py-4 px-5 whitespace-nowrap">
@@ -389,25 +390,25 @@ function renderPublicationsTable(items) {
         <div class="flex items-center gap-2">
           ${
             pub.doi_url
-              ? `<a href="${pub.doi_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold border border-slate-200" title="Open DOI">DOI ↗</a>`
+              ? `<a href="${pub.doi_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold border border-slate-200 inline-flex items-center gap-1" title="Open DOI"><span>DOI</span> <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`
               : ''
           }
           ${
             pub.pdf_url
-              ? `<a href="${pub.pdf_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200" title="View Scholar">Scholar ↗</a>`
+              ? `<a href="${pub.pdf_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-200 inline-flex items-center gap-1" title="View Scholar"><span>Scholar</span> <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>`
               : ''
           }
         </div>
       </td>
       <td class="py-4 px-5 text-right whitespace-nowrap">
-        <div class="flex items-center justify-end gap-2">
+        <div class="flex items-center justify-end gap-1.5">
           <button type="button" onclick="editPublication('${pub.id}')"
-            class="p-2 text-emerald-700 hover:text-emerald-900 hover:bg-emerald-100/80 rounded-xl transition-colors cursor-pointer" title="Edit">
-            ✏️
+            class="p-2 text-emerald-700 hover:text-emerald-900 hover:bg-emerald-100/80 rounded-xl transition-colors cursor-pointer" title="Edit Paper">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           </button>
           <button type="button" onclick="deletePublication('${pub.id}')"
-            class="p-2 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer" title="Delete">
-            🗑️
+            class="p-2 text-rose-600 hover:text-rose-800 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer" title="Delete Paper">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           </button>
         </div>
       </td>
@@ -658,8 +659,9 @@ function renderWorkInActionGrid(items) {
         </div>
 
         <div class="mt-6">
-          <span class="inline-block px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-xl border border-emerald-500/30 mb-3">
-            ${w.location || '📍 Ghana'}
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold rounded-xl border border-emerald-500/30 mb-3">
+            <svg class="w-3 h-3 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>${(w.location || 'Ghana').replace(/^📍\s*/, '')}</span>
           </span>
 
           <h4 class="text-xl font-bold text-white mb-2">${w.title}</h4>
@@ -677,12 +679,14 @@ function renderWorkInActionGrid(items) {
 
           <div class="flex items-center justify-end gap-2 pt-3 border-t border-emerald-500/20">
             <button type="button" onclick="editWorkInAction('${w.id}')"
-              class="px-3.5 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold rounded-xl transition-colors cursor-pointer">
-              ✏️ Edit
+              class="px-3.5 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              <span>Edit</span>
             </button>
             <button type="button" onclick="deleteWorkInAction('${w.id}')"
-              class="px-3.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-xl transition-colors cursor-pointer">
-              🗑️ Delete
+              class="px-3.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span>Delete</span>
             </button>
           </div>
         </div>
@@ -702,7 +706,7 @@ window.openNewWorkModal = function () {
   document.getElementById('workModalTitle').textContent = 'Add Work in Action Deployment';
   document.getElementById('workImage').value = '/client-Agrotech.jpeg';
   document.getElementById('workBadge').value = 'Active Pilot Farm';
-  document.getElementById('workLocation').value = '📍 Eastern Region, Ghana';
+  document.getElementById('workLocation').value = 'Eastern Region, Ghana';
   if (workModal) workModal.classList.remove('hidden');
 };
 
