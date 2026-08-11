@@ -190,9 +190,8 @@ async function syncFromSupabase() {
 // ==============================================================================
 // 3. AUTHENTICATION CONTROLLER & REGISTRATION LOCK SWITCH
 // ==============================================================================
-// Set to TRUE right now so all directors can register their accounts.
-// Change to FALSE whenever you want to permanently lock registration.
-const ALLOW_DIRECTOR_REGISTRATION = true;
+// REGISTRATION PERMANENTLY LOCKED
+const ALLOW_DIRECTOR_REGISTRATION = false;
 
 const authScreen = document.getElementById('authScreen');
 const adminApp = document.getElementById('adminApp');
