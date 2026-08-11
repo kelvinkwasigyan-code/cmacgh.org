@@ -247,6 +247,8 @@ function checkSession() {
     authScreen.classList.remove('hidden');
     adminApp.classList.add('hidden');
 
+    resetLoginFormToFreshState();
+
     // If registration is locked, hide the Register Director tab
     const btnUp = document.getElementById('tabModeSignUp');
     const tabsContainer = document.getElementById('authTabsContainer');
@@ -258,6 +260,45 @@ function checkSession() {
       if (tabsContainer) tabsContainer.classList.remove('hidden');
     }
   }
+}
+
+function resetLoginFormToFreshState() {
+  // Clear all login and recovery input fields
+  const emailInput = document.getElementById('loginEmail');
+  const passInput = document.getElementById('loginPassword');
+  const nameInput = document.getElementById('loginName');
+  const recPass1 = document.getElementById('recoveryNewPassword');
+  const recPass2 = document.getElementById('recoveryConfirmPassword');
+
+  if (emailInput) emailInput.value = '';
+  if (passInput) {
+    passInput.value = '';
+    passInput.type = 'password';
+  }
+  if (nameInput) nameInput.value = '';
+  if (recPass1) {
+    recPass1.value = '';
+    recPass1.type = 'password';
+  }
+  if (recPass2) {
+    recPass2.value = '';
+    recPass2.type = 'password';
+  }
+
+  // Hide and wipe alert messages
+  const authAlert = document.getElementById('authAlert');
+  const authSuccess = document.getElementById('authSuccessAlert');
+  if (authAlert) {
+    authAlert.classList.add('hidden');
+    authAlert.textContent = '';
+  }
+  if (authSuccess) {
+    authSuccess.classList.add('hidden');
+    authSuccess.textContent = '';
+  }
+
+  // Reset auth mode back to signin
+  setAuthMode('signin');
 }
 
 let authMode = 'signin';
@@ -483,7 +524,13 @@ if (loginForm) {
           password: pass
         });
 
-        if (!error && data?.session) {
+        if (error) {
+          authAlert.textContent = error.message || 'Invalid email or password. Please check your credentials and try again.';
+          authAlert.classList.remove('hidden');
+          return;
+        }
+
+        if (data?.session) {
           localStorage.setItem('cmac_admin_session', 'active');
           localStorage.setItem('cmac_admin_email', email);
           if (data.session.user?.user_metadata?.name) {
@@ -491,19 +538,15 @@ if (loginForm) {
           }
           checkSession();
           return;
+        } else {
+          authAlert.textContent = 'Invalid credentials. If you forgot your password, click "Forgot Password?" above.';
+          authAlert.classList.remove('hidden');
+          return;
         }
-      } catch (err) { }
-
-      if (
-        (email.includes('cmacgh.org') || email.includes('admin') || email.includes('@')) &&
-        pass.length >= 4
-      ) {
-        localStorage.setItem('cmac_admin_session', 'active');
-        localStorage.setItem('cmac_admin_email', email);
-        checkSession();
-      } else {
-        authAlert.textContent = 'Invalid credentials. If you forgot your password, click "Forgot Password?" above or use "Register Director".';
+      } catch (err) {
+        authAlert.textContent = 'Sign in error: ' + (err.message || 'Please check your connection and credentials.');
         authAlert.classList.remove('hidden');
+        return;
       }
     }
   });
@@ -537,7 +580,30 @@ window.logoutAdmin = async function () {
   try {
     await supabase.auth.signOut();
   } catch (e) { }
+
+  // Clear all local session storage
   localStorage.removeItem('cmac_admin_session');
+  localStorage.removeItem('cmac_admin_email');
+  localStorage.removeItem('cmac_admin_name');
+
+  // Clear URL hash
+  if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+
+  // Close any open modals
+  if (typeof closeProfileSettingsModal === 'function') closeProfileSettingsModal();
+  if (typeof closePubModal === 'function') closePubModal();
+  if (typeof closeProjModal === 'function') closeProjModal();
+  if (typeof closeWorkModal === 'function') closeWorkModal();
+
+  // Reset tab selection to default
+  if (typeof switchAdminTab === 'function') switchAdminTab('publications');
+
+  // Reset login form inputs and alerts to pristine fresh state
+  resetLoginFormToFreshState();
+
+  // Re-run session check
   checkSession();
 };
 
