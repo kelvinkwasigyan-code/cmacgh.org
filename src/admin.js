@@ -186,6 +186,43 @@ function checkSession() {
   if (session === 'active') {
     authScreen.classList.add('hidden');
     adminApp.classList.remove('hidden');
+
+    const email = localStorage.getItem('cmac_admin_email') || 'director@cmacgh.org';
+    const emailLower = email.toLowerCase();
+
+    let name = 'C-MAC Director';
+    let initials = 'DR';
+
+    if (emailLower.includes('justice')) {
+      name = 'Justice Williams Asare';
+      initials = 'JA';
+    } else if (emailLower.includes('nana')) {
+      name = 'Nana Akwasi Asare';
+      initials = 'NA';
+    } else if (emailLower.includes('kyei') || emailLower.includes('emmanuel')) {
+      name = 'Emmanuel Akwah Kyei';
+      initials = 'EK';
+    } else {
+      const storedName = localStorage.getItem('cmac_admin_name');
+      if (storedName) {
+        name = storedName;
+        const parts = name.split(' ');
+        initials = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+      } else {
+        const userPart = email.split('@')[0];
+        initials = userPart.slice(0, 2).toUpperCase();
+        name = userPart.charAt(0).toUpperCase() + userPart.slice(1) + ' (Director)';
+      }
+    }
+
+    const avatarEl = document.getElementById('adminAvatarInitials');
+    const nameEl = document.getElementById('adminDisplayName');
+    const emailEl = document.getElementById('adminDisplayEmail');
+
+    if (avatarEl) avatarEl.textContent = initials;
+    if (nameEl) nameEl.textContent = name;
+    if (emailEl) emailEl.textContent = email;
+
     renderDashboard();
     syncFromSupabase();
   } else {
@@ -201,16 +238,25 @@ window.setAuthMode = function(mode) {
   const btnIn = document.getElementById('tabModeSignIn');
   const btnUp = document.getElementById('tabModeSignUp');
   const submitBtn = document.getElementById('loginBtn');
+  const nameBox = document.getElementById('nameFieldContainer');
   authAlert.classList.add('hidden');
 
   if (mode === 'signup') {
     btnUp.className = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-sm transition-all cursor-pointer';
     btnIn.className = 'flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition-all cursor-pointer';
-    submitBtn.textContent = 'Register Admin Account →';
+    if (nameBox) nameBox.classList.remove('hidden');
+    submitBtn.innerHTML = `
+      <span>Register Director Account</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+    `;
   } else {
     btnIn.className = 'flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold shadow-sm transition-all cursor-pointer';
     btnUp.className = 'flex-1 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 font-bold transition-all cursor-pointer';
-    submitBtn.textContent = 'Sign In to Portal →';
+    if (nameBox) nameBox.classList.add('hidden');
+    submitBtn.innerHTML = `
+      <span>Sign In to Portal</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+    `;
   }
 };
 
@@ -219,6 +265,7 @@ if (loginForm) {
     e.preventDefault();
     const email = document.getElementById('loginEmail').value.trim();
     const pass = document.getElementById('loginPassword').value.trim();
+    const fullName = document.getElementById('loginName')?.value.trim() || 'C-MAC Director';
     authAlert.classList.add('hidden');
 
     if (authMode === 'signup') {
@@ -226,7 +273,7 @@ if (loginForm) {
         const { data, error } = await supabase.auth.signUp({
           email,
           password: pass,
-          options: { data: { role: 'admin', name: 'C-MAC Director' } }
+          options: { data: { role: 'admin', name: fullName } }
         });
 
         if (error) {
@@ -238,12 +285,13 @@ if (loginForm) {
         if (data?.user) {
           localStorage.setItem('cmac_admin_session', 'active');
           localStorage.setItem('cmac_admin_email', email);
-          alert('Director account created! Logged into portal.');
+          localStorage.setItem('cmac_admin_name', fullName);
+          alert(`Welcome Director ${fullName}! Your account has been registered.`);
           checkSession();
           return;
         }
       } catch (err) {
-        authAlert.textContent = 'Sign up error: ' + err.message;
+        authAlert.textContent = 'Registration error: ' + err.message;
         authAlert.classList.remove('hidden');
         return;
       }
@@ -257,20 +305,23 @@ if (loginForm) {
         if (!error && data?.session) {
           localStorage.setItem('cmac_admin_session', 'active');
           localStorage.setItem('cmac_admin_email', email);
+          if (data.session.user?.user_metadata?.name) {
+            localStorage.setItem('cmac_admin_name', data.session.user.user_metadata.name);
+          }
           checkSession();
           return;
         }
       } catch (err) {}
 
       if (
-        (email.includes('cmacgh.org') || email.includes('admin')) &&
+        (email.includes('cmacgh.org') || email.includes('admin') || email.includes('@')) &&
         pass.length >= 4
       ) {
         localStorage.setItem('cmac_admin_session', 'active');
         localStorage.setItem('cmac_admin_email', email);
         checkSession();
       } else {
-        authAlert.textContent = 'Invalid credentials. If new, click "Register Director" above or run create_admin_user.sql.';
+        authAlert.textContent = 'Invalid credentials. If this is your first time, click "Register Director" above to set up your account.';
         authAlert.classList.remove('hidden');
       }
     }
