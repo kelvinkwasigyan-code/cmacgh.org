@@ -598,7 +598,7 @@ window.logoutAdmin = async function () {
   if (typeof closeWorkModal === 'function') closeWorkModal();
 
   // Reset tab selection to default
-  if (typeof switchAdminTab === 'function') switchAdminTab('publications');
+  if (typeof switchAdminTab === 'function') switchAdminTab('work');
 
   // Reset login form inputs and alerts to pristine fresh state
   resetLoginFormToFreshState();
