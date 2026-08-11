@@ -188,8 +188,12 @@ async function syncFromSupabase() {
 }
 
 // ==============================================================================
-// 3. AUTHENTICATION CONTROLLER
+// 3. AUTHENTICATION CONTROLLER & REGISTRATION LOCK SWITCH
 // ==============================================================================
+// Set to TRUE right now so all directors can register their accounts.
+// Change to FALSE whenever you want to permanently lock registration.
+const ALLOW_DIRECTOR_REGISTRATION = true;
+
 const authScreen = document.getElementById('authScreen');
 const adminApp = document.getElementById('adminApp');
 const loginForm = document.getElementById('loginForm');
@@ -242,12 +246,27 @@ function checkSession() {
   } else {
     authScreen.classList.remove('hidden');
     adminApp.classList.add('hidden');
+
+    // If registration is locked, hide the Register Director tab
+    const btnUp = document.getElementById('tabModeSignUp');
+    const tabsContainer = document.getElementById('authTabsContainer');
+    if (!ALLOW_DIRECTOR_REGISTRATION) {
+      if (btnUp) btnUp.classList.add('hidden');
+      if (tabsContainer) tabsContainer.classList.add('hidden');
+    } else {
+      if (btnUp) btnUp.classList.remove('hidden');
+      if (tabsContainer) tabsContainer.classList.remove('hidden');
+    }
   }
 }
 
 let authMode = 'signin';
 
 window.setAuthMode = function (mode) {
+  if (mode === 'signup' && !ALLOW_DIRECTOR_REGISTRATION) {
+    alert('Director registration is currently locked.');
+    mode = 'signin';
+  }
   authMode = mode;
   const tabsContainer = document.getElementById('authTabsContainer');
   const recoveryHeader = document.getElementById('authRecoveryHeader');
@@ -424,6 +443,12 @@ if (loginForm) {
 
     // 3. REGISTER DIRECTOR (SIGNUP) MODE
     if (authMode === 'signup') {
+      if (!ALLOW_DIRECTOR_REGISTRATION) {
+        authAlert.textContent = 'Director registration is locked. Please sign in with your credentials.';
+        authAlert.classList.remove('hidden');
+        return;
+      }
+
       try {
         const { data, error } = await supabase.auth.signUp({
           email,
