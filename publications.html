@@ -43,7 +43,7 @@
           <button 
             type="button" 
             id="topEmailBtn"
-            onclick="const m=document.getElementById('topEmailMenu'); const isH=m.classList.contains('hidden'); document.querySelectorAll('.top-dropdown-menu').forEach(d=>d.classList.add('hidden')); if(isH) m.classList.remove('hidden');" 
+            onclick="toggleTopDropdown('topEmailMenu')" 
             class="flex items-center gap-1.5 text-emerald-100 hover:text-white transition-colors cursor-pointer py-0.5 font-medium"
             aria-expanded="false"
           >
@@ -72,7 +72,7 @@
           <button 
             type="button" 
             id="topCallBtn"
-            onclick="const m=document.getElementById('topCallMenu'); const isH=m.classList.contains('hidden'); document.querySelectorAll('.top-dropdown-menu').forEach(d=>d.classList.add('hidden')); if(isH) m.classList.remove('hidden');" 
+            onclick="toggleTopDropdown('topCallMenu')" 
             class="flex items-center gap-1.5 text-emerald-100 hover:text-white transition-colors cursor-pointer py-0.5 font-medium"
             aria-expanded="false"
           >
@@ -369,6 +369,7 @@
             <ul class="space-y-1.5 text-xs font-medium text-blue-200/90">
               <li><a href="/support.html" class="hover:text-emerald-400 transition-colors">Helpdesk</a></li>
               <li><a href="/mentorship.html" class="hover:text-emerald-400 transition-colors">Mentorship</a></li>
+              <li><a href="/admin.html" class="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-1"><span class="text-[10px]">🔒</span> Admin Portal</a></li>
             </ul>
           </div>
         </div>

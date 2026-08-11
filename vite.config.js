@@ -19,6 +19,7 @@ export default defineConfig({
         mentorship: resolve(__dirname, 'mentorship.html'),
         publications: resolve(__dirname, 'publications.html'),
         researchHub: resolve(__dirname, 'research-hub.html'),
+        admin: resolve(__dirname, 'admin.html'),
       }
     }
   },
