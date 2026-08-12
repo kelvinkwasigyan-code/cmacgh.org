@@ -95,12 +95,17 @@
 
       </div>
 
-      <!-- Mentorship announcement (hidden on mobile, visible on desktop) -->
-      <div class="hidden lg:flex items-center space-x-2 text-emerald-200">
-        <span class="animate-pulse">📢</span>
-        <span><span class="font-bold text-white">Mentorship</span> is now open!</span>
-        <a href="/mentorship.html"
-          class="ml-1 underline hover:text-white transition-colors font-bold text-emerald-400">Apply Now</a>
+      <!-- Dynamic Marquee Announcement (populated by src/main.js → loadAnnouncements) -->
+      <div class="hidden lg:flex flex-1 overflow-hidden items-center justify-end min-w-0 ml-4">
+        <div id="marquee-wrapper" class="overflow-hidden relative flex-1 min-w-0">
+          <!-- Fade edges -->
+          <div class="absolute inset-y-0 left-0 w-8 z-10 bg-gradient-to-r from-emerald-900 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-y-0 right-0 w-8 z-10 bg-gradient-to-l from-emerald-900 to-transparent pointer-events-none"></div>
+          <!-- Scrolling track (doubled content injected by JS for seamless loop) -->
+          <div id="marquee-track" class="marquee-track animate-marquee flex items-center gap-0 whitespace-nowrap">
+            <!-- Items injected by loadAnnouncements() in src/main.js -->
+          </div>
+        </div>
       </div>
     </div>
   </div>

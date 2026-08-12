@@ -32,12 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initMobileMenu();
   initMentorshipForm();
-  initResearchFilters();
   initResearchHub();
   initCitationModal();
-  initModalListeners();
-  loadWorkInAction();
-  loadMarqueeItems();
   initActiveNav();
   initVideoAutoplay();
   initCardSlideshow();
