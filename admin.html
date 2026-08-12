@@ -266,7 +266,7 @@
       <!-- STATS OVERVIEW CARDS -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <!-- Stat 1: Total Publications -->
-        <div class="bg-white border-y border-r border-l-4 border-slate-200 border-l-emerald-500 shadow-sm hover:shadow-md rounded-xl p-5 relative overflow-hidden transition-all duration-300 group cursor-default">
+        <button type="button" onclick="switchAdminTab('publications')" class="text-left bg-white border-y border-r border-l-4 border-slate-200 border-l-emerald-500 shadow-sm hover:shadow-md rounded-xl p-5 relative overflow-hidden transition-all duration-300 group cursor-pointer hover:-translate-y-1">
           <div class="flex justify-between items-start">
             <div>
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-emerald-600 transition-colors">Publications</p>
@@ -277,10 +277,10 @@
             </span>
           </div>
           <p class="text-[11px] text-slate-400 mt-3 font-medium">Indexed in Scopus &amp; IEEE</p>
-        </div>
+        </button>
 
         <!-- Stat 2: Active Projects -->
-        <div class="bg-white border-y border-r border-l-4 border-slate-200 border-l-teal-500 shadow-sm hover:shadow-md rounded-xl p-5 relative overflow-hidden transition-all duration-300 group cursor-default">
+        <button type="button" onclick="switchAdminTab('projects')" class="text-left bg-white border-y border-r border-l-4 border-slate-200 border-l-teal-500 shadow-sm hover:shadow-md rounded-xl p-5 relative overflow-hidden transition-all duration-300 group cursor-pointer hover:-translate-y-1">
           <div class="flex justify-between items-start">
             <div>
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-teal-600 transition-colors">Research Projects</p>
@@ -291,10 +291,10 @@
             </span>
           </div>
           <p class="text-[11px] text-slate-400 mt-3 font-medium">Medical AI &amp; Agro Telemetry</p>
-        </div>
+        </button>
 
         <!-- Stat 3: Mentorship Cohort -->
-        <div class="bg-white border-y border-r border-l-4 border-slate-200 border-l-amber-500 shadow-sm hover:shadow-md rounded-xl p-5 relative overflow-hidden transition-all duration-300 group cursor-default">
+        <button type="button" onclick="switchAdminTab('announcements')" class="text-left bg-white border-y border-r border-l-4 border-slate-200 border-l-amber-500 shadow-sm hover:shadow-md rounded-xl p-5 relative overflow-hidden transition-all duration-300 group cursor-pointer hover:-translate-y-1">
           <div class="flex justify-between items-start">
             <div>
               <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider group-hover:text-amber-600 transition-colors">Mentorship Status</p>
@@ -307,7 +307,7 @@
             </span>
           </div>
           <p class="text-[11px] text-slate-400 mt-3 font-medium">Cohort 2026</p>
-        </div>
+        </button>
 
         <!-- Stat 4: Fast Actions -->
         <div class="bg-slate-900 border border-slate-800 text-white rounded-xl p-5 flex flex-col justify-between shadow-xl relative overflow-hidden group">
