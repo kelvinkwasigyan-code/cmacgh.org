@@ -34,9 +34,9 @@ export default async function handler(req, res) {
     }
 
     // 2. Extract invite details
-    const { email, role = 'manager' } = req.body;
-    if (!email) {
-      return res.status(400).json({ error: 'Email is required' });
+    const { email, fullName, note = '', role = 'manager' } = req.body;
+    if (!email || !fullName) {
+      return res.status(400).json({ error: 'Email and Full Name are required' });
     }
 
     if (role !== 'manager' && role !== 'admin') {
@@ -55,7 +55,7 @@ export default async function handler(req, res) {
       type: 'invite',
       email: email,
       options: {
-        data: { role: role },
+        data: { role: role, full_name: fullName, assigned_note: note },
         redirectTo: 'https://cmacgh.org/admin.html'
       }
     });
@@ -71,7 +71,7 @@ export default async function handler(req, res) {
     const htmlBody = `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
         <h2 style="color: #047857; text-align: center;">Welcome to C-MAC Innovation Hub</h2>
-        <p style="font-size: 16px; color: #334155;">Hello,</p>
+        <p style="font-size: 16px; color: #334155;">Hello <strong>${fullName}</strong>,</p>
         <p style="font-size: 16px; color: #334155;">You have been invited to join the C-MAC Ghana platform as a <strong>${role}</strong>.</p>
         <p style="font-size: 16px; color: #334155;">Click the button below to set up your password and access the administrative dashboard.</p>
         <div style="text-align: center; margin: 30px 0;">

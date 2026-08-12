@@ -155,13 +155,15 @@ const inviteManagerForm = document.getElementById('invite-manager-form');
 if (inviteManagerForm) {
   inviteManagerForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const fullName = document.getElementById('manager-name').value.trim();
     const email = document.getElementById('manager-email').value.trim();
-    if (!email) return;
+    const note = document.getElementById('manager-note').value.trim();
+    if (!email || !fullName) return;
 
     const btn = document.getElementById('invite-manager-btn');
     const originalBtnHTML = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Sending...</span>`;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Sending invite...</span>`;
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -173,7 +175,7 @@ if (inviteManagerForm) {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${session.access_token}`
         },
-        body: JSON.stringify({ email, role: 'manager' })
+        body: JSON.stringify({ email, fullName, note, role: 'manager' })
       });
 
       const result = await response.json();
@@ -182,8 +184,13 @@ if (inviteManagerForm) {
         throw new Error(result.error || 'Failed to send invitation');
       }
 
-      alert(`Success! Invitation sent to ${email}`);
+      alert(`Success! Invitation sent to ${fullName}`);
       inviteManagerForm.reset();
+      
+      // Refresh directory
+      if (typeof renderManagerDirectory === 'function') {
+        renderManagerDirectory();
+      }
       
     } catch (err) {
       alert(`Error inviting manager: ${err.message}`);
@@ -193,6 +200,77 @@ if (inviteManagerForm) {
     }
   });
 }
+
+window.renderManagerDirectory = async function() {
+  const tbody = document.getElementById('managers-directory');
+  if (!tbody) return;
+
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+
+    const response = await fetch('/api/list-managers', {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${session.access_token}`
+      }
+    });
+
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Failed to fetch managers');
+
+    const managers = result.managers || [];
+
+    if (managers.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="4" class="py-8 px-4 text-center text-slate-500 italic">
+            No active or pending manager invitations found.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    tbody.innerHTML = managers.map(m => {
+      const isPending = !m.last_sign_in_at;
+      const statusBadge = isPending 
+        ? `<span class="px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full font-bold text-[10px] uppercase tracking-wider">Pending Setup</span>`
+        : `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-full font-bold text-[10px] uppercase tracking-wider">Active</span>`;
+      
+      const roleBadge = m.role === 'admin'
+        ? `<span class="inline-flex items-center gap-1"><svg class="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg> Admin</span>`
+        : `<span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md font-medium text-[10px] border border-slate-200">Content Manager</span>`;
+
+      return `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3 px-4">
+            <div class="font-bold text-slate-900">${m.full_name}</div>
+            <div class="text-[10px] text-slate-500">${m.email}</div>
+          </td>
+          <td class="py-3 px-4">
+            <div>${roleBadge}</div>
+            ${m.assigned_note ? `<div class="text-[10px] text-slate-400 mt-1 italic">${m.assigned_note}</div>` : ''}
+          </td>
+          <td class="py-3 px-4">${statusBadge}</td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="alert('Revoke feature coming soon for ${m.full_name}')" class="text-[10px] font-bold text-red-500 hover:text-red-700 hover:bg-red-50 px-2 py-1 rounded transition-colors uppercase">Revoke Access</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+  } catch (err) {
+    console.error('Error rendering managers directory:', err);
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="4" class="py-8 px-4 text-center text-red-500 italic">
+          Failed to load managers directory.
+        </td>
+      </tr>
+    `;
+  }
+};
 
 // Sync from Supabase on load
 async function syncFromSupabase() {
@@ -388,6 +466,7 @@ async function checkSession() {
     renderDashboard();
     syncFromSupabase();
     if (typeof loadInboxData === 'function') loadInboxData();
+    if (typeof renderManagerDirectory === 'function') renderManagerDirectory();
   } else {
     authScreen.classList.remove('hidden');
     adminApp.classList.add('hidden');
