@@ -31,8 +31,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initSimulator();
   initContactForm();
   initMobileMenu();
+  initMentorshipForm();
+  initResearchFilters();
   initResearchHub();
   initCitationModal();
+  initModalListeners();
+  loadWorkInAction();
+  loadMarqueeItems();
   initActiveNav();
   initVideoAutoplay();
   initCardSlideshow();
@@ -379,11 +384,13 @@ function initContactForm() {
 
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const nameInput = document.getElementById('contactName');
     const emailInput = document.getElementById('contactEmail');
+    const categoryInput = document.getElementById('contactCategory');
+    const subjectInput = document.getElementById('contactSubject');
     const messageInput = document.getElementById('contactMessage');
     const submitBtn = form.querySelector('button[type="submit"]');
 
@@ -403,15 +410,28 @@ function initContactForm() {
       `;
     }
 
-    setTimeout(() => {
+    try {
+      const { error } = await supabase.from('inquiries').insert([{
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        category: categoryInput?.value || 'general',
+        subject: subjectInput?.value.trim() || '',
+        message: messageInput.value.trim()
+      }]);
+
+      if (error) throw error;
+
+      form.reset();
+      showToast(`Thank you, ${nameInput.value.trim()}! Your inquiry has been sent to our team.`);
+    } catch (err) {
+      console.error(err);
+      showToast('Error sending inquiry. Please try again or email us directly.', false);
+    } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHtml;
       }
-      form.reset();
-
-      showToast(`Thank you, ${nameInput.value.trim()}! Your inquiry has been routed to the C-MAC Academic & Research Advisory team in Ghana.`);
-    }, 1200);
+    }
   });
 
   function showToast(message, isSuccess = true) {
@@ -424,6 +444,58 @@ function initContactForm() {
       toast.classList.remove('show');
     }, 5000);
   }
+}
+
+/* ==========================================================================
+   Mentorship Form Submission
+   ========================================================================== */
+function initMentorshipForm() {
+  const form = document.getElementById('mentorship-form');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('mentorshipName');
+    const emailInput = document.getElementById('mentorshipEmail');
+    const institutionInput = document.getElementById('mentorshipInstitution');
+    const trackInput = document.getElementById('mentorshipTrack');
+    const statementInput = document.getElementById('mentorshipStatement');
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    if (!nameInput || !emailInput || !institutionInput || !trackInput || !statementInput) return;
+
+    const originalBtnHtml = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `Submitting...`;
+
+    try {
+      const { error } = await supabase.from('mentorship_applications').insert([{
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        institution: institutionInput.value.trim(),
+        background: trackInput.value,
+        statement: statementInput.value.trim()
+      }]);
+
+      if (error) throw error;
+
+      form.innerHTML = `
+        <div class="text-center py-8">
+          <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h4 class="text-xl font-bold text-slate-900 mb-2">Application Received!</h4>
+          <p class="text-slate-600 text-sm">Thank you, ${nameInput.value.trim()}! We will review your application and contact you soon.</p>
+        </div>
+      `;
+    } catch (err) {
+      console.error(err);
+      alert('Error submitting application. Please try again.');
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+    }
+  });
 }
 
 /* ==========================================================================

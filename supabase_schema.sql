@@ -197,3 +197,22 @@ INSERT INTO public.marquee_announcements (text, link_text, link_url, is_active) 
     true
 )
 ON CONFLICT DO NOTHING;
+
+-- ==============================================================================
+-- 8. STORAGE BUCKETS & POLICIES
+-- ==============================================================================
+
+-- Create buckets for Profile Pictures and Project Images
+INSERT INTO storage.buckets (id, name, public) 
+VALUES 
+    ('avatars', 'avatars', true), 
+    ('project-images', 'project-images', true) 
+ON CONFLICT (id) DO NOTHING;
+
+-- RLS Policies for avatars bucket
+CREATE POLICY "Public Read Avatars" ON storage.objects FOR SELECT USING (bucket_id = 'avatars');
+CREATE POLICY "Auth Manage Avatars" ON storage.objects FOR ALL USING (auth.role() = 'authenticated' AND bucket_id = 'avatars') WITH CHECK (auth.role() = 'authenticated' AND bucket_id = 'avatars');
+
+-- RLS Policies for project-images bucket
+CREATE POLICY "Public Read Project Images" ON storage.objects FOR SELECT USING (bucket_id = 'project-images');
+CREATE POLICY "Auth Manage Project Images" ON storage.objects FOR ALL USING (auth.role() = 'authenticated' AND bucket_id = 'project-images') WITH CHECK (auth.role() = 'authenticated' AND bucket_id = 'project-images');

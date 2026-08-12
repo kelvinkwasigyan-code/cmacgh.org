@@ -226,7 +226,7 @@ window.triggerWelcomeToast = function(user) {
   }
 };
 
-function checkSession() {
+async function checkSession() {
   const session = localStorage.getItem('cmac_admin_session');
   if (session === 'active') {
     authScreen.classList.add('hidden');
@@ -261,18 +261,54 @@ function checkSession() {
     }
 
     const avatarEl = document.getElementById('adminAvatarInitials');
+    const headerImg = document.getElementById('adminHeaderAvatarImg');
     const nameEl = document.getElementById('adminDisplayName');
     const emailEl = document.getElementById('adminDisplayEmail');
+    const profileImage = document.getElementById('profileCardImage');
+    const profileInitials = document.getElementById('profileCardInitials');
 
-    if (avatarEl) avatarEl.textContent = initials;
     if (nameEl) nameEl.textContent = name;
     if (emailEl) emailEl.textContent = email;
+
+    // Fetch live auth user to get avatar_url
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user && user.user_metadata && user.user_metadata.avatar_url) {
+        if (headerImg) {
+          headerImg.src = user.user_metadata.avatar_url;
+          headerImg.classList.remove('hidden');
+        }
+        if (avatarEl) avatarEl.classList.add('hidden');
+
+        if (profileImage) {
+          profileImage.src = user.user_metadata.avatar_url;
+          profileImage.classList.remove('hidden');
+        }
+        if (profileInitials) profileInitials.classList.add('hidden');
+      } else {
+        if (avatarEl) {
+          avatarEl.textContent = initials;
+          avatarEl.classList.remove('hidden');
+        }
+        if (headerImg) headerImg.classList.add('hidden');
+        
+        if (profileInitials) {
+          profileInitials.textContent = initials;
+          profileInitials.classList.remove('hidden');
+        }
+        if (profileImage) profileImage.classList.add('hidden');
+      }
+    } catch (e) {
+      if (avatarEl) avatarEl.textContent = initials;
+      if (profileInitials) profileInitials.textContent = initials;
+    }
 
     // Trigger toast on initial session load if not already seen
     triggerWelcomeToast({ email: email, user_metadata: { name: name } });
 
     renderDashboard();
     syncFromSupabase();
+    if (typeof loadInboxData === 'function') loadInboxData();
   } else {
     authScreen.classList.remove('hidden');
     adminApp.classList.add('hidden');
@@ -648,15 +684,18 @@ window.switchAdminTab = function (tab) {
   const tabWork = document.getElementById('tabWork');
   const tabAnn = document.getElementById('tabAnnouncements');
   const tabProf = document.getElementById('tabProfile');
+  const tabInbox = document.getElementById('tabInbox');
 
   const btnPub = document.getElementById('sidebarBtnPub');
   const btnProj = document.getElementById('sidebarBtnProj');
   const btnWork = document.getElementById('sidebarBtnWork');
   const btnAnn = document.getElementById('sidebarBtnAnnounce');
   const btnProf = document.getElementById('sidebarBtnProfile');
+  const btnInbox = document.getElementById('sidebarBtnInbox');
 
   const activeClasses = 'text-white bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400';
   const inactiveClasses = 'text-slate-400 hover:text-white hover:bg-slate-800';
+  // Use gap-3 as default to prevent breaking the flex layout of other buttons
   const baseClasses = 'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all group';
 
   if (tabPub) tabPub.classList.add('hidden');
@@ -664,12 +703,16 @@ window.switchAdminTab = function (tab) {
   if (tabWork) tabWork.classList.add('hidden');
   if (tabAnn) tabAnn.classList.add('hidden');
   if (tabProf) tabProf.classList.add('hidden');
+  if (tabInbox) tabInbox.classList.add('hidden');
 
   if (btnPub) btnPub.className = `${baseClasses} ${inactiveClasses}`;
   if (btnProj) btnProj.className = `${baseClasses} ${inactiveClasses}`;
   if (btnWork) btnWork.className = `${baseClasses} ${inactiveClasses}`;
   if (btnAnn) btnAnn.className = `${baseClasses} ${inactiveClasses}`;
   if (btnProf) btnProf.className = `${baseClasses} ${inactiveClasses}`;
+  
+  // Inbox has a special justify-between layout if a badge is added
+  if (btnInbox) btnInbox.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold transition-all group ${inactiveClasses}`;
 
   if (tab === 'publications') {
     if (tabPub) tabPub.classList.remove('hidden');
@@ -687,6 +730,18 @@ window.switchAdminTab = function (tab) {
     if (tabProf) tabProf.classList.remove('hidden');
     if (btnProf) btnProf.className = `${baseClasses} ${activeClasses}`;
     populateProfileTabFields();
+  } else if (tab === 'inbox') {
+    if (tabInbox) tabInbox.classList.remove('hidden');
+    if (btnInbox) btnInbox.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold transition-all group ${activeClasses}`;
+    if (typeof loadInboxData === 'function') loadInboxData();
+  }
+
+  // Auto-close sidebar on mobile
+  if (window.innerWidth < 768) {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && !sidebar.classList.contains('-translate-x-full')) {
+      sidebar.classList.add('-translate-x-full');
+    }
   }
 };
 
@@ -971,7 +1026,7 @@ function renderPublicationsTable(items) {
     .map(
       (pub) => `
     <tr class="hover:bg-emerald-50/50 transition-colors">
-      <td class="py-4 px-5 max-w-md">
+      <td class="py-4 px-5 max-w-md min-w-[300px]">
         <h4 class="font-bold text-slate-900 text-xs leading-snug mb-1">${pub.title}</h4>
         <p class="text-[11px] text-slate-500 flex items-center gap-1.5 font-medium">
           <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -1176,7 +1231,21 @@ function renderProjectsGrid(items) {
     .join('');
 }
 
-// Project & Work Image Upload Handlers (Local Computer Storage)
+// ==============================================================================
+// 7.1 FILE UPLOAD HELPER
+// ==============================================================================
+async function uploadFile(bucket, path, file) {
+  const { data, error } = await supabase.storage.from(bucket).upload(path, file, {
+    cacheControl: '3600',
+    upsert: true
+  });
+  if (error) throw error;
+  
+  const { data: publicData } = supabase.storage.from(bucket).getPublicUrl(path);
+  return publicData.publicUrl;
+}
+
+// Project & Work Image Upload Handlers (Local Preview)
 window.handleProjImageUpload = function (event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -1184,15 +1253,73 @@ window.handleProjImageUpload = function (event) {
   const reader = new FileReader();
   reader.onload = function (e) {
     const dataUrl = e.target.result;
-    const imgInput = document.getElementById('projImg');
     const imgPreview = document.getElementById('projImagePreview');
     const fileNameEl = document.getElementById('projImageFileName');
 
-    if (imgInput) imgInput.value = dataUrl;
     if (imgPreview) imgPreview.src = dataUrl;
     if (fileNameEl) fileNameEl.textContent = file.name;
   };
   reader.readAsDataURL(file);
+};
+
+// ==============================================================================
+// 7.2 AVATAR UPLOAD HANDLER
+// ==============================================================================
+window.handleAvatarUpload = async function (event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  try {
+    // Show preview immediately
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const dataUrl = e.target.result;
+      const profileImage = document.getElementById('profileCardImage');
+      const initials = document.getElementById('profileCardInitials');
+      const headerImg = document.getElementById('adminHeaderAvatarImg');
+      const headerInitials = document.getElementById('adminAvatarInitials');
+      
+      if (profileImage) {
+        profileImage.src = dataUrl;
+        profileImage.classList.remove('hidden');
+      }
+      if (initials) initials.classList.add('hidden');
+      
+      if (headerImg) {
+        headerImg.src = dataUrl;
+        headerImg.classList.remove('hidden');
+      }
+      if (headerInitials) headerInitials.classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+
+    // Get current user ID
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error('Not authenticated');
+
+    // Upload to Supabase Storage
+    const fileExt = file.name.split('.').pop();
+    const fileName = `avatar_${user.id}_${Date.now()}.${fileExt}`;
+    const avatarUrl = await uploadFile('avatars', fileName, file);
+
+    // Update user auth metadata
+    const { error: updateError } = await supabase.auth.updateUser({
+      data: { avatar_url: avatarUrl }
+    });
+    if (updateError) throw updateError;
+    
+    // Show success alert in profile tab
+    const successAlert = document.getElementById('tabProfileAlertSuccess');
+    const successText = document.getElementById('tabProfileSuccessText');
+    if (successAlert && successText) {
+      successText.textContent = 'Profile picture updated successfully!';
+      successAlert.classList.remove('hidden');
+      setTimeout(() => successAlert.classList.add('hidden'), 5000);
+    }
+  } catch (error) {
+    console.error('Avatar upload failed:', error);
+    alert('Failed to upload profile picture: ' + error.message);
+  }
 };
 
 window.handleWorkImageUpload = function (event) {
@@ -1292,12 +1419,22 @@ if (projForm) {
       category: document.getElementById('projCategory').value,
       badge_label: document.getElementById('projBadge').value.trim(),
       description: document.getElementById('projDesc').value.trim(),
-      image_url: document.getElementById('projImg').value.trim() || '/real-precision-agriculture.png',
+      image_url: '/real-precision-agriculture.png',
       technologies: techStr ? techStr.split(',').map((t) => t.trim()) : [],
       created_at: new Date().toISOString()
     };
 
     try {
+      // 1. Handle file upload if present
+      const fileInput = document.getElementById('projImageFile');
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (file) {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `proj_${Date.now()}.${fileExt}`;
+        projData.image_url = await uploadFile('project-images', fileName, file);
+      }
+
+      // 2. Save to database
       if (id && id.length > 10) {
         await supabase.from('research_projects').update(projData).eq('id', id);
       } else {
@@ -1306,6 +1443,8 @@ if (projForm) {
       }
     } catch (err) {
       console.warn('Supabase project save error, fallback to local', err);
+      alert('Error uploading project: ' + err.message);
+      return; // Stop if upload/save fails
     }
 
     if (!projData.id) projData.id = id || 'proj_' + Date.now();
@@ -1537,16 +1676,12 @@ if (editProjForm) {
     }
 
     try {
-      // Determine final image_url
       let imageUrl = currentImage;
+      // Handle file upload if a new file was selected
       if (newFile) {
-        // Use base64 data URL since project-images storage may not be set up
-        imageUrl = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = e => resolve(e.target.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(newFile);
-        });
+        const fileExt = newFile.name.split('.').pop();
+        const fileName = `proj_${Date.now()}.${fileExt}`;
+        imageUrl = await uploadFile('project-images', fileName, newFile);
       }
 
       const techStr = document.getElementById('edit-proj-tech').value.trim();
@@ -2163,3 +2298,130 @@ if (document.readyState === 'loading') {
 } else {
   checkSession();
 }
+
+// ==============================================================================
+// 9. INBOX & NOTIFICATIONS MANAGEMENT
+// ==============================================================================
+window.loadInboxData = async function () {
+  const inquiriesList = document.getElementById('inquiries-list');
+  const mentorshipList = document.getElementById('mentorship-list');
+
+  if (inquiriesList) inquiriesList.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 italic">Loading inquiries...</td></tr>`;
+  if (mentorshipList) mentorshipList.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 italic">Loading applications...</td></tr>`;
+
+  try {
+    // 1. Fetch Inquiries
+    const { data: inquiries, error: inqErr } = await supabase
+      .from('inquiries')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (inqErr) throw inqErr;
+
+    if (inquiriesList) {
+      if (!inquiries || inquiries.length === 0) {
+        inquiriesList.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 italic">No inquiries found.</td></tr>`;
+      } else {
+        inquiriesList.innerHTML = inquiries.map(inq => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-4 px-6 whitespace-nowrap text-[11px] text-slate-500 font-mono">
+              ${new Date(inq.created_at).toLocaleDateString()}
+            </td>
+            <td class="py-4 px-6">
+              <div class="font-bold text-slate-900">${inq.name}</div>
+              <div class="text-[10px] text-slate-500"><a href="mailto:${inq.email}" class="hover:underline text-emerald-600">${inq.email}</a></div>
+            </td>
+            <td class="py-4 px-6 font-semibold text-slate-700">
+              ${inq.subject || 'No Subject'}
+            </td>
+            <td class="py-4 px-6 text-slate-600 max-w-xs" title="${inq.message}">
+              <div class="line-clamp-3 text-xs leading-relaxed">${inq.message}</div>
+            </td>
+            <td class="py-4 px-6 text-right">
+              <button type="button" onclick="deleteInquiry('${inq.id}')" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="Delete">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // 2. Fetch Mentorship Applications
+    const { data: mentorships, error: mentErr } = await supabase
+      .from('mentorship_applications')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (mentErr) throw mentErr;
+
+    if (mentorshipList) {
+      if (!mentorships || mentorships.length === 0) {
+        mentorshipList.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 italic">No applications found.</td></tr>`;
+      } else {
+        mentorshipList.innerHTML = mentorships.map(app => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-4 px-6 whitespace-nowrap text-[11px] text-slate-500 font-mono">
+              ${new Date(app.created_at).toLocaleDateString()}
+            </td>
+            <td class="py-4 px-6">
+              <div class="font-bold text-slate-900">${app.full_name}</div>
+              <div class="text-[10px] text-slate-500"><a href="mailto:${app.email}" class="hover:underline text-emerald-600">${app.email}</a></div>
+              <div class="text-[10px] text-slate-500 font-mono">${app.phone}</div>
+            </td>
+            <td class="py-4 px-6">
+              <div class="text-xs font-semibold text-slate-700">${app.university}</div>
+              <div class="text-[10px] text-slate-500">${app.major} • Year ${app.study_year}</div>
+            </td>
+            <td class="py-4 px-6">
+              <span class="px-2 py-1 bg-teal-50 text-teal-700 border border-teal-200 rounded-lg text-[10px] font-bold">
+                ${app.interest_area}
+              </span>
+            </td>
+            <td class="py-4 px-6 max-w-[200px]">
+              <div class="flex flex-wrap gap-2 mb-1.5">
+                ${app.github_url ? `<a href="${app.github_url}" target="_blank" class="text-emerald-600 hover:bg-emerald-50 px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors">GitHub</a>` : ''}
+                ${app.linkedin_url ? `<a href="${app.linkedin_url}" target="_blank" class="text-blue-600 hover:bg-blue-50 px-1.5 py-0.5 rounded text-[10px] font-bold transition-colors">LinkedIn</a>` : ''}
+              </div>
+              <div class="text-[10px] text-slate-600 line-clamp-2 leading-relaxed" title="${app.motivation}">
+                ${app.motivation}
+              </div>
+            </td>
+            <td class="py-4 px-6 text-right">
+              <button type="button" onclick="deleteMentorshipApp('${app.id}')" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="Delete">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+  } catch (error) {
+    console.error('Failed to load inbox data:', error);
+    if (inquiriesList) inquiriesList.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-rose-500 text-xs">Error loading data.</td></tr>`;
+    if (mentorshipList) mentorshipList.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-rose-500 text-xs">Error loading data.</td></tr>`;
+  }
+};
+
+window.deleteInquiry = async function(id) {
+  if (!confirm('Delete this inquiry permanently?')) return;
+  try {
+    const { error } = await supabase.from('inquiries').delete().eq('id', id);
+    if (error) throw error;
+    loadInboxData();
+  } catch (e) {
+    alert('Failed to delete inquiry: ' + e.message);
+  }
+};
+
+window.deleteMentorshipApp = async function(id) {
+  if (!confirm('Delete this mentorship application permanently?')) return;
+  try {
+    const { error } = await supabase.from('mentorship_applications').delete().eq('id', id);
+    if (error) throw error;
+    loadInboxData();
+  } catch (e) {
+    alert('Failed to delete application: ' + e.message);
+  }
+};
