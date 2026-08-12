@@ -148,6 +148,52 @@ let announcements = getStoredData('cmac_announcements', {
   announcement_text: 'Mentorship is now open! Apply for Cohort 2026'
 });
 
+/* ==============================================================================
+   RBAC - Invite Manager
+   ============================================================================== */
+const inviteManagerForm = document.getElementById('invite-manager-form');
+if (inviteManagerForm) {
+  inviteManagerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('manager-email').value.trim();
+    if (!email) return;
+
+    const btn = document.getElementById('invite-manager-btn');
+    const originalBtnHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Sending...</span>`;
+
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error('You must be logged in to invite a manager.');
+
+      const response = await fetch('/api/invite-manager', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify({ email, role: 'manager' })
+      });
+
+      const result = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to send invitation');
+      }
+
+      alert(`Success! Invitation sent to ${email}`);
+      inviteManagerForm.reset();
+      
+    } catch (err) {
+      alert(`Error inviting manager: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalBtnHTML;
+    }
+  });
+}
+
 // Sync from Supabase on load
 async function syncFromSupabase() {
   try {
@@ -266,6 +312,8 @@ async function checkSession() {
     const emailEl = document.getElementById('adminDisplayEmail');
     const profileImage = document.getElementById('profileCardImage');
     const profileInitials = document.getElementById('profileCardInitials');
+    const modalImage = document.getElementById('modalAvatarImage');
+    const modalInitials = document.getElementById('modalAvatarInitials');
 
     if (nameEl) nameEl.textContent = name;
     if (emailEl) emailEl.textContent = email;
@@ -285,6 +333,12 @@ async function checkSession() {
           profileImage.classList.remove('hidden');
         }
         if (profileInitials) profileInitials.classList.add('hidden');
+
+        if (modalImage) {
+          modalImage.src = user.user_metadata.avatar_url;
+          modalImage.classList.remove('hidden');
+        }
+        if (modalInitials) modalInitials.classList.add('hidden');
       } else {
         if (avatarEl) {
           avatarEl.textContent = initials;
@@ -297,10 +351,35 @@ async function checkSession() {
           profileInitials.classList.remove('hidden');
         }
         if (profileImage) profileImage.classList.add('hidden');
+
+        if (modalInitials) {
+          modalInitials.textContent = initials;
+          modalInitials.classList.remove('hidden');
+        }
+        if (modalImage) modalImage.classList.add('hidden');
       }
     } catch (e) {
       if (avatarEl) avatarEl.textContent = initials;
       if (profileInitials) profileInitials.textContent = initials;
+      if (modalInitials) modalInitials.textContent = initials;
+    }
+
+    // Role-Based Access Control logic
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user && user.user_metadata) {
+        const role = user.user_metadata.role || 'admin';
+        if (role === 'manager') {
+          const teamSection = document.getElementById('team-management-section');
+          if (teamSection) teamSection.classList.add('hidden');
+          
+          // Update the role badge in the UI
+          const roleInput = document.querySelector('#tabProfileNameForm input[readonly]');
+          if (roleInput) roleInput.value = 'Content Manager';
+        }
+      }
+    } catch (e) {
+      console.warn('RBAC check failed', e);
     }
 
     // Trigger toast on initial session load if not already seen
@@ -1265,62 +1344,142 @@ window.handleProjImageUpload = function (event) {
 // ==============================================================================
 // 7.2 AVATAR UPLOAD HANDLER
 // ==============================================================================
-window.handleAvatarUpload = async function (event) {
+let cropperInstance = null;
+let currentAvatarFileExt = 'jpeg';
+
+window.handleAvatarUpload = function (event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
 
-  try {
-    // Show preview immediately
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const dataUrl = e.target.result;
-      const profileImage = document.getElementById('profileCardImage');
-      const initials = document.getElementById('profileCardInitials');
-      const headerImg = document.getElementById('adminHeaderAvatarImg');
-      const headerInitials = document.getElementById('adminAvatarInitials');
-      
-      if (profileImage) {
-        profileImage.src = dataUrl;
-        profileImage.classList.remove('hidden');
-      }
-      if (initials) initials.classList.add('hidden');
-      
-      if (headerImg) {
-        headerImg.src = dataUrl;
-        headerImg.classList.remove('hidden');
-      }
-      if (headerInitials) headerInitials.classList.add('hidden');
-    };
-    reader.readAsDataURL(file);
+  currentAvatarFileExt = file.name.split('.').pop() || 'jpeg';
 
-    // Get current user ID
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error('Not authenticated');
-
-    // Upload to Supabase Storage
-    const fileExt = file.name.split('.').pop();
-    const fileName = `avatar_${user.id}_${Date.now()}.${fileExt}`;
-    const avatarUrl = await uploadFile('avatars', fileName, file);
-
-    // Update user auth metadata
-    const { error: updateError } = await supabase.auth.updateUser({
-      data: { avatar_url: avatarUrl }
-    });
-    if (updateError) throw updateError;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const dataUrl = e.target.result;
+    const cropperImage = document.getElementById('cropperImage');
     
-    // Show success alert in profile tab
-    const successAlert = document.getElementById('tabProfileAlertSuccess');
-    const successText = document.getElementById('tabProfileSuccessText');
-    if (successAlert && successText) {
-      successText.textContent = 'Profile picture updated successfully!';
-      successAlert.classList.remove('hidden');
-      setTimeout(() => successAlert.classList.add('hidden'), 5000);
+    if (cropperImage) {
+      cropperImage.src = dataUrl;
+      const cropModal = document.getElementById('avatarCropModal');
+      if (cropModal) cropModal.classList.remove('hidden');
+
+      if (cropperInstance) cropperInstance.destroy();
+      
+      // Initialize Cropper JS
+      cropperInstance = new Cropper(cropperImage, {
+        aspectRatio: 1,
+        viewMode: 1,
+        dragMode: 'move',
+        autoCropArea: 1,
+        restore: false,
+        guides: true,
+        center: true,
+        highlight: false,
+        cropBoxMovable: true,
+        cropBoxResizable: true,
+        toggleDragModeOnDblclick: false
+      });
     }
-  } catch (error) {
-    console.error('Avatar upload failed:', error);
-    alert('Failed to upload profile picture: ' + error.message);
+  };
+  reader.readAsDataURL(file);
+  event.target.value = ''; // Reset input
+};
+
+window.closeAvatarCropModal = function () {
+  const cropModal = document.getElementById('avatarCropModal');
+  if (cropModal) cropModal.classList.add('hidden');
+  if (cropperInstance) {
+    cropperInstance.destroy();
+    cropperInstance = null;
   }
 };
+
+const saveCropBtn = document.getElementById('saveCropBtn');
+if (saveCropBtn) {
+  saveCropBtn.addEventListener('click', async () => {
+    if (!cropperInstance) return;
+
+    const btn = saveCropBtn;
+    const originalBtnHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Uploading...</span>`;
+
+    try {
+      const canvas = cropperInstance.getCroppedCanvas({
+        width: 400,
+        height: 400,
+        fillColor: '#fff',
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: 'high',
+      });
+
+      canvas.toBlob(async (blob) => {
+        try {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (!user) throw new Error('Not authenticated');
+
+          const fileName = `avatar_${user.id}_${Date.now()}.${currentAvatarFileExt}`;
+          const fileToUpload = new File([blob], fileName, { type: blob.type });
+
+          const avatarUrl = await uploadFile('avatars', fileName, fileToUpload);
+
+          // Update user auth metadata
+          const { error: updateError } = await supabase.auth.updateUser({
+            data: { avatar_url: avatarUrl }
+          });
+          if (updateError) throw updateError;
+          
+          // Update UI
+          const profileImage = document.getElementById('profileCardImage');
+          const initials = document.getElementById('profileCardInitials');
+          const headerImg = document.getElementById('adminHeaderAvatarImg');
+          const headerInitials = document.getElementById('adminAvatarInitials');
+          const modalImage = document.getElementById('modalAvatarImage');
+          const modalInitials = document.getElementById('modalAvatarInitials');
+          
+          if (profileImage) {
+            profileImage.src = avatarUrl;
+            profileImage.classList.remove('hidden');
+          }
+          if (initials) initials.classList.add('hidden');
+          
+          if (headerImg) {
+            headerImg.src = avatarUrl;
+            headerImg.classList.remove('hidden');
+          }
+          if (headerInitials) headerInitials.classList.add('hidden');
+
+          if (modalImage) {
+            modalImage.src = avatarUrl;
+            modalImage.classList.remove('hidden');
+          }
+          if (modalInitials) modalInitials.classList.add('hidden');
+
+          // Show success alert
+          const successAlert = document.getElementById('tabProfileAlertSuccess');
+          const successText = document.getElementById('tabProfileSuccessText');
+          if (successAlert && successText) {
+            successText.textContent = 'Profile picture updated successfully!';
+            successAlert.classList.remove('hidden');
+            setTimeout(() => successAlert.classList.add('hidden'), 5000);
+          }
+
+          closeAvatarCropModal();
+        } catch (error) {
+          console.error('Avatar upload failed:', error);
+          alert('Failed to upload profile picture: ' + error.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalBtnHTML;
+        }
+      }, 'image/jpeg', 0.9);
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.innerHTML = originalBtnHTML;
+    }
+  });
+}
 
 window.handleWorkImageUpload = function (event) {
   const file = event.target.files && event.target.files[0];

@@ -83,33 +83,45 @@ CREATE TABLE IF NOT EXISTS public.marquee_announcements (
 ALTER TABLE public.publications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.work_in_action ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public Read WorkInAction" ON public.work_in_action FOR SELECT USING (true);
-CREATE POLICY "Public All WorkInAction" ON public.work_in_action FOR ALL USING (true) WITH CHECK (true);
 ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.marquee_announcements ENABLE ROW LEVEL SECURITY;
 
 -- Drop existing policies if re-running
+DROP POLICY IF EXISTS "Public Read WorkInAction" ON public.work_in_action;
+DROP POLICY IF EXISTS "Public All WorkInAction" ON public.work_in_action;
+
 DROP POLICY IF EXISTS "Public Read Publications" ON public.publications;
 DROP POLICY IF EXISTS "Public Read Projects" ON public.research_projects;
 DROP POLICY IF EXISTS "Public Read Announcements" ON public.announcements;
+
 DROP POLICY IF EXISTS "Public All Publications" ON public.publications;
 DROP POLICY IF EXISTS "Public All Projects" ON public.research_projects;
 DROP POLICY IF EXISTS "Public All Announcements" ON public.announcements;
+
+DROP POLICY IF EXISTS "RBAC Manage Publications" ON public.publications;
+DROP POLICY IF EXISTS "RBAC Manage Projects" ON public.research_projects;
+DROP POLICY IF EXISTS "RBAC Manage Announcements" ON public.announcements;
 
 -- Marquee announcements policies
 DROP POLICY IF EXISTS "Public Read Active Marquee" ON public.marquee_announcements;
 DROP POLICY IF EXISTS "Auth Insert Marquee" ON public.marquee_announcements;
 DROP POLICY IF EXISTS "Auth Update Marquee" ON public.marquee_announcements;
 DROP POLICY IF EXISTS "Auth Delete Marquee" ON public.marquee_announcements;
+DROP POLICY IF EXISTS "RBAC Insert Marquee" ON public.marquee_announcements;
+DROP POLICY IF EXISTS "RBAC Update Marquee" ON public.marquee_announcements;
+DROP POLICY IF EXISTS "RBAC Delete Marquee" ON public.marquee_announcements;
 
--- Allow Public Read & Full Access (existing tables)
+-- Allow Public Read
+CREATE POLICY "Public Read WorkInAction" ON public.work_in_action FOR SELECT USING (true);
 CREATE POLICY "Public Read Publications" ON public.publications FOR SELECT USING (true);
 CREATE POLICY "Public Read Projects" ON public.research_projects FOR SELECT USING (true);
 CREATE POLICY "Public Read Announcements" ON public.announcements FOR SELECT USING (true);
 
-CREATE POLICY "Public All Publications" ON public.publications FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Public All Projects" ON public.research_projects FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Public All Announcements" ON public.announcements FOR ALL USING (true) WITH CHECK (true);
+-- Require Admin or Manager for full access (CRUD)
+CREATE POLICY "Public All WorkInAction" ON public.work_in_action FOR ALL USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager')) WITH CHECK ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
+CREATE POLICY "RBAC Manage Publications" ON public.publications FOR ALL USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager')) WITH CHECK ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
+CREATE POLICY "RBAC Manage Projects" ON public.research_projects FOR ALL USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager')) WITH CHECK ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
+CREATE POLICY "RBAC Manage Announcements" ON public.announcements FOR ALL USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager')) WITH CHECK ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
 
 -- Add is_archived column to research_projects (safe to re-run)
 ALTER TABLE public.research_projects ADD COLUMN IF NOT EXISTS is_archived BOOLEAN DEFAULT false;
@@ -117,23 +129,19 @@ ALTER TABLE public.research_projects ADD COLUMN IF NOT EXISTS is_archived BOOLEA
 -- Explicit authenticated-only UPDATE & DELETE policies for research_projects
 DROP POLICY IF EXISTS "Auth Update Projects" ON public.research_projects;
 DROP POLICY IF EXISTS "Auth Delete Projects" ON public.research_projects;
-CREATE POLICY "Auth Update Projects" ON public.research_projects
-  FOR UPDATE USING (auth.role() = 'authenticated');
-CREATE POLICY "Auth Delete Projects" ON public.research_projects
-  FOR DELETE USING (auth.role() = 'authenticated');
+-- Note: Replaced by RBAC policies above
 
--- Marquee: public read of active items only; only authenticated users can write
 CREATE POLICY "Public Read Active Marquee" ON public.marquee_announcements
   FOR SELECT USING (is_active = true);
 
-CREATE POLICY "Auth Insert Marquee" ON public.marquee_announcements
-  FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "RBAC Insert Marquee" ON public.marquee_announcements
+  FOR INSERT WITH CHECK ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
 
-CREATE POLICY "Auth Update Marquee" ON public.marquee_announcements
-  FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY "RBAC Update Marquee" ON public.marquee_announcements
+  FOR UPDATE USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
 
-CREATE POLICY "Auth Delete Marquee" ON public.marquee_announcements
-  FOR DELETE USING (auth.role() = 'authenticated');
+CREATE POLICY "RBAC Delete Marquee" ON public.marquee_announcements
+  FOR DELETE USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
 
 -- ==============================================================================
 -- 7. INITIAL SEED DATA
@@ -209,10 +217,17 @@ VALUES
     ('project-images', 'project-images', true) 
 ON CONFLICT (id) DO NOTHING;
 
+-- Drop existing storage policies if re-running
+DROP POLICY IF EXISTS "Public Read Avatars" ON storage.objects;
+DROP POLICY IF EXISTS "Auth Manage Avatars" ON storage.objects;
+DROP POLICY IF EXISTS "Public Read Project Images" ON storage.objects;
+DROP POLICY IF EXISTS "RBAC Manage Project Images" ON storage.objects;
+DROP POLICY IF EXISTS "Auth Manage Project Images" ON storage.objects;
+
 -- RLS Policies for avatars bucket
 CREATE POLICY "Public Read Avatars" ON storage.objects FOR SELECT USING (bucket_id = 'avatars');
 CREATE POLICY "Auth Manage Avatars" ON storage.objects FOR ALL USING (auth.role() = 'authenticated' AND bucket_id = 'avatars') WITH CHECK (auth.role() = 'authenticated' AND bucket_id = 'avatars');
 
 -- RLS Policies for project-images bucket
 CREATE POLICY "Public Read Project Images" ON storage.objects FOR SELECT USING (bucket_id = 'project-images');
-CREATE POLICY "Auth Manage Project Images" ON storage.objects FOR ALL USING (auth.role() = 'authenticated' AND bucket_id = 'project-images') WITH CHECK (auth.role() = 'authenticated' AND bucket_id = 'project-images');
+CREATE POLICY "RBAC Manage Project Images" ON storage.objects FOR ALL USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager') AND bucket_id = 'project-images') WITH CHECK ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager') AND bucket_id = 'project-images');
