@@ -1639,8 +1639,14 @@ function renderWorkInActionGrid(items) {
   grid.innerHTML = items
     .map(
       (w) => `
-    <div class="relative bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden shadow-md flex flex-col group min-h-[380px] border border-emerald-500/20">
-      <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
+    <div class="relative bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden flex flex-col group min-h-[380px] border border-emerald-500/20">
+      ${w.video_url && w.video_url.trim() !== '' ? `
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="${w.image_url || '/client-Agrotech.jpeg'}">
+          <source src="${w.video_url}" type="video/mp4" />
+        </video>
+      ` : `
+        <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
+      `}
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
       
       <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">

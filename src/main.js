@@ -1327,7 +1327,7 @@ async function initWorkInActionHydration() {
     }
 
     container.innerHTML = works.map((w, idx) => {
-      const hasVideo = Boolean(w.video_url && w.video_url.endsWith('.mp4'));
+      const hasVideo = Boolean(w.video_url && w.video_url.trim() !== '');
       const isCarousel = w.id === 'w2' || w.title === 'Clinical Point-of-Care Diagnostics' || (w.image_url || '').includes('medical-computin(2)') || (Array.isArray(w.gallery) && w.gallery.length > 1);
       const isCyan = w.badge?.toLowerCase().includes('collab') || w.category?.toLowerCase().includes('system');
       const isBlue = w.badge?.toLowerCase().includes('clinic') || w.category?.toLowerCase().includes('med');
