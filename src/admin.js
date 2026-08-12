@@ -1213,6 +1213,55 @@ window.handleWorkImageUpload = function (event) {
   reader.readAsDataURL(file);
 };
 
+window.handleWorkVideoUpload = async function (event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const btnText = document.getElementById('workVideoBtnText');
+  const spinner = document.getElementById('workVideoSpinner');
+  const icon = document.getElementById('workVideoIcon');
+  const fileNameEl = document.getElementById('workVideoFileName');
+  
+  if (btnText) btnText.textContent = 'Uploading...';
+  if (spinner) spinner.classList.remove('hidden');
+  if (icon) icon.classList.add('hidden');
+  if (fileNameEl) fileNameEl.textContent = 'Uploading to Supabase...';
+
+  try {
+    const fileExt = file.name.split('.').pop();
+    const fileName = `video-${Date.now()}.${fileExt}`;
+    const filePath = `videos/${fileName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('media')
+      .upload(filePath, file);
+
+    if (uploadError) {
+      throw uploadError;
+    }
+
+    const { data } = supabase.storage.from('media').getPublicUrl(filePath);
+    if (data && data.publicUrl) {
+      document.getElementById('workVideoUrl').value = data.publicUrl;
+      if (fileNameEl) fileNameEl.textContent = file.name;
+      if (btnText) btnText.textContent = 'Upload Success';
+    }
+  } catch (error) {
+    console.error('Error uploading video:', error);
+    alert('Failed to upload video. Make sure the "media" bucket exists and is public.');
+    if (fileNameEl) fileNameEl.textContent = 'Upload Failed';
+    if (btnText) btnText.textContent = 'Retry Upload';
+  } finally {
+    if (spinner) spinner.classList.add('hidden');
+    if (icon) icon.classList.remove('hidden');
+    setTimeout(() => {
+      if (btnText && btnText.textContent === 'Upload Success') {
+        btnText.textContent = 'Change Video';
+      }
+    }, 2000);
+  }
+};
+
 const projModal = document.getElementById('projModal');
 const projForm = document.getElementById('projForm');
 
@@ -1652,6 +1701,11 @@ window.openNewWorkModal = function () {
   const fileName = document.getElementById('workImageFileName');
   if (fileName) fileName.textContent = 'client-Agrotech.jpeg';
   document.getElementById('workVideoUrl').value = '';
+  const vidFileName = document.getElementById('workVideoFileName');
+  if (vidFileName) vidFileName.textContent = 'No video selected';
+  const vidBtnText = document.getElementById('workVideoBtnText');
+  if (vidBtnText) vidBtnText.textContent = 'Choose Video';
+
   document.getElementById('workBadge').value = 'Active Pilot Farm';
   document.getElementById('workLocation').value = 'Eastern Region, Ghana';
   if (workModal) workModal.classList.remove('hidden');
@@ -1679,6 +1733,20 @@ window.editWorkInAction = function (id) {
   if (fileName) fileName.textContent = imgVal.startsWith('data:') ? 'uploaded-image.png' : imgVal.replace(/^\//, '');
 
   document.getElementById('workVideoUrl').value = item.video_url || '';
+  const vidFileName = document.getElementById('workVideoFileName');
+  const vidBtnText = document.getElementById('workVideoBtnText');
+  if (vidFileName) {
+    if (item.video_url) {
+      const parts = item.video_url.split('/');
+      vidFileName.textContent = parts[parts.length - 1] || 'Existing Video';
+    } else {
+      vidFileName.textContent = 'No video selected';
+    }
+  }
+  if (vidBtnText) {
+    vidBtnText.textContent = item.video_url ? 'Change Video' : 'Choose Video';
+  }
+
   document.getElementById('workDesc').value = item.description || '';
   document.getElementById('workQuote').value = item.testimonial_quote || '';
 
