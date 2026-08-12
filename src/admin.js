@@ -702,18 +702,26 @@ if (loginForm) {
 try {
   supabase.auth.onAuthStateChange(async (event) => {
     if (event === 'PASSWORD_RECOVERY') {
-      const authScr = document.getElementById('authScreen');
-      const appScr = document.getElementById('adminApp');
-      if (authScr) authScr.classList.remove('hidden');
-      if (appScr) appScr.classList.add('hidden');
-      setAuthMode('recovery');
+      if (window.location.hash.includes('type=invite')) {
+        const setPasswordModal = document.getElementById('set-password-modal');
+        if (setPasswordModal) setPasswordModal.classList.remove('hidden');
+      } else {
+        const authScr = document.getElementById('authScreen');
+        const appScr = document.getElementById('adminApp');
+        if (authScr) authScr.classList.remove('hidden');
+        if (appScr) appScr.classList.add('hidden');
+        setAuthMode('recovery');
+      }
     }
   });
 } catch (e) {}
 
 // Check on initial page load if redirected with recovery token in URL hash
 if (typeof window !== 'undefined' && window.location.hash) {
-  if (window.location.hash.includes('type=recovery') || window.location.hash.includes('access_token')) {
+  if (window.location.hash.includes('type=invite')) {
+    const setPasswordModal = document.getElementById('set-password-modal');
+    if (setPasswordModal) setPasswordModal.classList.remove('hidden');
+  } else if (window.location.hash.includes('type=recovery') || window.location.hash.includes('access_token')) {
     const authScr = document.getElementById('authScreen');
     const appScr = document.getElementById('adminApp');
     if (authScr) authScr.classList.remove('hidden');
@@ -721,6 +729,49 @@ if (typeof window !== 'undefined' && window.location.hash) {
     setAuthMode('recovery');
   }
 }
+
+// Handle Set Password Form Submission for Invites
+document.addEventListener('DOMContentLoaded', () => {
+  const setPasswordForm = document.getElementById('set-password-form');
+  if (setPasswordForm) {
+    setPasswordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const newPass = document.getElementById('inviteNewPass').value;
+      const confirmPass = document.getElementById('inviteConfirmPass').value;
+      const submitBtn = setPasswordForm.querySelector('button[type="submit"]');
+      
+      if (newPass !== confirmPass) {
+        alert("Passwords do not match!");
+        return;
+      }
+      
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Activating...';
+      
+      try {
+        const { error } = await supabase.auth.updateUser({ password: newPass });
+        if (error) throw error;
+        
+        alert("Account activated successfully! Redirecting to dashboard...");
+        
+        // Hide modal and remove hash
+        document.getElementById('set-password-modal').classList.add('hidden');
+        window.history.replaceState(null, '', window.location.pathname);
+        
+        // Let normal auth flow load dashboard
+        window.location.reload();
+      } catch (err) {
+        console.error("Password update error:", err);
+        alert(err.message || "Failed to set password. Please try again or request a new invite.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+  }
+});
 
 window.logoutAdmin = async function () {
   try {

@@ -407,18 +407,27 @@ function initContactForm() {
     }
 
     try {
-      const { error } = await supabase.from('inquiries').insert([{
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        category: categoryInput?.value || 'general',
-        subject: subjectInput?.value.trim() || '',
+      const payload = {
+        form_type: 'support',
+        sender_name: nameInput.value.trim(),
+        sender_email: emailInput.value.trim(),
+        subject_or_program: (categoryInput?.value || '') + (subjectInput?.value ? ` - ${subjectInput.value}` : ''),
         message: messageInput.value.trim()
-      }]);
+      };
+
+      const { error } = await supabase.from('form_submissions').insert([payload]);
 
       if (error) throw error;
 
+      // Trigger email notification
+      await fetch('/api/send-form-notification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(e => console.warn('Notification error:', e));
+
       form.reset();
-      showToast(`Thank you, ${nameInput.value.trim()}! Your inquiry has been sent to our team.`);
+      showToast(`Thank you, ${payload.sender_name}! Your message has been sent.`);
     } catch (err) {
       console.error(err);
       showToast('Error sending inquiry. Please try again or email us directly.', false);
@@ -466,15 +475,24 @@ function initMentorshipForm() {
     submitBtn.innerHTML = `Submitting...`;
 
     try {
-      const { error } = await supabase.from('mentorship_applications').insert([{
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        institution: institutionInput.value.trim(),
-        background: trackInput.value,
-        statement: statementInput.value.trim()
-      }]);
+      const payload = {
+        form_type: 'mentorship',
+        sender_name: nameInput.value.trim(),
+        sender_email: emailInput.value.trim(),
+        subject_or_program: (trackInput?.value || '') + (institutionInput?.value ? ` - ${institutionInput.value}` : ''),
+        message: statementInput.value.trim()
+      };
+
+      const { error } = await supabase.from('form_submissions').insert([payload]);
 
       if (error) throw error;
+
+      // Trigger email notification
+      await fetch('/api/send-form-notification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(e => console.warn('Notification error:', e));
 
       form.innerHTML = `
         <div class="text-center py-8">

@@ -77,14 +77,27 @@ CREATE TABLE IF NOT EXISTS public.marquee_announcements (
     is_active BOOLEAN DEFAULT true NOT NULL
 );
 
+-- 6. FORM SUBMISSIONS TABLE (Contact Support and Mentorship)
+CREATE TABLE IF NOT EXISTS public.form_submissions (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    created_at TIMESTAMPTZ DEFAULT now() NOT NULL,
+    form_type TEXT NOT NULL, -- e.g., 'support', 'mentorship'
+    sender_name TEXT NOT NULL,
+    sender_email TEXT NOT NULL,
+    subject_or_program TEXT,
+    message TEXT NOT NULL,
+    status TEXT DEFAULT 'pending' NOT NULL
+);
+
 -- ==============================================================================
--- 6. ROW LEVEL SECURITY (RLS) POLICIES
+-- 7. ROW LEVEL SECURITY (RLS) POLICIES
 -- ==============================================================================
 ALTER TABLE public.publications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.research_projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.work_in_action ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.marquee_announcements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.form_submissions ENABLE ROW LEVEL SECURITY;
 
 -- Drop existing policies if re-running
 DROP POLICY IF EXISTS "Public Read WorkInAction" ON public.work_in_action;
@@ -110,6 +123,11 @@ DROP POLICY IF EXISTS "Auth Delete Marquee" ON public.marquee_announcements;
 DROP POLICY IF EXISTS "RBAC Insert Marquee" ON public.marquee_announcements;
 DROP POLICY IF EXISTS "RBAC Update Marquee" ON public.marquee_announcements;
 DROP POLICY IF EXISTS "RBAC Delete Marquee" ON public.marquee_announcements;
+
+-- Form Submissions policies
+DROP POLICY IF EXISTS "Public Insert Form Submissions" ON public.form_submissions;
+DROP POLICY IF EXISTS "RBAC Read Form Submissions" ON public.form_submissions;
+DROP POLICY IF EXISTS "RBAC Update Form Submissions" ON public.form_submissions;
 
 -- Allow Public Read
 CREATE POLICY "Public Read WorkInAction" ON public.work_in_action FOR SELECT USING (true);
@@ -141,7 +159,20 @@ CREATE POLICY "RBAC Update Marquee" ON public.marquee_announcements
   FOR UPDATE USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
 
 CREATE POLICY "RBAC Delete Marquee" ON public.marquee_announcements
-  FOR DELETE USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
+    FOR DELETE USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
+
+-- ------------------------------------------------------------------------------
+-- Form Submissions
+-- ------------------------------------------------------------------------------
+CREATE POLICY "Public Insert Form Submissions" ON public.form_submissions
+    FOR INSERT WITH CHECK (true);
+
+CREATE POLICY "RBAC Read Form Submissions" ON public.form_submissions
+    FOR SELECT USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
+
+CREATE POLICY "RBAC Update Form Submissions" ON public.form_submissions
+    FOR UPDATE USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'))
+    WITH CHECK ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
 
 -- ==============================================================================
 -- 7. INITIAL SEED DATA
