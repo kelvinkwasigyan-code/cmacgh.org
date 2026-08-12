@@ -1267,7 +1267,7 @@ async function initWorkInActionHydration() {
         .select('*')
         .order('created_at', { ascending: true });
 
-      if (!error && data && data.length > 0) {
+      if (!error && data) {
         works = data;
         localStorage.setItem('cmac_work_in_action', JSON.stringify(works));
       }
@@ -1275,26 +1275,22 @@ async function initWorkInActionHydration() {
       console.warn('Failed to fetch work in action from Supabase, using cache', dbErr);
     }
 
-    // 2. Fallback to localStorage
+    // 2. Fallback to localStorage if Supabase failed entirely
     if (!works) {
       const rawWorks = localStorage.getItem('cmac_work_in_action');
       if (rawWorks) {
         try {
-          const parsed = JSON.parse(rawWorks);
-          // If it still has the old 4 items with Anemia or old format, reseed to the 3 curated cards
-          const hasAnemia = parsed.some(p => p.title && p.title.toLowerCase().includes('anemia'));
-          if (Array.isArray(parsed) && parsed.length >= 3 && !hasAnemia) {
-            works = parsed;
-          }
+          works = JSON.parse(rawWorks);
         } catch (e) {}
       }
     }
 
+    // 3. Absolute default if no cache and no DB (first load fallback)
     if (!works) {
       works = [
         {
           id: 'w1',
-          title: 'Smart Crop Health Monitoring',
+          title: 'AI-Powered Farm Diagnostics',
           category: 'Agro Computing',
           badge: 'Active Pilot Farm',
           location: 'Eastern Region, Ghana',
@@ -1332,7 +1328,7 @@ async function initWorkInActionHydration() {
 
     container.innerHTML = works.map((w, idx) => {
       const hasVideo = Boolean(w.video_url && w.video_url.endsWith('.mp4'));
-      const isCarousel = w.id === 'w2' || (Array.isArray(w.gallery) && w.gallery.length > 1);
+      const isCarousel = w.id === 'w2' || w.title === 'Clinical Point-of-Care Diagnostics' || (w.image_url || '').includes('medical-computin(2)') || (Array.isArray(w.gallery) && w.gallery.length > 1);
       const isCyan = w.badge?.toLowerCase().includes('collab') || w.category?.toLowerCase().includes('system');
       const isBlue = w.badge?.toLowerCase().includes('clinic') || w.category?.toLowerCase().includes('med');
       

@@ -83,7 +83,7 @@ const DEFAULT_PROJECTS = [
 const DEFAULT_WORK_IN_ACTION = [
   {
     id: 'w1',
-    title: 'Smart Crop Health Monitoring',
+    title: 'AI-Powered Farm Diagnostics',
     category: 'Agro Computing',
     badge: 'Active Pilot Farm',
     location: 'Eastern Region, Ghana',
