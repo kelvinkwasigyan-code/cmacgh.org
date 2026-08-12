@@ -21,6 +21,40 @@ import { supabase } from './supabase.js';
 // Initialize Vercel Analytics
 inject();
 
+// PWA Install Logic
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  // Prevent the mini-infobar from appearing on mobile
+  e.preventDefault();
+  // Stash the event so it can be triggered later.
+  deferredPrompt = e;
+  
+  // If user is on the admin page, trigger it automatically or make the button available
+  if (window.location.pathname.includes('/admin.html')) {
+    // Optionally trigger immediately on admin page for mobile users
+    // deferredPrompt.prompt();
+  }
+
+  // Bind to any install buttons (e.g. in footer)
+  const installButtons = document.querySelectorAll('.pwa-install-btn');
+  installButtons.forEach(btn => {
+    btn.style.display = 'block'; // Show button if it was hidden
+    btn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          console.log('User accepted the A2HS prompt');
+        } else {
+          console.log('User dismissed the A2HS prompt');
+        }
+        deferredPrompt = null;
+      }
+    });
+  });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initScrollReveal();
