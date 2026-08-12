@@ -2329,12 +2329,14 @@ async function performUpdateName(newName, isModal = false) {
     showProfileStatus('Profile name updated successfully!', false, isModal);
     checkSession();
     populateProfileTabFields();
+    if (isModal) setTimeout(() => window.closeProfileSettingsModal && window.closeProfileSettingsModal(), 1500);
   } catch (err) {
     // If Supabase update is local or demo session, still persist
     localStorage.setItem('cmac_admin_name', newName);
     showProfileStatus('Profile name updated locally (' + (err.message || 'Saved') + ')', false, isModal);
     checkSession();
     populateProfileTabFields();
+    if (isModal) setTimeout(() => window.closeProfileSettingsModal && window.closeProfileSettingsModal(), 1500);
   }
 }
 
@@ -2355,11 +2357,13 @@ async function performUpdateEmail(newEmail, isModal = false) {
     showProfileStatus('Email updated! Check ' + newEmail + ' if confirmation email is required.', false, isModal);
     checkSession();
     populateProfileTabFields();
+    if (isModal) setTimeout(() => window.closeProfileSettingsModal && window.closeProfileSettingsModal(), 1500);
   } catch (err) {
     localStorage.setItem('cmac_admin_email', newEmail);
     showProfileStatus('Email updated in session (' + (err.message || 'Saved') + ')', false, isModal);
     checkSession();
     populateProfileTabFields();
+    if (isModal) setTimeout(() => window.closeProfileSettingsModal && window.closeProfileSettingsModal(), 1500);
   }
 }
 
@@ -2398,54 +2402,90 @@ async function performUpdatePassword(newPass, confirmPass, isModal = false) {
 // Form Listeners - Tab
 const tabFormName = document.getElementById('tabProfileNameForm');
 if (tabFormName) {
-  tabFormName.addEventListener('submit', (e) => {
+  tabFormName.addEventListener('submit', async (e) => {
     e.preventDefault();
-    performUpdateName(document.getElementById('tabProfileFullName').value.trim(), false);
+    const btn = e.target.querySelector('button[type="submit"]');
+    const og = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Saving...</span>`;
+    await performUpdateName(document.getElementById('tabProfileFullName').value.trim(), false);
+    btn.innerHTML = og;
+    btn.disabled = false;
   });
 }
 
 const tabFormEmail = document.getElementById('tabProfileEmailForm');
 if (tabFormEmail) {
-  tabFormEmail.addEventListener('submit', (e) => {
+  tabFormEmail.addEventListener('submit', async (e) => {
     e.preventDefault();
-    performUpdateEmail(document.getElementById('tabProfileNewEmail').value.trim(), false);
+    const btn = e.target.querySelector('button[type="submit"]');
+    const og = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Saving...</span>`;
+    await performUpdateEmail(document.getElementById('tabProfileNewEmail').value.trim(), false);
+    btn.innerHTML = og;
+    btn.disabled = false;
   });
 }
 
 const tabFormPass = document.getElementById('tabProfilePasswordForm');
 if (tabFormPass) {
-  tabFormPass.addEventListener('submit', (e) => {
+  tabFormPass.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const og = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Updating...</span>`;
     const p1 = document.getElementById('tabProfileNewPass').value.trim();
     const p2 = document.getElementById('tabProfileConfirmPass').value.trim();
-    performUpdatePassword(p1, p2, false);
+    await performUpdatePassword(p1, p2, false);
+    btn.innerHTML = og;
+    btn.disabled = false;
   });
 }
 
 // Form Listeners - Modal
 const modalFormName = document.getElementById('modalProfileNameForm');
 if (modalFormName) {
-  modalFormName.addEventListener('submit', (e) => {
+  modalFormName.addEventListener('submit', async (e) => {
     e.preventDefault();
-    performUpdateName(document.getElementById('modalProfileFullName').value.trim(), true);
+    const btn = e.target.querySelector('button[type="submit"]');
+    const og = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Saving...</span>`;
+    await performUpdateName(document.getElementById('modalProfileFullName').value.trim(), true);
+    btn.innerHTML = og;
+    btn.disabled = false;
   });
 }
 
 const modalFormEmail = document.getElementById('modalProfileEmailForm');
 if (modalFormEmail) {
-  modalFormEmail.addEventListener('submit', (e) => {
+  modalFormEmail.addEventListener('submit', async (e) => {
     e.preventDefault();
-    performUpdateEmail(document.getElementById('modalProfileNewEmail').value.trim(), true);
+    const btn = e.target.querySelector('button[type="submit"]');
+    const og = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Saving...</span>`;
+    await performUpdateEmail(document.getElementById('modalProfileNewEmail').value.trim(), true);
+    btn.innerHTML = og;
+    btn.disabled = false;
   });
 }
 
 const modalFormPass = document.getElementById('modalProfilePasswordForm');
 if (modalFormPass) {
-  modalFormPass.addEventListener('submit', (e) => {
+  modalFormPass.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const og = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>Updating...</span>`;
     const p1 = document.getElementById('modalProfileNewPass').value.trim();
     const p2 = document.getElementById('modalProfileConfirmPass').value.trim();
-    performUpdatePassword(p1, p2, true);
+    await performUpdatePassword(p1, p2, true);
+    btn.innerHTML = og;
+    btn.disabled = false;
   });
 }
 
