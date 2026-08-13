@@ -174,9 +174,9 @@ function initNavigation() {
    ========================================================================== */
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobileToggleBtn');
+  const closeBtn = document.getElementById('mobileCloseBtn');
   const drawer = document.getElementById('mobileDrawer');
   const overlay = document.getElementById('mobileDrawerOverlay');
-  const closeBtn = document.getElementById('mobileCloseBtn');
 
   if (!toggleBtn || !drawer) return;
 
