@@ -161,6 +161,9 @@ CREATE POLICY "RBAC Update Marquee" ON public.marquee_announcements
 CREATE POLICY "RBAC Delete Marquee" ON public.marquee_announcements
     FOR DELETE USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
 
+CREATE POLICY "RBAC Select Marquee" ON public.marquee_announcements
+    FOR SELECT USING ((auth.jwt() -> 'user_metadata' ->> 'role') IN ('admin', 'manager'));
+
 -- ------------------------------------------------------------------------------
 -- Form Submissions
 -- ------------------------------------------------------------------------------
