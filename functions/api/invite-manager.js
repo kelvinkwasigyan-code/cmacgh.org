@@ -1,55 +1,51 @@
 import { createClient } from '@supabase/supabase-js';
 
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+export async function onRequestPost(context) {
+  const { request, env } = context;
 
   try {
-    const authHeader = req.headers.authorization;
+    const authHeader = request.headers.get('authorization');
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ error: 'Missing or invalid Authorization header' });
+      return new Response(JSON.stringify({ error: 'Missing or invalid Authorization header' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
     }
     const token = authHeader.split(' ')[1];
 
-    const supabaseUrl = process.env.VITE_SUPABASE_URL || 'https://utbekobzypxxtyrvnjbd.supabase.co';
-    const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_bZ3COh14J-pfnS7q49NZfg_dJegMJbV';
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabaseUrl = env.VITE_SUPABASE_URL || 'https://utbekobzypxxtyrvnjbd.supabase.co';
+    const supabaseAnonKey = env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_bZ3COh14J-pfnS7q49NZfg_dJegMJbV';
+    const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!serviceRoleKey) {
-      console.error('Missing SUPABASE_SERVICE_ROLE_KEY in environment');
-      return res.status(500).json({ error: 'Server configuration error: Missing Service Role Key' });
+      return new Response(JSON.stringify({ error: 'Server configuration error: Missing Service Role Key' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
     }
 
-    // 1. Verify requester is an admin using their token
+    // Verify requester
     const supabaseUser = createClient(supabaseUrl, supabaseAnonKey);
     const { data: { user }, error: authError } = await supabaseUser.auth.getUser(token);
 
     if (authError || !user) {
-      return res.status(401).json({ error: 'Invalid or expired token' });
+      return new Response(JSON.stringify({ error: 'Invalid or expired token' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
     }
 
     if (user.user_metadata?.role !== 'admin') {
-      return res.status(403).json({ error: 'Forbidden: Only administrators can invite managers' });
+      return new Response(JSON.stringify({ error: 'Forbidden: Only administrators can invite managers' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
     }
 
-    // 2. Extract invite details
-    const { email, fullName, note = '', role = 'manager' } = req.body;
+    const body = await request.json();
+    const { email, fullName, note = '', role = 'manager' } = body;
+
     if (!email || !fullName) {
-      return res.status(400).json({ error: 'Email and Full Name are required' });
+      return new Response(JSON.stringify({ error: 'Email and Full Name are required' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     }
 
     if (role !== 'manager' && role !== 'admin') {
-      return res.status(400).json({ error: 'Invalid role specified' });
+      return new Response(JSON.stringify({ error: 'Invalid role specified' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     }
 
-    const resendApiKey = process.env.RESEND_API_KEY;
+    const resendApiKey = env.RESEND_API_KEY;
     if (!resendApiKey) {
-      console.error('Missing RESEND_API_KEY');
-      return res.status(500).json({ error: 'Server configuration error: Missing Resend API Key' });
+      return new Response(JSON.stringify({ error: 'Server configuration error: Missing Resend API Key' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
     }
 
-    // 3. Generate Invite Link using Service Role
     const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
     const { data: linkData, error: linkError } = await supabaseAdmin.auth.admin.generateLink({
       type: 'invite',
@@ -61,13 +57,11 @@ export default async function handler(req, res) {
     });
 
     if (linkError || !linkData.properties?.action_link) {
-      console.error('Link Generation Error:', linkError);
-      return res.status(400).json({ error: linkError?.message || 'Failed to generate invite link' });
+      return new Response(JSON.stringify({ error: linkError?.message || 'Failed to generate invite link' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     }
 
     const actionLink = linkData.properties.action_link;
 
-    // 4. Send Email via Resend
     const htmlBody = `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
         <h2 style="color: #047857; text-align: center;">Welcome to C-MAC Innovation Hub</h2>
@@ -91,7 +85,7 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        from: 'C-MAC Admin <alerts@cmacgh.org>', // Make sure alerts@cmacgh.org is verified in Resend, or use onboarding@resend.dev
+        from: 'C-MAC Admin <alerts@cmacgh.org>',
         to: email,
         subject: 'You have been invited to manage C-MAC Innovation Hub',
         html: htmlBody
@@ -99,18 +93,12 @@ export default async function handler(req, res) {
     });
 
     if (!resendResponse.ok) {
-      const errorText = await resendResponse.text();
-      console.error('Resend Error:', errorText);
-      return res.status(500).json({ error: 'Failed to send invitation email' });
+      return new Response(JSON.stringify({ error: 'Failed to send invitation email' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
     }
 
-    return res.status(200).json({ 
-      success: true, 
-      message: 'Manager invited and email sent successfully'
-    });
+    return new Response(JSON.stringify({ success: true, message: 'Manager invited and email sent successfully' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
 
   } catch (err) {
-    console.error('API Error:', err);
-    return res.status(500).json({ error: 'Internal Server Error' });
+    return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
   }
 }

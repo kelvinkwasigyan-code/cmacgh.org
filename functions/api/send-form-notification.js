@@ -1,39 +1,35 @@
 import { createClient } from '@supabase/supabase-js';
 
-export default async function handler(req, res) {
-  // CORS setup for Vercel
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
-  res.setHeader('Access-Control-Allow-Headers', 'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version');
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET,OPTIONS,PATCH,DELETE,POST,PUT',
+  'Access-Control-Allow-Headers': 'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version',
+};
 
-  if (req.method === 'OPTIONS') {
-    res.status(200).end();
-    return;
-  }
+export async function onRequestOptions(context) {
+  return new Response(null, { headers: corsHeaders });
+}
 
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+export async function onRequestPost(context) {
+  const { request, env } = context;
 
   try {
-    const { form_type, sender_name, sender_email, subject_or_program, message } = req.body;
+    const body = await request.json();
+    const { form_type, sender_name, sender_email, subject_or_program, message } = body;
 
     if (!form_type || !sender_name || !sender_email || !message) {
-      return res.status(400).json({ error: 'Missing required fields' });
+      return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
     }
 
-    const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-    const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    const resendApiKey = process.env.RESEND_API_KEY;
+    const supabaseUrl = env.VITE_SUPABASE_URL || env.SUPABASE_URL;
+    const supabaseServiceKey = env.SUPABASE_SERVICE_ROLE_KEY;
+    const resendApiKey = env.RESEND_API_KEY;
 
     if (!supabaseUrl || !supabaseServiceKey || !resendApiKey) {
       console.error("Missing required environment variables for notification.");
-      // We return 200 so the frontend doesn't crash if the user hasn't set up keys yet
-      return res.status(200).json({ message: 'Skipped notification (missing keys)' });
+      return new Response(JSON.stringify({ message: 'Skipped notification (missing keys)' }), { status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
     }
 
-    // 1. Fetch admins from Supabase Auth
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
       auth: {
         autoRefreshToken: false,
@@ -45,7 +41,7 @@ export default async function handler(req, res) {
     
     if (authError) {
       console.error('Error fetching users:', authError);
-      return res.status(500).json({ error: 'Failed to retrieve admins' });
+      return new Response(JSON.stringify({ error: 'Failed to retrieve admins' }), { status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
     }
 
     const adminEmails = users
@@ -54,10 +50,9 @@ export default async function handler(req, res) {
       .filter(email => email);
 
     if (adminEmails.length === 0) {
-      return res.status(200).json({ message: 'No admins found to notify.' });
+      return new Response(JSON.stringify({ message: 'No admins found to notify.' }), { status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
     }
 
-    // 2. Build email content
     const subject = `[C-MAC Alert] New ${form_type.toUpperCase()} Submission from ${sender_name}`;
     
     const htmlBody = `
@@ -75,7 +70,6 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    // 3. Send via Resend REST API using native fetch
     const resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -83,7 +77,7 @@ export default async function handler(req, res) {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        from: 'C-MAC Ghana Alerts <alerts@cmacgh.org>', // Note: Use 'onboarding@resend.dev' for testing if domain not verified
+        from: 'C-MAC Ghana Alerts <alerts@cmacgh.org>',
         to: adminEmails,
         subject: subject,
         html: htmlBody
@@ -93,13 +87,13 @@ export default async function handler(req, res) {
     if (!resendResponse.ok) {
       const errorText = await resendResponse.text();
       console.error('Resend error:', errorText);
-      return res.status(500).json({ error: 'Failed to send email' });
+      return new Response(JSON.stringify({ error: 'Failed to send email' }), { status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
     }
 
-    return res.status(200).json({ success: true });
+    return new Response(JSON.stringify({ success: true }), { status: 200, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
 
   } catch (err) {
     console.error('Error in send-form-notification:', err);
-    return res.status(500).json({ error: 'Internal server error' });
+    return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
   }
 }
