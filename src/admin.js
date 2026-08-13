@@ -852,6 +852,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+window.logoutAndRedirectToLive = async function() {
+  await window.logoutAdmin();
+  window.location.href = '/index.html';
+};
+
 window.logoutAdmin = async function () {
   try {
     await supabase.auth.signOut();
