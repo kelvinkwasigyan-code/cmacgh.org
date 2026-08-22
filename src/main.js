@@ -105,36 +105,41 @@ async function loadAnnouncements() {
     }
   ];
 
-  let items = fallbackItems;
-
-  try {
-    const { data, error } = await supabase
-      .from('marquee_announcements')
-      .select('*')
-      .eq('is_active', true)
-      .order('created_at', { ascending: false });
-
-    if (!error && data && data.length > 0) {
-      items = data;
+  function renderMarqueeItems(items) {
+    function buildItem(item) {
+      const sep = `<span class="inline-block mx-6 text-emerald-600/50 select-none">●</span>`;
+      const linkHtml = item.link_text && item.link_url
+        ? `<a href="${item.link_url}"
+              class="ml-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700/60 hover:bg-emerald-600 text-emerald-100 text-[10px] font-bold uppercase tracking-wide transition-colors"
+              >${item.link_text} →</a>`
+        : '';
+      return `<span class="inline-flex items-center text-emerald-100 text-[11px] font-medium">${item.text}${linkHtml}</span>${sep}`;
     }
-  } catch (err) {
-    console.warn('loadAnnouncements: using fallback items', err);
+
+    const singlePass = items.map(buildItem).join('');
+    track.innerHTML = singlePass + singlePass;
   }
 
-  // Build one set of item HTML
-  function buildItem(item) {
-    const sep = `<span class="inline-block mx-6 text-emerald-600/50 select-none">●</span>`;
-    const linkHtml = item.link_text && item.link_url
-      ? `<a href="${item.link_url}"
-            class="ml-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700/60 hover:bg-emerald-600 text-emerald-100 text-[10px] font-bold uppercase tracking-wide transition-colors"
-            >${item.link_text} →</a>`
-      : '';
-    return `<span class="inline-flex items-center text-emerald-100 text-[11px] font-medium">${item.text}${linkHtml}</span>${sep}`;
-  }
+  // 1. Immediate static rendering shell/fallback (instant UI paint)
+  renderMarqueeItems(fallbackItems);
 
-  const singlePass = items.map(buildItem).join('');
-  // Duplicate content so the loop is seamless (CSS animates -50%)
-  track.innerHTML = singlePass + singlePass;
+  // 2. Non-blocking asynchronous remote data fetch
+  const scheduleTask = window.requestIdleCallback || ((cb) => setTimeout(cb, 0));
+  scheduleTask(async () => {
+    try {
+      const { data, error } = await supabase
+        .from('marquee_announcements')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false });
+
+      if (!error && data && data.length > 0) {
+        renderMarqueeItems(data);
+      }
+    } catch (err) {
+      console.warn('loadAnnouncements: using fallback items', err);
+    }
+  });
 }
 
 
@@ -1309,61 +1314,64 @@ function initDynamicResearchHydration() {
  * Falls back silently if the container or Supabase is unavailable.
  */
 async function hydratePublicProjectCards() {
-  try {
-    const { supabase } = await import('./supabase.js');
-    const container = document.getElementById('research-grid');
-    if (!container) return; // no dynamic container on this page — skip
+  const container = document.getElementById('research-grid');
+  if (!container) return; // no dynamic container on this page — skip
 
-    const { data, error } = await supabase
-      .from('research_projects')
-      .select('*')
-      .eq('is_archived', false)
-      .order('created_at', { ascending: false });
+  const scheduleTask = window.requestIdleCallback || ((cb) => setTimeout(cb, 0));
+  scheduleTask(async () => {
+    try {
+      const { supabase } = await import('./supabase.js');
+      const { data, error } = await supabase
+        .from('research_projects')
+        .select('*')
+        .eq('is_archived', false)
+        .order('created_at', { ascending: false });
 
-    if (error || !data || data.length === 0) return;
+      if (error || !data || data.length === 0) return;
 
-    data.forEach(proj => {
-      // Prevent duplicates if already hydrated
-      if (container.querySelector(`[data-proj-id="${proj.id}"]`)) return;
+      data.forEach(proj => {
+        // Prevent duplicates if already hydrated
+        if (container.querySelector(`[data-proj-id="${proj.id}"]`)) return;
 
-      const card = document.createElement('div');
-      // Adding research-card class for the page's category filter
-      card.className = 'research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1 group';
-      card.setAttribute('data-proj-id', proj.id);
-      card.setAttribute('data-category', proj.category || 'medical');
-      card.setAttribute('data-title', proj.title);
-      card.innerHTML = `
-        <div class="h-48 overflow-hidden relative">
-          <img src="${proj.image_url}" alt="${proj.title}"
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 border-b border-slate-100"
-            onerror="this.src='/real-precision-agriculture.png'" />
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-bold rounded-md uppercase tracking-wider text-[10px]">
-                ${proj.badge_label || proj.category}
-              </span>
-            </div>
-            <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">${proj.title}</h4>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 mb-4">${proj.description}</p>
-            <div class="mb-4">
-              <span class="block text-[11px] font-bold text-emerald-700 dark:text-emerald-300 mb-2">Technologies:</span>
-              <div class="flex flex-wrap gap-1.5">
-                ${(proj.technologies || []).map(t =>
-                  `<span class="px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-md shadow-sm">${t}</span>`
-                ).join('')}
+        const card = document.createElement('div');
+        // Adding research-card class for the page's category filter
+        card.className = 'research-card bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden hover:border-emerald-400 transition-all hover:-translate-y-1 group';
+        card.setAttribute('data-proj-id', proj.id);
+        card.setAttribute('data-category', proj.category || 'medical');
+        card.setAttribute('data-title', proj.title);
+        card.innerHTML = `
+          <div class="h-48 overflow-hidden relative">
+            <img src="${proj.image_url}" alt="${proj.title}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 border-b border-slate-100"
+              onerror="this.src='/real-precision-agriculture.png'" loading="lazy" decoding="async" width="400" height="250" />
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-bold rounded-md uppercase tracking-wider text-[10px]">
+                  ${proj.badge_label || proj.category}
+                </span>
+              </div>
+              <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">${proj.title}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 mb-4">${proj.description}</p>
+              <div class="mb-4">
+                <span class="block text-[11px] font-bold text-emerald-700 dark:text-emerald-300 mb-2">Technologies:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(proj.technologies || []).map(t =>
+                    `<span class="px-2.5 py-1 bg-slate-800 text-white text-[10px] font-bold rounded-md shadow-sm">${t}</span>`
+                  ).join('')}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      `;
-      // Prepend so dynamic ones show first
-      container.prepend(card);
-    });
-  } catch (e) {
-    // Supabase unavailable or no container — silent fallback
-  }
+        `;
+        // Prepend so dynamic ones show first
+        container.prepend(card);
+      });
+    } catch (e) {
+      // Supabase unavailable or no container — silent fallback
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1377,159 +1385,157 @@ async function initWorkInActionHydration() {
     const container = document.querySelector('#client-impact .grid');
     if (!container) return;
 
-    let works = null;
-
-    // 1. Try to fetch from Supabase directly
-    try {
-      const { supabase } = await import('./supabase.js');
-      const { data, error } = await supabase
-        .from('work_in_action')
-        .select('*')
-        .order('created_at', { ascending: true });
-
-      if (!error && data) {
-        works = data;
-        localStorage.setItem('cmac_work_in_action', JSON.stringify(works));
+    // 1. Static default works
+    const defaultWorks = [
+      {
+        id: 'w1',
+        title: 'AI-Powered Farm Diagnostics',
+        category: 'Agro Computing',
+        badge: 'Active Pilot Farm',
+        location: 'Eastern Region, Ghana',
+        description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil moisture analysis directly in the field with local farmers.',
+        image_url: '/client-Agrotech.jpeg',
+        video_url: '/Workfield-video.mp4',
+        testimonial_quote: 'Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads.'
+      },
+      {
+        id: 'w2',
+        title: 'Clinical Point-of-Care Diagnostics',
+        category: 'Medical AI',
+        badge: 'Regional Health Center Pilot',
+        location: 'Ashanti Region, Ghana',
+        description: 'Edge-computed automated screening models running on offline clinical tablets to aid community health workers in triage and rapid medical evaluation.',
+        image_url: '/medical-computin(2).jpeg',
+        gallery: ['/medical-computin(2).jpeg', '/medical-computing.jpeg'],
+        video_url: '',
+        testimonial_quote: 'Fast offline diagnostic inference enables our rural health centers to triage high-risk patients efficiently.'
+      },
+      {
+        id: 'w3',
+        title: 'Research & Fieldwork Collaboration',
+        category: 'Data Systems',
+        badge: 'Active Collaboration',
+        location: 'Greater Accra & Eastern Region, Ghana',
+        description: 'Direct field engagements with clinical research partners, local farming cooperatives, and universities across Ghana to deploy and validate edge computing models.',
+        image_url: '/Client-Fieldwork.png',
+        video_url: '/workfield-collab.mp4',
+        testimonial_quote: 'Collaborating on the ground ensures our computational solutions address real-world community constraints.'
       }
-    } catch (dbErr) {
-      console.warn('Failed to fetch work in action from Supabase, using cache', dbErr);
+    ];
+
+    let works = defaultWorks;
+    const rawWorks = localStorage.getItem('cmac_work_in_action');
+    if (rawWorks) {
+      try { works = JSON.parse(rawWorks); } catch (e) {}
     }
 
-    // 2. Fallback to localStorage if Supabase failed entirely
-    if (!works) {
-      const rawWorks = localStorage.getItem('cmac_work_in_action');
-      if (rawWorks) {
-        try {
-          works = JSON.parse(rawWorks);
-        } catch (e) {}
-      }
-    }
-
-    // 3. Absolute default if no cache and no DB (first load fallback)
-    if (!works) {
-      works = [
-        {
-          id: 'w1',
-          title: 'AI-Powered Farm Diagnostics',
-          category: 'Agro Computing',
-          badge: 'Active Pilot Farm',
-          location: 'Eastern Region, Ghana',
-          description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil moisture analysis directly in the field with local farmers.',
-          image_url: '/client-Agrotech.jpeg',
-          video_url: '/Workfield-video.mp4',
-          testimonial_quote: 'Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads.'
-        },
-        {
-          id: 'w2',
-          title: 'Clinical Point-of-Care Diagnostics',
-          category: 'Medical AI',
-          badge: 'Regional Health Center Pilot',
-          location: 'Ashanti Region, Ghana',
-          description: 'Edge-computed automated screening models running on offline clinical tablets to aid community health workers in triage and rapid medical evaluation.',
-          image_url: '/medical-computin(2).jpeg',
-          gallery: ['/medical-computin(2).jpeg', '/medical-computing.jpeg'],
-          video_url: '',
-          testimonial_quote: 'Fast offline diagnostic inference enables our rural health centers to triage high-risk patients efficiently.'
-        },
-        {
-          id: 'w3',
-          title: 'Research & Fieldwork Collaboration',
-          category: 'Data Systems',
-          badge: 'Active Collaboration',
-          location: 'Greater Accra & Eastern Region, Ghana',
-          description: 'Direct field engagements with clinical research partners, local farming cooperatives, and universities across Ghana to deploy and validate edge computing models.',
-          image_url: '/Client-Fieldwork.png',
-          video_url: '/workfield-collab.mp4',
-          testimonial_quote: 'Collaborating on the ground ensures our computational solutions address real-world community constraints.'
-        }
-      ];
-      localStorage.setItem('cmac_work_in_action', JSON.stringify(works));
-    }
-
-    container.innerHTML = works.map((w, idx) => {
-      const hasVideo = Boolean(w.video_url && w.video_url.trim() !== '');
-      const isCarousel = w.id === 'w2' || w.title === 'Clinical Point-of-Care Diagnostics' || (w.image_url || '').includes('medical-computin(2)') || (Array.isArray(w.gallery) && w.gallery.length > 1);
-      const isCyan = w.badge?.toLowerCase().includes('collab') || w.category?.toLowerCase().includes('system');
-      const isBlue = w.badge?.toLowerCase().includes('clinic') || w.category?.toLowerCase().includes('med');
-      
-      let badgeBg = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
-      let locColor = 'text-emerald-400';
-      let quoteBorder = 'border-emerald-500';
-      let pingBg = 'bg-emerald-500';
-      let iconColor = 'text-emerald-600';
-
-      if (isCyan) {
-        badgeBg = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30';
-        locColor = 'text-cyan-400';
-        quoteBorder = 'border-cyan-500';
-        pingBg = 'bg-cyan-500';
-        iconColor = 'text-cyan-600';
-      } else if (isBlue) {
-        badgeBg = 'bg-blue-500/20 text-blue-300 border-blue-500/30';
-        locColor = 'text-blue-400';
-        quoteBorder = 'border-blue-500';
-        pingBg = 'bg-blue-500';
-        iconColor = 'text-blue-600';
-      }
-
-      return `
-      <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
-        ${hasVideo ? `
-          <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="${w.image_url || '/client-Agrotech.jpeg'}">
-            <source src="${w.video_url}" type="video/mp4" />
-          </video>
-        ` : isCarousel ? `
-          <div class="absolute inset-0 w-full h-full">
-            <img id="clinicalSlide1" src="/medical-computin(2).jpeg" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-100 group-hover:scale-105" />
-            <img id="clinicalSlide2" src="/medical-computing.jpeg" alt="Grad-CAM Clinical AI Heatmaps" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-0 group-hover:scale-105" />
-          </div>
-        ` : `
-          <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/real-healthcare-impact.png'" />
-        `}
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/20"></div>
+    function renderWorks(workItems) {
+      container.innerHTML = workItems.map((w, idx) => {
+        const hasVideo = Boolean(w.video_url && w.video_url.trim() !== '');
+        const isCarousel = w.id === 'w2' || w.title === 'Clinical Point-of-Care Diagnostics' || (w.image_url || '').includes('medical-computin(2)') || (Array.isArray(w.gallery) && w.gallery.length > 1);
+        const isCyan = w.badge?.toLowerCase().includes('collab') || w.category?.toLowerCase().includes('system');
+        const isBlue = w.badge?.toLowerCase().includes('clinic') || w.category?.toLowerCase().includes('med');
         
-        <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
-          <div class="flex items-center justify-between">
-            <span class="inline-block px-3 py-1 ${badgeBg} font-mono text-xs font-bold rounded-xl border backdrop-blur-sm">
-              ${w.badge || 'Active Deployment'}
-            </span>
-            ${hasVideo ? `
-              <button type="button" onclick="openFieldVideoModal('${w.video_url}', '${(w.title || 'Field Video').replace(/'/g, "\\'")}')"
-                class="px-3.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-900 font-bold text-xs shadow-lg backdrop-blur-md transition-all transform hover:scale-105 cursor-pointer inline-flex items-center gap-2 border border-white/50">
-                <span class="w-2 h-2 rounded-full ${pingBg} animate-ping"></span>
-                <svg class="w-3.5 h-3.5 ${iconColor} fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                <span>Watch Video</span>
-              </button>
-            ` : isCarousel ? `
-              <div class="flex items-center gap-1.5 px-2.5 py-1 bg-slate-900/80 backdrop-blur-md rounded-full border border-slate-700/80">
-                <span id="dot1" class="w-2 h-2 rounded-full bg-teal-400 transition-all"></span>
-                <span id="dot2" class="w-2 h-2 rounded-full bg-slate-600 transition-all"></span>
-                <span class="text-[10px] font-mono text-slate-300 font-bold ml-1">Gallery</span>
-              </div>
-            ` : ''}
-          </div>
+        let badgeBg = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+        let locColor = 'text-emerald-400';
+        let quoteBorder = 'border-emerald-500';
+        let pingBg = 'bg-emerald-500';
+        let iconColor = 'text-emerald-600';
 
-          <div class="mt-6">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/80 backdrop-blur-md ${locColor} text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
-              <svg class="w-3 h-3 ${locColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span>${(w.location || 'Ghana').replace(/^📍\s*/, '')}</span>
-            </span>
+        if (isCyan) {
+          badgeBg = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30';
+          locColor = 'text-cyan-400';
+          quoteBorder = 'border-cyan-500';
+          pingBg = 'bg-cyan-500';
+          iconColor = 'text-cyan-600';
+        } else if (isBlue) {
+          badgeBg = 'bg-blue-500/20 text-blue-300 border-blue-500/30';
+          locColor = 'text-blue-400';
+          quoteBorder = 'border-blue-500';
+          pingBg = 'bg-blue-500';
+          iconColor = 'text-blue-600';
+        }
 
-            <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 leading-snug">${w.title}</h3>
-            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">${w.description}</p>
+        return `
+        <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
+          ${hasVideo ? `
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="${w.image_url || '/client-Agrotech.jpeg'}">
+              <source src="${w.video_url}" type="video/mp4" />
+            </video>
+          ` : isCarousel ? `
+            <div class="absolute inset-0 w-full h-full">
+              <img id="clinicalSlide1" src="/medical-computin(2).jpeg" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-100 group-hover:scale-105" loading="lazy" decoding="async" width="600" height="400" />
+              <img id="clinicalSlide2" src="/medical-computing.jpeg" alt="Grad-CAM Clinical AI Heatmaps" class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-0 group-hover:scale-105" loading="lazy" decoding="async" width="600" height="400" />
+            </div>
+          ` : `
+            <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/real-healthcare-impact.png'" loading="lazy" decoding="async" width="600" height="400" />
+          `}
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/20"></div>
+          
+          <div class="relative z-10 p-6 sm:p-8 flex flex-col flex-grow justify-between">
+            <div class="flex items-center justify-between">
+              <span class="inline-block px-3 py-1 ${badgeBg} font-mono text-xs font-bold rounded-xl border backdrop-blur-sm">
+                ${w.badge || 'Active Deployment'}
+              </span>
+              ${hasVideo ? `
+                <button type="button" onclick="openFieldVideoModal('${w.video_url}', '${(w.title || 'Field Video').replace(/'/g, "\\'")}')"
+                  class="px-3.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-900 font-bold text-xs shadow-lg backdrop-blur-md transition-all transform hover:scale-105 cursor-pointer inline-flex items-center gap-2 border border-white/50">
+                  <span class="w-2 h-2 rounded-full ${pingBg} animate-ping"></span>
+                  <svg class="w-3.5 h-3.5 ${iconColor} fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Watch Video</span>
+                </button>
+              ` : isCarousel ? `
+                <div class="flex items-center gap-1.5 px-2.5 py-1 bg-slate-900/80 backdrop-blur-md rounded-full border border-slate-700/80">
+                  <span id="dot1" class="w-2 h-2 rounded-full bg-teal-400 transition-all"></span>
+                  <span id="dot2" class="w-2 h-2 rounded-full bg-slate-600 transition-all"></span>
+                  <span class="text-[10px] font-mono text-slate-300 font-bold ml-1">Gallery</span>
+                </div>
+              ` : ''}
+            </div>
 
-            ${w.testimonial_quote ? `
-              <blockquote class="border-l-2 ${quoteBorder} pl-4 italic text-xs text-slate-300">
-                "${w.testimonial_quote}"
-              </blockquote>
-            ` : ''}
+            <div class="mt-6">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-900/80 backdrop-blur-md ${locColor} text-[10px] font-mono font-bold rounded-lg border border-slate-700 mb-3">
+                <svg class="w-3 h-3 ${locColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>${(w.location || 'Ghana').replace(/^📍\s*/, '')}</span>
+              </span>
+
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 leading-snug">${w.title}</h3>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">${w.description}</p>
+
+              ${w.testimonial_quote ? `
+                <blockquote class="border-l-2 ${quoteBorder} pl-4 italic text-xs text-slate-300">
+                  "${w.testimonial_quote}"
+                </blockquote>
+              ` : ''}
+            </div>
           </div>
         </div>
-      </div>
-    `;
-    }).join('');
+      `;
+      }).join('');
+      startClinicalCarousel();
+    }
 
-    startClinicalCarousel();
+    // 2. Immediate rendering shell/cache (0ms delay)
+    renderWorks(works);
+
+    // 3. Non-blocking async fetch from Supabase in background
+    const scheduleTask = window.requestIdleCallback || ((cb) => setTimeout(cb, 0));
+    scheduleTask(async () => {
+      try {
+        const { supabase } = await import('./supabase.js');
+        const { data, error } = await supabase
+          .from('work_in_action')
+          .select('*')
+          .order('created_at', { ascending: true });
+
+        if (!error && data && data.length > 0) {
+          localStorage.setItem('cmac_work_in_action', JSON.stringify(data));
+          renderWorks(data);
+        }
+      } catch (dbErr) {
+        console.warn('Failed to fetch work in action from Supabase, using cache', dbErr);
+      }
+    });
   } catch (e) {
     console.warn('Work in action hydration skipped', e);
   }

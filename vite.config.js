@@ -39,6 +39,22 @@ export default defineConfig({
         publications: resolve(__dirname, 'publications.html'),
         researchHub: resolve(__dirname, 'research-hub.html'),
         admin: resolve(__dirname, 'admin.html'),
+      },
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('@supabase')) {
+              return 'vendor-supabase';
+            }
+            if (id.includes('tailwindcss') || id.includes('@tailwindcss')) {
+              return 'vendor-tailwind';
+            }
+            if (id.includes('@vercel')) {
+              return 'vendor-vercel';
+            }
+            return 'vendor';
+          }
+        }
       }
     }
   },

@@ -1408,7 +1408,7 @@ function renderProjectsGrid(items) {
       (proj) => `
     <div class="bg-white border border-slate-200 shadow-sm bg-white border border-slate-200 shadow-sm-hover rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
       <div class="h-44 overflow-hidden relative">
-        <img src="${proj.image_url}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='/real-precision-agriculture.png'" />
+        <img src="${proj.image_url}" alt="${proj.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='/real-precision-agriculture.png'" loading="lazy" decoding="async" width="400" height="250" />
         <span class="absolute top-3 left-3 px-3 py-1 rounded-xl text-[10px] font-bold bg-white/90 backdrop-blur-md text-emerald-800 border border-emerald-200 uppercase tracking-wider font-mono shadow-xs">
           ${proj.badge_label || proj.category}
         </span>
@@ -1821,7 +1821,7 @@ window.loadAdminProjects = async function () {
           <div class="flex items-center gap-3">
             <img src="${proj.image_url}" alt="${proj.title}"
               class="w-10 h-8 rounded-lg object-cover border border-slate-200 shrink-0"
-              onerror="this.src='/real-precision-agriculture.png'" />
+              onerror="this.src='/real-precision-agriculture.png'" loading="lazy" decoding="async" width="40" height="32" />
             <span class="font-semibold text-slate-800 text-xs line-clamp-2 max-w-[220px]">${proj.title}</span>
           </div>
         </td>
@@ -2074,7 +2074,7 @@ function renderWorkInActionGrid(items) {
           <source src="${w.video_url}" type="video/mp4" />
         </video>
       ` : `
-        <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" />
+        <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" loading="lazy" decoding="async" width="600" height="400" />
       `}
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
       
