@@ -89,7 +89,7 @@ const DEFAULT_WORK_IN_ACTION = [
     location: 'Eastern Region, Ghana',
     description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil moisture analysis directly in the field with local farmers.',
     image_url: '/client-Agrotech.jpeg',
-    video_url: '/Workfield-video.mp4',
+    video_url: '/Workfield-Video.webm',
     testimonial_quote: 'Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads.',
     created_at: new Date().toISOString()
   },
@@ -1337,10 +1337,17 @@ window.editPublication = function (id) {
 window.deletePublication = async function (id) {
   if (!confirm('Are you sure you want to delete this publication?')) return;
 
-  try {
-    await supabase.from('publications').delete().eq('id', id);
-  } catch (err) {
-    console.warn('Supabase delete error', err);
+  const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+  if (isUUID) {
+    try {
+      const { error } = await supabase.from('publications').delete().eq('id', id);
+      if (error) {
+        console.error('Supabase delete error', error);
+        alert('Warning: Could not delete from Supabase: ' + error.message);
+      }
+    } catch (err) {
+      console.warn('Supabase delete error, fallback to local', err);
+    }
   }
 
   publications = publications.filter((p) => p.id !== id);
@@ -1352,6 +1359,13 @@ if (pubForm) {
   pubForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const id = document.getElementById('pubId').value;
+    const submitBtn = pubForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Saving...</span>';
+    }
+
     const tags = document
       .getElementById('pubTags')
       .value.split(',')
@@ -1370,15 +1384,28 @@ if (pubForm) {
       updated_at: new Date().toISOString()
     };
 
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+
     try {
-      if (id && id.length > 10) {
-        await supabase.from('publications').update(pubData).eq('id', id);
+      if (id && isUUID) {
+        const { error } = await supabase.from('publications').update(pubData).eq('id', id);
+        if (error) throw error;
+        pubData.id = id;
       } else {
-        const { data } = await supabase.from('publications').insert([pubData]).select();
-        if (data && data[0]) pubData.id = data[0].id;
+        const { data, error } = await supabase.from('publications').insert([pubData]).select();
+        if (error) throw error;
+        if (data && data[0]) {
+          pubData.id = data[0].id;
+        }
       }
     } catch (err) {
-      console.warn('Supabase save error, fallback to local', err);
+      console.error('Supabase publication save error:', err);
+      alert('Note: Could not sync to Supabase (' + (err.message || err) + '). Saved locally.');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
     }
 
     if (!pubData.id) pubData.id = id || 'pub_' + Date.now();
@@ -1386,6 +1413,7 @@ if (pubForm) {
     if (id) {
       const idx = publications.findIndex((p) => p.id === id);
       if (idx !== -1) publications[idx] = pubData;
+      else publications.unshift(pubData);
     } else {
       publications.unshift(pubData);
     }
@@ -2070,8 +2098,8 @@ function renderWorkInActionGrid(items) {
       (w) => `
     <div class="relative bg-white border border-slate-200 shadow-sm rounded-xl overflow-hidden flex flex-col group min-h-[380px] border border-emerald-500/20">
       ${w.video_url && w.video_url.trim() !== '' ? `
-        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="${w.image_url || '/client-Agrotech.jpeg'}">
-          <source src="${w.video_url}" type="video/mp4" />
+        <video loop muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="${w.image_url || '/client-Agrotech.jpeg'}">
+          <source src="${w.video_url}" type="${(w.video_url && w.video_url.endsWith('.webm')) ? 'video/webm' : 'video/mp4'}" />
         </video>
       ` : `
         <img src="${w.image_url}" alt="${w.title}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" onerror="this.src='/client-Agrotech.jpeg'" loading="lazy" decoding="async" width="600" height="400" />

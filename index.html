@@ -1040,8 +1040,8 @@
           <!-- Card 1: Agro Field Pilot Video Card -->
           <div
             class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
-            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/client-Agrotech.jpeg">
-              <source src="/Workfield-video.mp4" type="video/mp4" />
+            <video loop muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/client-Agrotech.jpeg">
+              <source src="/Workfield-Video.webm" type="video/webm" />
             </video>
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/20"></div>
 
@@ -1051,7 +1051,7 @@
                   class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold rounded-xl border border-emerald-500/30 backdrop-blur-sm">
                   Active Pilot Farm
                 </span>
-                <button type="button" onclick="openFieldVideoModal('/Workfield-video.mp4', 'AI-Powered Farm Diagnostics - Field Pilot Video')"
+                <button type="button" onclick="openFieldVideoModal('/Workfield-Video.webm', 'AI-Powered Farm Diagnostics - Field Pilot Video')"
                   class="px-3.5 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-900 font-bold text-xs shadow-lg backdrop-blur-md transition-all transform hover:scale-105 cursor-pointer inline-flex items-center gap-2 border border-white/50">
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                   <svg class="w-3.5 h-3.5 text-emerald-600 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -1144,7 +1144,7 @@
           <!-- Card 3: Research & Fieldwork Collaboration Video Card -->
           <div
             class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
-            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/Client-Fieldwork.png">
+            <video loop muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/Client-Fieldwork.png">
               <source src="/workfield-collab.mp4" type="video/mp4" />
             </video>
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/20"></div>
@@ -1298,7 +1298,6 @@
         </div>
         <div class="aspect-video w-full bg-black relative flex items-center justify-center">
           <video id="fieldVideoPlayer" class="w-full h-full object-contain" controls playsinline preload="metadata">
-            <source src="" type="video/mp4" />
             Your browser does not support HTML5 video.
           </video>
         </div>

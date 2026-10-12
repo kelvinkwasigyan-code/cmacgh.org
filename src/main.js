@@ -811,15 +811,16 @@ function initCitationModal() {
     document.documentElement.style.overflow = '';
   }
 
-  citeTriggerBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.cite-trigger-btn');
+    if (btn) {
       e.preventDefault();
       const title = btn.getAttribute('data-title') || "Application of machine learning approach for iron deficiency anaemia detection";
       const author = btn.getAttribute('data-author') || "Asare, J. W., et al.";
       const journal = btn.getAttribute('data-journal') || "C-MAC Ghana Research Publications";
       const year = btn.getAttribute('data-year') || "2026";
       openModal({ title, author, journal, year });
-    });
+    }
   });
 
   citeTabs.forEach(tab => {
@@ -1113,24 +1114,10 @@ function initActiveNav() {
 }
 
 /* ==========================================================================
-   Video Autoplay on Scroll (Intersection Observer)
+   Video Autoplay Feature (Disabled per user preference)
    ========================================================================== */
 function initVideoAutoplay() {
-  const videos = document.querySelectorAll('video');
-  if (videos.length === 0) return;
-
-  videos.forEach(video => {
-    // Attach hover events to the parent card container if it exists, otherwise the video itself
-    const container = video.closest('.group') || video;
-
-    container.addEventListener('mouseenter', () => {
-      video.play().catch(e => console.warn('Autoplay blocked:', e));
-    });
-
-    container.addEventListener('mouseleave', () => {
-      video.pause();
-    });
-  });
+  // Autoplay feature is intentionally disabled. Videos play on explicit user action ("Watch Video").
 }
 
 /* ==========================================================================
@@ -1255,53 +1242,95 @@ document.addEventListener('click', (e) => {
 });
 
 /* ==========================================================================
-   Dynamic Research & Publication Hydration from Admin Portal
+   Dynamic Research & Publication Hydration from Admin Portal & Supabase
    ========================================================================== */
-function initDynamicResearchHydration() {
-  try {
-    // Only run on publications or research-hub pages, never on leadership or team pages
-    if (window.location.pathname.includes('leadership') || window.location.pathname.includes('team')) {
-      return;
-    }
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 
-    const rawPubs = localStorage.getItem('cmac_publications');
-    if (rawPubs) {
-      const pubs = JSON.parse(rawPubs);
-      const pubContainer = document.querySelector('#publicationsList, .publications-list-container, #publicationsListContainer');
+function renderPublicPublications(items, container) {
+  if (!container || !Array.isArray(items) || items.length === 0) return;
 
-      // If on publications or research-hub page and custom publications exist
-      if (pubContainer && Array.isArray(pubs) && pubs.length > 3) {
-        // Prepend custom added publications to the top
-        const newPubs = pubs.slice(3); // extra publications added via admin
-        newPubs.forEach(pub => {
-          const card = document.createElement('div');
-          card.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:border-emerald-400 transition-all';
-          card.innerHTML = `
-            <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
-              <div class="space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 uppercase tracking-wider">${pub.category || 'Medical AI'}</span>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${pub.title}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">${pub.authors}</p>
-                <p class="text-xs text-slate-500 italic">${pub.journal} (${pub.year})</p>
-                <div class="flex flex-wrap gap-1.5 pt-2">
-                  ${(pub.tags || []).map(t => `<span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">${t}</span>`).join('')}
-                </div>
-              </div>
-              <div class="flex sm:flex-col gap-2 shrink-0 w-full sm:w-auto">
-                ${pub.doi_url ? `<a href="${pub.doi_url}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none text-center px-4 py-2 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white text-xs font-bold rounded-xl transition-all border border-blue-200/60 shadow-2xs">View DOI ↗</a>` : ''}
-                ${pub.pdf_url ? `<a href="${pub.pdf_url}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none text-center px-4 py-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-bold rounded-xl transition-all border border-emerald-200/60 shadow-2xs">Full Paper ↗</a>` : ''}
-              </div>
+  container.innerHTML = items
+    .map((pub) => {
+      const hasDoi = Boolean(pub.doi_url && pub.doi_url.trim());
+      const hasPdf = Boolean(pub.pdf_url && pub.pdf_url.trim());
+      const safeTitle = escapeHtml(pub.title || 'Untitled Publication');
+      const safeAuthors = escapeHtml(pub.authors || 'C-MAC Ghana Research Team');
+      const safeJournal = escapeHtml(pub.journal || 'C-MAC Research Report');
+      const safeCategory = escapeHtml(pub.category || 'Medical AI');
+      const year = pub.year || new Date().getFullYear();
+      const tags = Array.isArray(pub.tags) ? pub.tags : [];
+
+      return `
+        <div data-pub-id="${pub.id || ''}" class="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-xl hover:border-emerald-500 dark:hover:border-emerald-400 transition-all group flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-14 h-14 bg-emerald-50 dark:bg-emerald-950/60 rounded-xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 flex-shrink-0 border border-emerald-100 dark:border-emerald-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div class="flex-1 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${year} • ${safeJournal}</span>
+              ${pub.category ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 uppercase tracking-wider">${safeCategory}</span>` : ''}
             </div>
-          `;
-          if (!pubContainer.querySelector(`[data-pub-id="${pub.id}"]`)) {
-            card.setAttribute('data-pub-id', pub.id);
-            pubContainer.prepend(card);
-          }
-        });
-      }
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1 mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors leading-snug">${safeTitle}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">${safeAuthors}</p>
+            ${pub.abstract ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-1">${escapeHtml(pub.abstract)}</p>` : ''}
+            ${tags.length > 0 ? `
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                ${tags.map((t) => `<span class="px-2 py-0.5 rounded text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            ` : ''}
+            <div class="flex flex-wrap gap-2 pt-3">
+              ${hasDoi ? `<a href="${pub.doi_url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white text-xs font-bold rounded-xl transition-all border border-blue-200/60 shadow-2xs">View DOI ↗</a>` : ''}
+              ${hasPdf ? `<a href="${pub.pdf_url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-bold rounded-xl transition-all border border-emerald-200/60 shadow-2xs">Full Paper ↗</a>` : ''}
+              <button type="button" class="cite-trigger-btn px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl transition-all border border-slate-200 dark:border-slate-700 cursor-pointer" data-title="${safeTitle}" data-author="${safeAuthors}" data-journal="${safeJournal}" data-year="${year}">Cite ❞</button>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+async function initDynamicResearchHydration() {
+  const pubContainer = document.querySelector('#publicationsList, .publications-list-container, #publicationsListContainer');
+
+  if (pubContainer) {
+    // 1. Instantly render from local cache if available to prevent layout shifts
+    const cachedPubs = localStorage.getItem('cmac_publications');
+    if (cachedPubs) {
+      try {
+        const parsed = JSON.parse(cachedPubs);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          renderPublicPublications(parsed, pubContainer);
+        }
+      } catch (e) {}
     }
-  } catch (e) {
-    console.warn('Hydration skipped', e);
+
+    // 2. Fetch live updated publications directly from Supabase
+    const scheduleTask = window.requestIdleCallback || ((cb) => setTimeout(cb, 0));
+    scheduleTask(async () => {
+      try {
+        const { supabase } = await import('./supabase.js');
+        const { data, error } = await supabase
+          .from('publications')
+          .select('*')
+          .order('year', { ascending: false });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          localStorage.setItem('cmac_publications', JSON.stringify(data));
+          renderPublicPublications(data, pubContainer);
+        }
+      } catch (err) {
+        console.warn('Live publications fetch fallback to cache', err);
+      }
+    });
   }
 
   // Also hydrate project cards from Supabase — filter out archived
@@ -1395,7 +1424,7 @@ async function initWorkInActionHydration() {
         location: 'Eastern Region, Ghana',
         description: 'Deploying C-MAC mobile edge nodes to perform early leaf pathology screening and soil moisture analysis directly in the field with local farmers.',
         image_url: '/client-Agrotech.jpeg',
-        video_url: '/Workfield-video.mp4',
+        video_url: '/Workfield-Video.webm',
         testimonial_quote: 'Having real-time AI diagnostics right here on the farm helps us detect early fungal infestation before it spreads.'
       },
       {
@@ -1426,7 +1455,17 @@ async function initWorkInActionHydration() {
     let works = defaultWorks;
     const rawWorks = localStorage.getItem('cmac_work_in_action');
     if (rawWorks) {
-      try { works = JSON.parse(rawWorks); } catch (e) {}
+      try {
+        works = JSON.parse(rawWorks);
+        // Clean any stale reference to deleted mp4
+        if (Array.isArray(works)) {
+          works.forEach(w => {
+            if (w.video_url && w.video_url.toLowerCase().includes('workfield-video')) {
+              w.video_url = '/Workfield-Video.webm';
+            }
+          });
+        }
+      } catch (e) {}
     }
 
     function renderWorks(workItems) {
@@ -1459,8 +1498,8 @@ async function initWorkInActionHydration() {
         return `
         <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
           ${hasVideo ? `
-            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="${w.image_url || '/client-Agrotech.jpeg'}">
-              <source src="${w.video_url}" type="video/mp4" />
+            <video loop muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="${w.image_url || '/client-Agrotech.jpeg'}">
+              <source src="${w.video_url}" type="${(w.video_url && w.video_url.endsWith('.webm')) ? 'video/webm' : 'video/mp4'}" />
             </video>
           ` : isCarousel ? `
             <div class="absolute inset-0 w-full h-full">
@@ -1586,9 +1625,32 @@ window.openFieldVideoModal = function (videoUrl, title) {
 
   if (modal && player) {
     if (titleEl) titleEl.textContent = title || 'Field Deployment Video';
-    player.src = videoUrl || '/Workfield-video.mp4';
+
+    // Normalize any reference to the legacy .mp4 to the active .webm video
+    let resolvedUrl = videoUrl;
+    if (!resolvedUrl || resolvedUrl.toLowerCase().includes('workfield-video')) {
+      resolvedUrl = '/Workfield-Video.webm';
+    }
+
+    const mimeType = resolvedUrl.endsWith('.webm') ? 'video/webm' : 'video/mp4';
+
+    // Reset player content
+    player.pause();
+    player.removeAttribute('src');
+    player.innerHTML = `
+      <source src="${resolvedUrl}" type="${mimeType}" />
+      Your browser does not support HTML5 video.
+    `;
+    player.src = resolvedUrl;
+    player.load();
+
     modal.classList.remove('hidden');
-    player.play().catch(e => console.log('Autoplay blocked', e));
+
+    // Trigger video playback upon user opening the modal
+    const playPromise = player.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((e) => console.log('Video play interrupted or requires gesture', e));
+    }
   }
 };
 
@@ -1598,9 +1660,30 @@ window.closeFieldVideoModal = function () {
 
   if (modal && player) {
     player.pause();
-    player.src = '';
+    player.removeAttribute('src');
+    player.innerHTML = '';
+    player.load();
     modal.classList.add('hidden');
   }
 };
+
+// Close modal on Escape key and backdrop click
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const modal = document.getElementById('fieldVideoModal');
+    if (modal && !modal.classList.contains('hidden')) {
+      window.closeFieldVideoModal();
+    }
+  }
+});
+
+const fieldModalEl = document.getElementById('fieldVideoModal');
+if (fieldModalEl) {
+  fieldModalEl.addEventListener('click', (e) => {
+    if (e.target === fieldModalEl) {
+      window.closeFieldVideoModal();
+    }
+  });
+}
 
 
