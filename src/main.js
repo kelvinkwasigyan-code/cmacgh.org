@@ -1626,30 +1626,33 @@ window.openFieldVideoModal = function (videoUrl, title) {
   if (modal && player) {
     if (titleEl) titleEl.textContent = title || 'Field Deployment Video';
 
-    // Normalize any reference to the legacy .mp4 to the active .webm video
+    // Normalize any reference to legacy mp4 to the active WebM file
     let resolvedUrl = videoUrl;
     if (!resolvedUrl || resolvedUrl.toLowerCase().includes('workfield-video')) {
       resolvedUrl = '/Workfield-Video.webm';
     }
 
-    const mimeType = resolvedUrl.endsWith('.webm') ? 'video/webm' : 'video/mp4';
-
-    // Reset player content
-    player.pause();
-    player.removeAttribute('src');
-    player.innerHTML = `
-      <source src="${resolvedUrl}" type="${mimeType}" />
-      Your browser does not support HTML5 video.
-    `;
-    player.src = resolvedUrl;
-    player.load();
-
+    // Show modal cleanly
     modal.classList.remove('hidden');
+    modal.classList.add('flex');
 
-    // Trigger video playback upon user opening the modal
+    // Only update source and reload if URL has changed
+    const currentSrc = player.getAttribute('src') || '';
+    if (currentSrc !== resolvedUrl) {
+      player.src = resolvedUrl;
+      player.load();
+    } else {
+      player.currentTime = 0;
+    }
+
+    // Try playing unmuted; if browser policy blocks it, retry muted
     const playPromise = player.play();
     if (playPromise !== undefined) {
-      playPromise.catch((e) => console.log('Video play interrupted or requires gesture', e));
+      playPromise.catch((e) => {
+        console.warn('Direct playback blocked, retrying muted:', e);
+        player.muted = true;
+        player.play().catch((err) => console.log('Requires user gesture to play:', err));
+      });
     }
   }
 };
@@ -1660,10 +1663,8 @@ window.closeFieldVideoModal = function () {
 
   if (modal && player) {
     player.pause();
-    player.removeAttribute('src');
-    player.innerHTML = '';
-    player.load();
     modal.classList.add('hidden');
+    modal.classList.remove('flex');
   }
 };
 
