@@ -151,27 +151,32 @@ function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
+  let scrollTicking = false;
   window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      // Scrollspy
+      let currentSectionId = '';
+      const scrollPos = window.scrollY + 120;
 
-    // Scrollspy
-    let currentSectionId = '';
-    const scrollPos = window.scrollY + 120;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          currentSectionId = section.getAttribute('id');
+        }
+      });
 
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentSectionId = section.getAttribute('id');
-      }
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        }
+      });
+      scrollTicking = false;
     });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentSectionId}`) {
-        link.classList.add('active');
-      }
-    });
-  });
+  }, { passive: true });
 }
 
 /* ==========================================================================
@@ -631,9 +636,24 @@ function initHeroCarousel() {
   let currentSlide = 0;
   let autoSlideTimer = null;
 
+  /**
+   * Lazy-load a slide's background image from its data-bg attribute.
+   * Only fires once per slide (sets the inline style, removes the marker class).
+   */
+  function loadSlideBg(slide) {
+    const bgEl = slide.querySelector('.hero-lazy-bg');
+    if (!bgEl) return;
+    const url = bgEl.getAttribute('data-bg');
+    if (url && !bgEl.style.backgroundImage) {
+      bgEl.style.backgroundImage = `url('${url}')`;
+    }
+  }
+
   function showSlide(index) {
     slides.forEach((slide, idx) => {
       if (idx === index) {
+        // Load this slide's bg image on first display
+        loadSlideBg(slide);
         slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
         slide.classList.add('opacity-100', 'z-10');
       } else {
@@ -641,6 +661,10 @@ function initHeroCarousel() {
         slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
       }
     });
+
+    // Prefetch the NEXT slide's image so it's ready when the carousel advances
+    const nextIndex = (index + 1) % slides.length;
+    loadSlideBg(slides[nextIndex]);
 
     dots.forEach((dot, idx) => {
       if (idx === index) {
@@ -723,7 +747,7 @@ function initHeroCarousel() {
       const deltaX = touchEndX - touchStartX;
       const deltaY = touchEndY - touchStartY;
 
-      // Ensure horizontal swipe intent (must be > 50px horizontal and 1.5x more than vertical distance)
+      // Ensure horizontal swipe intent (must be >50px horizontal and 1.5x more than vertical distance)
       if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
         if (deltaX < 0) {
           nextSlide(); // Swipe Left
@@ -735,7 +759,7 @@ function initHeroCarousel() {
     }
   }
 
-  // Initialize
+  // Initialize — slide 0 bg is already set via inline style in HTML
   showSlide(0);
   startAutoPlay();
 }

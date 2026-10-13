@@ -11,13 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
   <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <!-- Non-render-blocking Google Fonts -->
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap"></noscript>
   <link rel="stylesheet" href="/src/style.css" />
   <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
-  <!-- Preload above-the-fold hero image -->
-  <link rel="preload" as="image" href="/data-researcher.webp" type="image/webp" />
+  <!-- Preload above-the-fold hero slide 1 background (WebP) -->
+  <link rel="preload" as="image" href="/hero-tech.webp" type="image/webp" />
   
   <!-- PWA Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -296,7 +298,7 @@
         <!-- Background Image & Dark Overlay -->
         <div
           class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
-          style="background-image: url('/hero-tech.jpg');"></div>
+          style="background-image: url('/hero-tech.webp');"></div>
         <div
           class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
         </div>
@@ -370,8 +372,8 @@
         class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 pointer-events-none z-0 flex items-center">
         <!-- Background Image & Dark Overlay -->
         <div
-          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
-          style="background-image: url('/hero-agro.jpg');"></div>
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000 hero-lazy-bg"
+          data-bg="/hero-agro.webp"></div>
         <div
           class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
         </div>
@@ -445,8 +447,8 @@
         class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 pointer-events-none z-0 flex items-center">
         <!-- Background Image & Dark Overlay -->
         <div
-          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
-          style="background-image: url('/hero-science.jpg');"></div>
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000 hero-lazy-bg"
+          data-bg="/hero-science.webp"></div>
         <div
           class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
         </div>
@@ -521,8 +523,8 @@
         class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 pointer-events-none z-0 flex items-center">
         <!-- Background Image & Dark Overlay -->
         <div
-          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000"
-          style="background-image: url('/greenhouse.png');">
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105 transition-transform duration-10000 hero-lazy-bg"
+          data-bg="/greenhouse.webp">
         </div>
         <div
           class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/40 backdrop-blur-[1px]">
@@ -955,7 +957,7 @@
 
     <!-- CORE STRATEGIC MANDATES SECTION -->
     <section id="mandate"
-      class="py-12 sm:py-24 relative border-y border-slate-200 bg-[url('/hero-image2.jpg')] bg-cover bg-center bg-fixed z-10 reveal">
+      class="py-12 sm:py-24 relative border-y border-slate-200 bg-[url('/hero-image2.webp')] bg-cover bg-center bg-scroll md:bg-fixed z-10 reveal">
 
       <!-- Overlay -->
       <div class="absolute inset-0 bg-slate-50/20 backdrop-blur-[1px]"></div>
@@ -1097,10 +1099,10 @@
             class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
             <!-- Carousel Background Slides -->
             <div class="absolute inset-0 w-full h-full">
-              <img id="clinicalSlide1" src="/medical-computin(2).jpeg" alt="Clinical Point-of-Care Diagnostics"
+              <img id="clinicalSlide1" src="/medical-computing-1.webp" alt="Clinical Point-of-Care Diagnostics"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-100 group-hover:scale-105"
                 loading="lazy" decoding="async" width="600" height="400" />
-              <img id="clinicalSlide2" src="/medical-computing.jpeg" alt="Grad-CAM Clinical AI Heatmaps"
+              <img id="clinicalSlide2" src="/medical-computing-2.webp" alt="Grad-CAM Clinical AI Heatmaps"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 opacity-0 group-hover:scale-105"
                 loading="lazy" decoding="async" width="600" height="400" />
             </div>
@@ -1149,7 +1151,7 @@
           <!-- Card 3: Research & Fieldwork Collaboration Video Card -->
           <div
             class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-xl flex flex-col group min-h-[380px] sm:min-h-[460px]">
-            <video loop muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/Client-Fieldwork.png">
+            <video loop muted playsinline preload="none" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" poster="/fieldwork-poster.webp">
               <source src="/workfield-collab.mp4" type="video/mp4" />
             </video>
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/20"></div>
