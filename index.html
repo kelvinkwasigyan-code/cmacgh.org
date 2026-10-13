@@ -16,6 +16,8 @@
     rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css" />
   <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+  <!-- Preload above-the-fold hero image -->
+  <link rel="preload" as="image" href="/data-researcher.webp" type="image/webp" />
   
   <!-- PWA Meta Tags -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -685,9 +687,12 @@
 
             <div
               class="rounded-3xl sm:rounded-[3rem] overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-900">
-              <img src="/data-researcher.png" alt="African Data Researcher"
-                class="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[480px] object-cover object-center"
-                loading="lazy" decoding="async" width="800" height="480" />
+              <picture>
+                <source srcset="/data-researcher.webp" type="image/webp" />
+                <img src="/data-researcher.png" alt="African Data Researcher"
+                  class="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[480px] object-cover object-center"
+                  loading="eager" decoding="async" width="800" height="480" fetchpriority="high" />
+              </picture>
             </div>
 
             <div
